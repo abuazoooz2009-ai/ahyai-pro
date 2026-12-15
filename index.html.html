@@ -1,0 +1,1679 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>أحيائي برو | المنصة الاحترافية للرخصة المهنية للأحياء</title>
+  <style>
+    /* ========= 100% SELF-CONTAINED EXECUTIVE SAAS CSS (ZERO CDN) ========= */
+    *, *::before, *::after { box-sizing: border-box; }
+    :root {
+      --font-ar: -apple-system, BlinkMacSystemFont, 'SF Pro Arabic', 'Segoe UI', Tahoma, Arial, sans-serif;
+      --navy-950: #081024;
+      --navy-900: #0f172a;
+      --teal: #0d9488;
+      --teal-dark: #0f766e;
+      --teal-soft: #f0fdfa;
+      --gold: #d97706;
+      --gold-soft: #fffbeb;
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --border: #dce4ee;
+      --border-strong: #bcc9d8;
+      --text: #0f172a;
+      --muted: #475569;
+      --danger: #dc2626;
+      --danger-soft: #fef2f2;
+      --success: #059669;
+      --success-soft: #ecfdf5;
+      --radius: 18px;
+      --shadow: 0 10px 28px rgba(15, 23, 42, 0.08);
+    }
+    html, body {
+      margin: 0; padding: 0;
+      font-family: var(--font-ar);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    button, input, select { font-family: inherit; touch-action: manipulation; }
+    input, select { font-size: 16px; }
+    .hidden { display: none !important; }
+
+    #js-disabled-notice {
+      background: #fffbeb; border-bottom: 2px solid #f59e0b;
+      color: #78350f; padding: 14px; text-align: center; font-weight: 800;
+    }
+
+    /* Anti-Copy Deterrence on Protected Questions & Options */
+    .q-stem, .opt-btn, .feedback-box {
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    /* Dynamic Anti-Leak Watermark Overlay */
+    #watermark-layer {
+      position: fixed; inset: 0; pointer-events: none; z-index: 90;
+      overflow: hidden; opacity: 0.055;
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 90px; padding: 40px; user-select: none;
+    }
+    .wm-item {
+      transform: rotate(-24deg); font-weight: 900; font-size: 1rem;
+      color: #0f172a; white-space: nowrap; text-align: center;
+    }
+
+    .navbar {
+      background: linear-gradient(135deg, var(--navy-950) 0%, #162447 65%, #134e4a 100%);
+      color: #ffffff; padding: 13px 18px; position: sticky; top: 0; z-index: 50;
+      box-shadow: 0 6px 20px rgba(8, 16, 36, 0.25);
+    }
+    .nav-inner {
+      max-width: 1180px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-mark {
+      width: 42px; height: 42px; border-radius: 12px;
+      background: linear-gradient(135deg, #14b8a6, #0284c7);
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 900; font-size: 1.25rem; color: #fff;
+    }
+    .brand-title { font-weight: 900; font-size: 1.08rem; }
+    .brand-sub { font-size: 0.76rem; color: #99f6e4; }
+    .nav-pills { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .nav-pill {
+      background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.22);
+      padding: 5px 12px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; color: #e2e8f0;
+    }
+
+    .sub-ribbon {
+      background: #0f172a; color: #f8fafc; border-bottom: 2px solid #14b8a6;
+      padding: 10px 18px; font-size: 0.84rem;
+    }
+    .sub-ribbon-inner {
+      max-width: 1180px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    }
+    .sub-metrics { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .sub-chip {
+      background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.18);
+      padding: 4px 11px; border-radius: 999px; font-weight: 700;
+    }
+    .sub-chip.teal { background: rgba(20, 184, 166, 0.22); border-color: #2dd4bf; color: #99f6e4; }
+    .sub-chip.gold { background: rgba(217, 119, 6, 0.24); border-color: #fbbf24; color: #fde68a; }
+
+    .container { max-width: 1180px; margin: 0 auto; padding: 24px 16px 70px; }
+
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 24px; box-shadow: var(--shadow); margin-bottom: 20px;
+    }
+    .card-soft {
+      background: #f8fafc; border: 1px solid var(--border);
+      border-radius: 14px; padding: 16px;
+    }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 12px 20px; border-radius: 12px; font-weight: 800; font-size: 0.94rem;
+      border: 1.5px solid transparent; cursor: pointer; text-decoration: none;
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn:active:not(:disabled) { transform: scale(0.98); }
+    .btn-teal { background: var(--teal); color: #fff; box-shadow: 0 6px 16px rgba(13, 148, 136, 0.28); }
+    .btn-teal:hover:not(:disabled) { background: var(--teal-dark); }
+    .btn-navy { background: var(--navy-900); color: #fff; }
+    .btn-gold { background: var(--gold); color: #fff; box-shadow: 0 6px 16px rgba(217, 119, 6, 0.26); }
+    .btn-outline { background: #fff; color: var(--text); border-color: var(--border-strong); }
+    .btn-outline:hover:not(:disabled) { border-color: var(--teal); color: var(--teal-dark); background: var(--teal-soft); }
+    .btn-danger-outline { background: #fff; color: var(--danger); border-color: #fecaca; }
+    .btn-sm { padding: 8px 14px; font-size: 0.84rem; border-radius: 10px; }
+
+    .saas-hero {
+      display: grid; grid-template-columns: 1.25fr 0.95fr; gap: 22px; align-items: stretch; margin-bottom: 24px;
+    }
+    @media (max-width: 900px) { .saas-hero { grid-template-columns: 1fr; } }
+    .hero-panel {
+      background: linear-gradient(145deg, #0b132b 0%, #1c2541 60%, #115e59 100%);
+      color: #fff; border-radius: 24px; padding: 30px 26px;
+      display: flex; flex-direction: column; justify-content: space-between;
+      box-shadow: 0 18px 40px rgba(11, 19, 43, 0.24);
+    }
+    .hero-kicker {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: rgba(20, 184, 166, 0.2); border: 1px solid rgba(45, 212, 191, 0.4);
+      color: #99f6e4; padding: 5px 13px; border-radius: 999px;
+      font-size: 0.8rem; font-weight: 800; width: fit-content; margin-bottom: 14px;
+    }
+    .hero-panel h1 { margin: 0 0 12px; font-size: clamp(1.42rem, 2.7vw, 1.98rem); line-height: 1.35; font-weight: 900; }
+    .hero-panel p { margin: 0 0 20px; color: #cbd5e1; font-size: 0.94rem; }
+    .hero-kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 20px; }
+    @media (max-width: 520px) { .hero-kpis { grid-template-columns: 1fr; } }
+    .kpi-tile {
+      background: rgba(255,255,255,0.09); border: 1px solid rgba(255,255,255,0.16);
+      border-radius: 14px; padding: 12px;
+    }
+    .kpi-tile strong { display: block; font-size: 1.15rem; color: #fff; }
+    .kpi-tile span { font-size: 0.77rem; color: #99f6e4; }
+
+    .gate-card {
+      background: #ffffff; border: 2px solid #cbd5e1; border-radius: 24px;
+      padding: 26px 24px; box-shadow: var(--shadow);
+      display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .field { margin-bottom: 14px; }
+    .field label { display: block; font-weight: 800; font-size: 0.88rem; margin-bottom: 6px; }
+    .field input {
+      width: 100%; padding: 12px 14px; border-radius: 12px;
+      border: 1.5px solid var(--border-strong); background: #f8fafc; color: var(--text); outline: none;
+    }
+    .field input:focus { border-color: var(--teal); background: #fff; box-shadow: 0 0 0 4px rgba(13, 148, 136, 0.14); }
+    .code-input { text-transform: uppercase; letter-spacing: 1.5px; font-weight: 900; text-align: center; direction: ltr; }
+    .error-box {
+      background: var(--danger-soft); border: 1px solid #fca5a5; color: #991b1b;
+      padding: 10px 14px; border-radius: 12px; font-size: 0.86rem; font-weight: 700; margin-bottom: 12px;
+    }
+    .merchant-sandbox-bar {
+      margin-top: 14px; padding: 12px 14px; border-radius: 14px;
+      background: #fffbeb; border: 1px dashed #f59e0b; font-size: 0.8rem; color: #78350f;
+    }
+    .demo-code-pill {
+      display: inline-block; background: #ffffff; border: 1px solid #f59e0b;
+      color: #92400e; font-weight: 800; padding: 3px 9px; border-radius: 8px;
+      margin: 4px 3px 0; cursor: pointer; direction: ltr; font-size: 0.78rem;
+    }
+
+    .pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; margin-top: 14px; }
+    .price-card {
+      border: 1.5px solid var(--border); border-radius: 18px; padding: 20px; background: #fff;
+      display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .price-card.featured {
+      border-color: var(--teal); background: linear-gradient(180deg, #f0fdfa 0%, #ffffff 45%);
+      box-shadow: 0 10px 26px rgba(13, 148, 136, 0.14);
+    }
+    .price-tag { font-size: 1.5rem; font-weight: 900; color: var(--navy-900); margin: 8px 0; }
+    .price-list { margin: 0 0 16px; padding-right: 18px; font-size: 0.86rem; color: var(--muted); }
+    .price-list li { margin-bottom: 5px; }
+
+    .roadmap-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; margin-top: 12px;
+    }
+    .roadmap-step {
+      background: #f8fafc; border: 1.5px solid var(--border); border-radius: 14px; padding: 12px;
+    }
+    .roadmap-step.active { border-color: var(--teal); background: var(--teal-soft); }
+    .roadmap-step.done { border-color: #6ee7b7; background: #ecfdf5; }
+
+    .toolbar {
+      background: #fff; border: 1px solid var(--border); border-radius: 16px;
+      padding: 12px 16px; margin-bottom: 18px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    }
+    .timer-badge {
+      background: #f0fdfa; color: #0f766e; border: 1.5px solid #5eead4;
+      padding: 7px 14px; border-radius: 12px; font-weight: 900; font-size: 1rem; font-variant-numeric: tabular-nums;
+    }
+    .timer-badge.warn { background: #fffbeb; color: #b45309; border-color: #fcd34d; }
+    .timer-badge.danger { background: #fef2f2; color: #b91c1c; border-color: #fca5a5; }
+
+    .exam-grid { display: grid; grid-template-columns: 1fr 310px; gap: 20px; align-items: start; }
+    @media (max-width: 920px) { .exam-grid { grid-template-columns: 1fr; } }
+
+    .q-meta {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      flex-wrap: wrap; padding-bottom: 12px; margin-bottom: 14px; border-bottom: 1px solid var(--border);
+    }
+    .badge { display: inline-flex; align-items: center; padding: 4px 10px; border-radius: 999px; font-size: 0.77rem; font-weight: 800; }
+    .b-navy { background: var(--navy-900); color: #fff; }
+    .b-teal { background: var(--teal-soft); color: var(--teal-dark); border: 1px solid #99f6e4; }
+    .b-gold { background: var(--gold-soft); color: #92400e; border: 1px solid #fde68a; }
+    .b-yt { background: #fef2f2; color: #b91c1c; border: 1px solid #fecaca; }
+
+    .q-stem { font-size: 1.08rem; font-weight: 800; margin: 0 0 16px; line-height: 1.7; }
+    .diagram-box {
+      background: #f8fafc; border: 1.5px solid #cbd5e1; border-radius: 14px;
+      padding: 12px; margin-bottom: 16px; text-align: center; overflow-x: auto;
+    }
+    .diagram-box svg { max-width: 100%; height: auto; display: block; margin: 0 auto; }
+
+    .options-list { display: flex; flex-direction: column; gap: 10px; }
+    .opt-btn {
+      width: 100%; text-align: right; display: flex; align-items: flex-start; gap: 12px;
+      padding: 14px 16px; border-radius: 14px; border: 2px solid var(--border);
+      background: #fff; color: var(--text); font-size: 0.96rem; font-weight: 600; cursor: pointer;
+    }
+    .opt-btn:hover:not(:disabled) { border-color: var(--teal); background: var(--teal-soft); }
+    .opt-btn.selected { border-color: var(--teal); background: var(--teal-soft); box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.16); }
+    .opt-btn.correct { border-color: #059669; background: #ecfdf5; color: #064e3b; }
+    .opt-btn.wrong { border-color: #dc2626; background: #fef2f2; color: #7f1d1d; }
+    .opt-letter {
+      width: 30px; height: 30px; border-radius: 9px; background: #e2e8f0;
+      display: flex; align-items: center; justify-content: center; font-weight: 900; flex-shrink: 0;
+    }
+    .opt-btn.selected .opt-letter { background: var(--teal); color: #fff; }
+    .opt-btn.correct .opt-letter { background: #059669; color: #fff; }
+    .opt-btn.wrong .opt-letter { background: #dc2626; color: #fff; }
+
+    .palette-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; margin-top: 10px; }
+    .pal-btn {
+      height: 36px; border-radius: 9px; border: 1.5px solid var(--border);
+      background: #fff; font-weight: 800; font-size: 0.82rem; cursor: pointer; position: relative;
+    }
+    .pal-btn.answered { background: var(--teal); border-color: var(--teal); color: #fff; }
+    .pal-btn.current { box-shadow: 0 0 0 3px var(--navy-900); border-color: var(--navy-900); }
+    .pal-btn.flagged::after {
+      content: ""; position: absolute; top: 3px; left: 3px; width: 7px; height: 7px; border-radius: 50%; background: #f59e0b;
+    }
+
+    /* Chart Bars with 70% & 80% Markers */
+    .chart-row {
+      display: grid; grid-template-columns: 220px 1fr 78px; gap: 12px; align-items: center;
+      padding: 8px 0; border-bottom: 1px dashed var(--border);
+    }
+    @media (max-width: 680px) { .chart-row { grid-template-columns: 1fr; gap: 6px; } }
+    .chart-track { height: 16px; background: #e2e8f0; border-radius: 999px; position: relative; overflow: hidden; }
+    .chart-fill { height: 100%; border-radius: 999px; }
+    .chart-mark-70 { position: absolute; top: 0; bottom: 0; right: 70%; width: 2px; background: #b45309; opacity: 0.78; }
+    .chart-mark-80 { position: absolute; top: 0; bottom: 0; right: 80%; width: 2px; background: #0f172a; opacity: 0.55; }
+
+    /* History Progression Pills */
+    .history-row {
+      display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 10px;
+    }
+    .hist-pill {
+      background: #fff; border: 1.5px solid var(--border); border-radius: 12px;
+      padding: 8px 12px; font-size: 0.82rem;
+    }
+    .hist-pill.pass70 { border-color: #6ee7b7; background: #ecfdf5; }
+
+    /* YouTube Enrichment Cards */
+    .yt-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(265px, 1fr)); gap: 12px; margin-top: 12px;
+    }
+    .yt-card {
+      display: flex; flex-direction: column; justify-content: space-between;
+      background: #ffffff; border: 1.5px solid #fecaca; border-radius: 14px; padding: 14px;
+      text-decoration: none; color: var(--text); transition: transform 0.14s ease, box-shadow 0.14s ease;
+    }
+    .yt-card:hover { transform: translateY(-2px); box-shadow: 0 8px 18px rgba(185, 28, 28, 0.12); border-color: #ef4444; }
+    .yt-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+    .yt-play {
+      display: inline-flex; align-items: center; gap: 6px; background: #dc2626; color: #fff;
+      padding: 4px 10px; border-radius: 999px; font-size: 0.75rem; font-weight: 800;
+    }
+    .yt-title { font-weight: 800; font-size: 0.9rem; line-height: 1.45; margin-bottom: 6px; color: var(--navy-900); }
+    .yt-meta { font-size: 0.78rem; color: var(--muted); }
+
+    .feedback-box {
+      margin-top: 14px; padding: 14px 16px; border-radius: 14px; font-size: 0.92rem; border: 1.5px solid var(--border);
+    }
+    .feedback-box.ok { background: #ecfdf5; border-color: #6ee7b7; color: #064e3b; }
+    .feedback-box.bad { background: #fef2f2; border-color: #fca5a5; color: #7f1d1d; }
+
+    .modal-bg {
+      position: fixed; inset: 0; background: rgba(8, 16, 36, 0.6);
+      display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 100;
+    }
+    .modal-box {
+      background: #fff; border-radius: 20px; max-width: 460px; width: 100%; padding: 24px;
+      box-shadow: 0 24px 48px rgba(0,0,0,0.28);
+    }
+    .toast {
+      position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+      background: var(--navy-900); color: #fff; padding: 11px 20px; border-radius: 999px;
+      font-weight: 800; font-size: 0.88rem; z-index: 120; box-shadow: 0 10px 26px rgba(0,0,0,0.28);
+    }
+
+    .footer {
+      text-align: center; padding: 22px 16px; color: var(--muted); font-size: 0.82rem;
+      border-top: 1px solid var(--border); background: #fff;
+    }
+
+    @media print {
+      .navbar, .sub-ribbon, .toolbar, .no-print, .footer { display: none !important; }
+      #watermark-layer { opacity: 0.08; }
+    }
+  </style>
+</head>
+<body>
+  <div id="js-disabled-notice">
+    يرجى فتح المنصة عبر متصفح الويب (Chrome أو Safari) لتشغيل نظام التفعيل والاختبار التفاعلي.
+  </div>
+
+  <div id="watermark-layer" class="hidden" aria-hidden="true"></div>
+
+  <header class="navbar">
+    <div class="nav-inner">
+      <div class="brand">
+        <div class="brand-mark">أ</div>
+        <div>
+          <div class="brand-title">أحيائي برو | Ahyai Pro</div>
+          <div class="brand-sub">المنصة الاحترافية لتحقيق 70+ في الرخصة المهنية للأحياء (ETEC 6.8.1 – 6.8.12)</div>
+        </div>
+      </div>
+      <div class="nav-pills">
+        <span class="nav-pill" id="mode-status-pill">🔒 نسخة الإنتاج المحمية (LIVE)</span>
+        <a href="#pricing-section" class="nav-pill" style="text-decoration:none; background:#d97706; border-color:#f59e0b; color:#fff;">الحصول على كود تفعيل</a>
+      </div>
+    </div>
+  </header>
+
+  <div id="sub-ribbon" class="sub-ribbon hidden">
+    <div class="sub-ribbon-inner">
+      <div class="sub-metrics">
+        <strong id="sub-customer-name">—</strong>
+        <span class="sub-chip teal" id="sub-plan-chip">—</span>
+        <span class="sub-chip gold" id="sub-days-chip">⏳ متبقي — يوماً</span>
+        <span class="sub-chip" id="sub-attempts-chip">🎯 المحاولات: —</span>
+        <span class="sub-chip">🔐 جلسة محمية لجهاز واحد</span>
+      </div>
+      <div class="no-print" style="display:flex; gap:8px;">
+        <button type="button" class="btn btn-outline btn-sm" style="background:transparent; color:#fff; border-color:rgba(255,255,255,0.3);" id="btn-go-dashboard">لوحة المشترك</button>
+        <button type="button" class="btn btn-danger-outline btn-sm" style="background:rgba(220,38,38,0.18); color:#fecaca; border-color:rgba(248,113,113,0.4);" id="btn-logout">خروج</button>
+      </div>
+    </div>
+  </div>
+
+  <main class="container">
+    <!-- ==================== VIEW 1: LANDING + ACTIVATION GATE ==================== -->
+    <section id="view-landing">
+      <div class="saas-hero">
+        <div class="hero-panel">
+          <div>
+            <div class="hero-kicker">🎯 هندسة قياس متكاملة لتأهيلك لدرجة 70+ (معلم متقدم) كحد أدنى</div>
+            <h1>3 نماذج اختبارية مستقلة + محاكاة تكيفية ذكية + 60 سؤالاً علاجياً لإغلاق كل فجوة</h1>
+            <p>
+              منصة تدريب تخصصية متقدمة لمعلمي الأحياء مبنية وفق معايير هيئة تقويم التعليم والتدريب (6.8.1 – 6.8.12):
+              <strong>174 سؤالاً تخصصياً</strong> بدون تكرار أو تلميحات، تبديل مزدوج للأسئلة والبدائل في كل محاولة، شروحات يوتيوب موجهة لنقاط ضعفك، وتدريب تكيفي مكثف (5 أسئلة لكل معيار) حتى الإتقان الكامل.
+            </p>
+            <div class="hero-kpis">
+              <div class="kpi-tile"><strong>174 سؤالاً</strong><span>3 نماذج مكافئة + بنك علاجي</span></div>
+              <div class="kpi-tile"><strong>تبديل مزدوج</strong><span>عشوائية الأسئلة والبدائل + نموذج تكيفي</span></div>
+              <div class="kpi-tile"><strong>5 أسئلة / معيار</strong><span>إثراء يوتيوب + سد فجوات 100%</span></div>
+            </div>
+          </div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-gold" id="btn-start-free-demo">🧪 جرّب 6 أسئلة مجانية الآن</button>
+            <a href="#pricing-section" class="btn btn-outline" style="background:rgba(255,255,255,0.1); color:#fff; border-color:rgba(255,255,255,0.3);">استعرض الباقات والاشتراك</a>
+          </div>
+        </div>
+
+        <div class="gate-card">
+          <div>
+            <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:10px;">
+              <h2 style="margin:0; font-size:1.22rem;">🔐 الدخول بكود التفعيل</h2>
+              <span class="badge b-teal">تفعيل سحابي فوري</span>
+            </div>
+            <p style="margin:0 0 16px; font-size:0.86rem; color:var(--muted);">
+              أدخل كود الاشتراك الذي وصلك بعد الشراء لفتح النماذج الـ 3 المستقلة، المحاولات التكيفية الذكية، القسم الإثرائي المرئي، واستوديو سد الفجوات.
+            </p>
+            <div id="gate-error" class="error-box hidden"></div>
+            <div class="field">
+              <label for="gate-name">الاسم (يظهر في التقرير التشخيصي وشهادة الإتقان)</label>
+              <input type="text" id="gate-name" placeholder="مثال: أ. خالد العتيبي" autocomplete="name" />
+            </div>
+            <div class="field">
+              <label for="gate-code">كود التفعيل (Activation Code)</label>
+              <input type="text" id="gate-code" class="code-input" placeholder="BIO-60D-XXXXXX" autocomplete="off" />
+            </div>
+            <button type="button" class="btn btn-teal" style="width:100%;" id="btn-activate-code">تفعيل الاشتراك والدخول للمنصة</button>
+          </div>
+          
+        </div>
+      </div>
+
+      <div class="card" id="pricing-section">
+        <h2 style="margin:0 0 4px; font-size:1.2rem;">باقات الاشتراك في منصة أحيائي برو</h2>
+        <p style="margin:0; font-size:0.88rem; color:var(--muted);">استلام فوري لكود التفعيل بعد الشراء — خطة علمية متدرجة عبر 3 نماذج مكافئة لضمان 70+ فما فوق</p>
+        <div class="pricing-grid">
+          <div class="price-card">
+            <div>
+              <span class="badge b-navy">مسار سريع</span>
+              <h3 style="margin:8px 0 4px;">باقة المراجعة المركزة</h3>
+              <div class="price-tag">49 <span style="font-size:0.9rem; font-weight:700; color:var(--muted);">ريال</span></div>
+              <ul class="price-list">
+                <li>صلاحية لمدة <strong>14 يوماً</strong> من أول تفعيل</li>
+                <li><strong>محاولتان</strong> بنموذجين مختلفين بالكامل (قبلي + بعدي)</li>
+                <li>تدريب علاجي تكيفي (60 سؤالاً — 5 لكل معيار)</li>
+                <li>قسم إثرائي مرئي بشروحات يوتيوب مخصصة</li>
+              </ul>
+            </div>
+            <a href="#" class="btn btn-outline store-buy-link" target="_blank" rel="noopener">اطلب كود الباقة الآن</a>
+          </div>
+
+          <div class="price-card featured">
+            <div>
+              <span class="badge b-teal">الأكثر طلباً ⭐</span>
+              <h3 style="margin:8px 0 4px;">باقة الجاهزية الكاملة (70+)</h3>
+              <div class="price-tag">89 <span style="font-size:0.9rem; font-weight:700; color:var(--muted);">ريال</span></div>
+              <ul class="price-list">
+                <li>صلاحية لمدة <strong>60 يوماً</strong> من أول تفعيل</li>
+                <li><strong>5 محاولات</strong>: 3 نماذج مستقلة + محاولتان تكيفيتان (60% فجوات)</li>
+                <li>تبديل مزدوج للأسئلة والبدائل + تتبع مسار تطور الدرجة</li>
+                <li>60 سؤالاً علاجياً + شروحات يوتيوب + شهادة جاهزية للطباعة</li>
+              </ul>
+            </div>
+            <a href="#" class="btn btn-teal store-buy-link" target="_blank" rel="noopener">اشترك الآن واستلم الكود فوراً</a>
+          </div>
+
+          <div class="price-card">
+            <div>
+              <span class="badge b-gold">للمدارس والمجموعات</span>
+              <h3 style="margin:8px 0 4px;">باقة الزملاء (5 أكواد)</h3>
+              <div class="price-tag">349 <span style="font-size:0.9rem; font-weight:700; color:var(--muted);">ريال</span></div>
+              <ul class="price-list">
+                <li><strong>5 أكواد مستقلة</strong> لمدة 90 يوماً لكل معلم</li>
+                <li><strong>10 محاولات</strong> لكل كود (3 نماذج + 7 محاولات تكيفية)</li>
+                <li>توفير يتجاوز 20% مقارنة بالاشتراك الفردي</li>
+                <li>كامل المزايا التشخيصية والإثرائية والعلاجية</li>
+              </ul>
+            </div>
+            <a href="#" class="btn btn-navy store-buy-link" target="_blank" rel="noopener">اطلب باقة المجموعة</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: FREE 6-QUESTION PREVIEW ==================== -->
+    <section id="view-demo" class="hidden">
+      <div class="toolbar">
+        <div>
+          <strong style="color:var(--navy-900);">🧪 التجربة المجانية السريعة (6 أسئلة تطبيقية + رسوم علمية)</strong>
+          <div style="font-size:0.8rem; color:var(--muted);" id="demo-progress-text">سؤال 1 من 6</div>
+        </div>
+        <button type="button" class="btn btn-outline btn-sm" id="btn-demo-back">العودة لشاشة التفعيل</button>
+      </div>
+      <div id="demo-container"></div>
+    </section>
+
+    <!-- ==================== VIEW 3: SUBSCRIBER DASHBOARD ==================== -->
+    <section id="view-dashboard" class="hidden">
+      <div class="card" style="background:linear-gradient(135deg, #0f172a, #134e4a); color:#fff;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:14px;">
+          <div>
+            <span class="badge b-teal" style="background:rgba(20,184,166,0.22); color:#99f6e4; border-color:#2dd4bf;">اشتراك مفعّل • هدف الجاهزية 70+</span>
+            <h2 style="margin:8px 0 6px; font-size:1.45rem;" id="dash-welcome-title">مرحباً بك في أحيائي برو</h2>
+            <p style="margin:0; color:#cbd5e1; font-size:0.92rem;" id="dash-quota-desc"></p>
+          </div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-gold hidden" id="btn-dash-resume">▶ متابعة المحاولة الجارية</button>
+            <button type="button" class="btn btn-teal" id="btn-dash-new-exam">بدء محاولة جديدة (36 سؤالاً)</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 style="margin:0 0 6px; font-size:1.05rem;">🗺️ خريطة النماذج المتدرجة (بدون تكرار أسئلة)</h3>
+        <p style="margin:0; font-size:0.84rem; color:var(--muted);">يتم تبديل ترتيب الأسئلة والبدائل الأربعة تلقائياً في كل محاولة لقياس الفهم الحقيقي دون حفظ.</p>
+        <div class="roadmap-grid" id="dash-roadmap"></div>
+      </div>
+
+      <div class="card">
+        <h3 style="margin:0 0 10px; font-size:1.05rem;">اختر نظام الزمن للمحاولة القادمة</h3>
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:12px;">
+          <label class="card-soft" style="cursor:pointer; display:flex; align-items:flex-start; gap:10px;">
+            <input type="radio" name="pro-mode" value="timed" checked style="margin-top:4px;" />
+            <div><strong>⏱️ محاكاة الزمن الرسمي (50 دقيقة)</strong><div style="font-size:0.8rem; color:var(--muted);">~83 ثانية/سؤال مطابقة لوتيرة قياس</div></div>
+          </label>
+          <label class="card-soft" style="cursor:pointer; display:flex; align-items:flex-start; gap:10px;">
+            <input type="radio" name="pro-mode" value="untimed" style="margin-top:4px;" />
+            <div><strong>📖 وضع التدريب المرن (بدون عدّاد)</strong><div style="font-size:0.8rem; color:var(--muted);">مناسب للمراجعة المتأنية</div></div>
+          </label>
+        </div>
+        <div id="dash-history-box" class="card-soft hidden" style="margin-top:16px; border-right:4px solid #d97706;"></div>
+        <div id="dash-last-result-box" class="card-soft hidden" style="margin-top:12px; border-right:4px solid var(--teal);"></div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 4: PROTECTED PRO EXAM ==================== -->
+    <section id="view-exam" class="hidden">
+      <div class="toolbar">
+        <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+          <div class="timer-badge" id="exam-timer-badge">⏱️ <span id="exam-timer-text">50:00</span></div>
+          <span class="badge b-navy" id="exam-form-badge">النموذج 1</span>
+          <span style="font-size:0.84rem; font-weight:800; color:var(--muted);" id="exam-pace-text">الإجابات: 0 / 36</span>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="button" class="btn btn-outline btn-sm" id="btn-exam-save-exit">💾 حفظ وخروج للوحة المشترك</button>
+          <button type="button" class="btn btn-gold btn-sm" id="btn-exam-submit">✓ تسليم الاختبار</button>
+        </div>
+      </div>
+      <div class="exam-grid">
+        <div id="exam-q-area"></div>
+        <aside class="card" style="padding:18px; margin-bottom:0; position:sticky; top:84px;">
+          <strong style="font-size:0.94rem;">خريطة الأسئلة (36)</strong>
+          <div class="palette-grid" id="exam-palette"></div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 5: DIAGNOSTIC RESULTS + ENRICHMENT ==================== -->
+    <section id="view-results" class="hidden">
+      <div class="card" id="res-hero-card" style="background:linear-gradient(135deg, #0f172a, #0f766e); color:#fff;">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:16px; flex-wrap:wrap;">
+          <div>
+            <div style="font-size:0.84rem; color:#99f6e4;" id="res-sub-label">التقرير التشخيصي المعتمد</div>
+            <h2 style="margin:6px 0;" id="res-tier-heading">—</h2>
+            <p style="margin:0; color:#e2e8f0; font-size:0.92rem;" id="res-tier-sub">—</p>
+            <div id="res-goal-70-badge" style="margin-top:10px; display:inline-block; background:rgba(255,255,255,0.16); border:1px solid rgba(255,255,255,0.3); padding:5px 12px; border-radius:999px; font-size:0.82rem; font-weight:800;"></div>
+          </div>
+          <div style="text-align:center; background:rgba(255,255,255,0.14); padding:16px 24px; border-radius:18px; border:2px solid rgba(255,255,255,0.3);">
+            <div style="font-size:2rem; font-weight:900; line-height:1.1;" id="res-pct-big">0%</div>
+            <div style="font-size:0.86rem;" id="res-raw-small">0 / 36</div>
+          </div>
+        </div>
+        <div class="no-print" style="margin-top:18px; display:flex; gap:10px; flex-wrap:wrap;">
+          <button type="button" class="btn btn-gold" id="btn-open-remedial">🔬 فتح استوديو سد الفجوات (5 أسئلة/معيار)</button>
+          <button type="button" class="btn btn-outline" style="background:rgba(255,255,255,0.14); color:#fff; border-color:rgba(255,255,255,0.35);" onclick="window.print()">🖨️ طباعة التقرير</button>
+          <button type="button" class="btn btn-outline" style="background:transparent; color:#fff; border-color:rgba(255,255,255,0.3);" id="btn-res-dashboard">العودة للوحة المشترك</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+          <h3 style="margin:0; font-size:1.08rem;">تحليل الأداء عبر المعايير الـ 12</h3>
+          <span style="font-size:0.8rem; color:var(--muted); font-weight:700;">🟠 الخط البرتقالي: حد الجاهزية الأدنى (70%) • ⚫ الخط الداكن: مستوى الخبير (80%)</span>
+        </div>
+        <div id="res-bars-area"></div>
+      </div>
+
+      <!-- Personalized Video Enrichment Section -->
+      <div class="card" id="res-enrichment-card" style="background:linear-gradient(180deg, #fff5f5 0%, #ffffff 35%); border-color:#fecaca;">
+        <div>
+          <span class="badge b-yt">📺 القسم الإثرائي المرئي المخصص لفجواتك</span>
+          <h3 style="margin:8px 0 4px; font-size:1.1rem;">شروحات يوتيوب مباشرة تستهدف المعايير والمفاهيم التي تحتاج تقوية</h3>
+          <p style="margin:0; font-size:0.86rem; color:var(--muted);" id="res-enrichment-sub">تم اختيار هذه المقاطع تلقائياً بناءً على أخطائك في الاختبار التشخيصي:</p>
+        </div>
+        <div class="yt-grid" id="res-enrichment-grid"></div>
+      </div>
+
+      <div class="card">
+        <h3 style="margin:0 0 12px; font-size:1.08rem;">مراجعة الأسئلة الخاطئة والتغذية الراجعة العلمية</h3>
+        <div id="res-wrong-review"></div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 6: ADAPTIVE REMEDIAL STUDIO (5 Qs / STANDARD) ==================== -->
+    <section id="view-remedial" class="hidden">
+      <div class="toolbar no-print">
+        <div>
+          <strong>🔬 استوديو التدريب العلاجي التكيفي (5 أسئلة مكثفة لكل معيار)</strong>
+          <div style="font-size:0.8rem; color:var(--muted);" id="rem-status-line">—</div>
+        </div>
+        <div style="display:flex; gap:8px;">
+          <button type="button" class="btn btn-outline btn-sm" id="btn-rem-back-res">التقرير التشخيصي</button>
+          <button type="button" class="btn btn-outline btn-sm" id="btn-rem-back-dash">لوحة المشترك</button>
+        </div>
+      </div>
+
+      <div id="rem-cert-banner" class="card hidden" style="text-align:center; border:3px double #0d9488; background:linear-gradient(135deg, #ffffff, #f0fdfa);">
+        <div style="font-size:2.2rem;">🏆</div>
+        <h2 style="margin:6px 0; color:#0f766e;">شهادة الجاهزية وإتقان معايير الرخصة المهنية للأحياء (70+)</h2>
+        <div style="font-size:1.35rem; font-weight:900; color:#d97706; margin:8px 0;" id="rem-cert-name">—</div>
+        <p id="rem-cert-desc" style="max-width:640px; margin:0 auto 16px; color:var(--muted);"></p>
+        <div style="font-size:0.82rem; font-weight:800; color:var(--navy-900); margin-bottom:14px;">منصة أحيائي برو | Ahyai Pro — معايير هيئة تقويم التعليم والتدريب</div>
+        <div class="no-print">
+          <button type="button" class="btn btn-teal" onclick="window.print()">🖨️ طباعة الشهادة</button>
+        </div>
+      </div>
+
+      <div class="exam-grid">
+        <div id="rem-main-area"></div>
+        <aside class="card" style="padding:18px; margin-bottom:0;">
+          <strong style="font-size:0.94rem;">المعايير المستهدفة (قبل ← بعد)</strong>
+          <div style="font-size:0.78rem; color:var(--muted); margin-top:4px;">يتطلب إغلاق كل معيار إتقان 5 أسئلة مكثفة بنسبة 100% (مع إعادة ترتيب البدائل عند التكرار).</div>
+          <div id="rem-std-nav" style="margin-top:10px; display:flex; flex-direction:column; gap:8px;"></div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    منصة <strong>أحيائي برو | Ahyai Pro</strong> للاستعداد لاختبار الرخصة المهنية للأحياء • جميع الحقوق محفوظة<br />
+    مبنية وفق معايير هيئة تقويم التعليم والتدريب (6.8.1 – 6.8.12) ومحمية بنظام التفعيل السحابي
+  </footer>
+
+  <div id="app-modal" class="modal-bg hidden" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <h3 id="modal-title" style="margin:0 0 8px;">تأكيد</h3>
+      <p id="modal-body" style="margin:0 0 18px; color:var(--muted); font-size:0.93rem;"></p>
+      <div style="display:flex; justify-content:flex-end; gap:10px;">
+        <button type="button" class="btn btn-outline btn-sm" id="modal-cancel">إلغاء</button>
+        <button type="button" class="btn btn-teal btn-sm" id="modal-ok">تأكيد</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="app-toast" class="toast hidden"></div>
+
+  <script>
+  (function() {
+    "use strict";
+
+    var jsNotice = document.getElementById("js-disabled-notice");
+    if (jsNotice) jsNotice.style.display = "none";
+
+    // =========================================================================
+    //  ⚙️ إعدادات الربط التجاري (عدّل هذين السطرين فقط بعد نشر Google Apps Script)
+    // =========================================================================
+    var CONFIG = {
+      API_URL: "https://script.google.com/macros/s/AKfycbyr9DytKWymZj18SlJwhgeMXFwBV80mVJVIGvpRbxIy2rRMHzAiaWqihlYRr9HBjPmb/exec",
+      STORE_URL: "https://salla.sa/"
+    };
+
+    var IS_LIVE_BUILD = true;
+    var LETTERS = ["أ", "ب", "ج", "د"];
+    var PREVIEW_QUESTIONS = [{"id": "p1", "std": "s4", "indicator": "6.8.4.3", "text": "عند وضع شريحة من خلايا البشرة لنبات البصل في محلول سكري عالي التركيز وفحصها مجهرياً، يلاحظ ابتعاد الغشاء البلازمي عن الجدار الخلوي. ما الظاهرة التي حدثت وما تفسيرها؟", "options": ["الامتلاء الخلوي نتيجة دخول الماء إلى الفجوة العصارية بالانتشار", "البلزمة الخلوية نتيجة خروج الماء من الفجوة العصارية بالأسموزية", "الانحلال الخلوي نتيجة تفكك ألياف السيليلوز في الجدار الخلوي", "النقل النشط نتيجة اندفاع جزيئات السكر إلى داخل السيتوبلازم"], "correct": 1, "questionDiagram": "diag_osmosis", "feedback": "في المحلول مفرط التوتر يخرج الماء من الفجوة العصارية للخلية النباتية بالأسموزية نحو الوسط الأعلى تركيزاً بالمذاب، فينكمش السيتوبلازم ويبتعد الغشاء البلازمي عن الجدار الخلوي (البلزمة)."}, {"id": "p2", "std": "s6", "indicator": "6.8.6.2", "text": "أُضيفت مادة مثبطة إلى تفاعل إنزيمي فانخفضت سرعته، وعند مضاعفة تركيز المادة المتفاعلة بدرجة كبيرة عادت سرعة التفاعل إلى قيمتها القصوى. يدل ذلك على أن المثبط:", "options": ["مثبط غير تنافسي ارتبط بموقع تنظيمي بعيد عن الموقع النشط", "عامل حراري أدى إلى تمسّخ البنية الثلاثية للإنزيم بشكل دائم", "مثبط تنافسي يشابه الركيزة في الشكل وينافسها على الموقع النشط", "إنزيم مرافق أدى إلى رفع طاقة التنشيط اللازمة لبدء التفاعل"], "correct": 2, "questionDiagram": "diag_enzyme_inhib", "feedback": "في التثبيط التنافسي يتنافس المثبط والركيزة على الموقع النشط ذاته؛ لذا فإن رفع تركيز الركيزة يرجّح ارتباطها بالإنزيم ويعيد سرعة التفاعل إلى قيمتها القصوى."}, {"id": "p3", "std": "s8", "indicator": "6.8.8.4", "text": "تزوج رجل سليم من عمى الألوان بامرأة حاملة للأليل المتنحي المرتبط بالكروموسوم X. ما احتمال إنجاب «ذكر مصاب» من بين جميع الأبناء المحتملين؟", "options": ["0%", "25%", "50%", "75%"], "correct": 1, "questionDiagram": "diag_punnett_x", "feedback": "الأبناء المحتملون هم (XᴴXᴴ، XᴴXʰ، XᴴY، XʰY) فيكون احتمال الذكر المصاب 1 من 4 أي 25% من جميع الأبناء؛ بينما لو سأل عن الذكور فقط لكان 50% — وهو من أدق فخاخ قياس."}, {"id": "p4", "std": "s10", "indicator": "6.8.10.2", "text": "في تجربة الفصل الكهربائي الهلامي لقطع المادة الوراثية DNA، أي القطع تصل إلى أبعد مسافة نحو القطب الموجب خلال نفس الفترة الزمنية؟", "options": ["القطع الأطول والأكبر حجماً لأن شحنتها السالبة الإجمالية أعلى", "القطع الأقصر والأصغر حجماً لسهولة عبورها عبر مسام الهلام", "القطع المتعادلة كهربائياً لعدم تأثرها بقوى التجاذب المغناطيسي", "القطع الملتفة حلزونياً لأنها تنزلق بسرعة متساوية مع البقية"], "correct": 1, "questionDiagram": "diag_gel_pcr", "feedback": "جميع قطع DNA سالبة الشحنة فتتجه للقطب الموجب، ويعمل الهلام كشبكة مسامية تبطئ حركة القطع الطويلة بينما تتحرك القطع القصيرة بسرعة أكبر ومسافة أبعد."}, {"id": "p5", "std": "s9", "indicator": "6.8.9.4", "text": "أي الكائنات الحية الآتية تحوّل النيتروجين الجوي إلى مركبات أمونيوم يستفيد منها النبات داخل العقد الجذرية للبقوليات؟", "options": ["الفطريات المترممة المحللة لأوراق الأشجار المتساقطة", "البكتيريا المزيلة للنترتة في التربة المشبعة بالماء", "الطحالب الخضراء المعلقة في المياه العذبة السطحية", "بكتيريا الرايزوبيوم المثبتة للنيتروجين المتكافلة مع الجذور"], "correct": 3, "questionDiagram": "diag_nitrogen", "feedback": "تعيش بكتيريا الرايزوبيوم في علاقة تقايض داخل العقد الجذرية للبقوليات، وتثبت النيتروجين الجوي محوّلة إياه إلى أمونيا يستفيد منها النبات في بناء أحماضه الأمينية."}, {"id": "p6", "std": "s12", "indicator": "6.8.12.1", "text": "بعد أن نفّذ الطلاب تجربة على الإنزيمات وفسّروا نتائجها واستنتجوا أثر الحرارة، طلب المعلم منهم توظيف ما تعلموه لتفسير سبب حفظ الفاكهة مبردة لإبطاء فسادها. أي مرحلة من دورة التعلم الخماسية يمثلها هذا الطلب؟", "options": ["التهيئة", "الاستكشاف", "التفسير", "التوسع"], "correct": 3, "questionDiagram": "diag_5e_cycle", "feedback": "في مرحلة التوسع ينقل المتعلم أثر التعلم ويطبق المفهوم العلمي المكتسب في مواقف حياتية جديدة لم يتناولها النشاط الاستكشافي الأول."}];
+    var PUBLIC_DIAGRAMS = {"diag_osmosis": "data:image/svg+xml;base64,PHN2ZyBzdHlsZT0iZm9udC1mYW1pbHk6VGFob21hLEFyaWFsLHNhbnMtc2VyaWY7ZGlyZWN0aW9uOnJ0bDsiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgdmlld0JveD0iMCAwIDU2MCAxOTAiIHJvbGU9ImltZyIgYXJpYS1sYWJlbD0i2K3Yp9mE2KfYqiDYp9mE2K7ZhNmK2Kkg2YHZiiDYp9mE2YXYrdin2YTZitmEINin2YTYo9iz2YXZiNiy2YrYqSI+CiAgICAgIDxyZWN0IHdpZHRoPSI1NjAiIGhlaWdodD0iMTkwIiByeD0iMTQiIGZpbGw9IiNmOGZhZmMiIHN0cm9rZT0iI2NiZDVlMSIvPgogICAgICA8dGV4dCB4PSIyODAiIHk9IjI0IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjE0IiBmb250LXdlaWdodD0iYm9sZCIgZmlsbD0iIzBmMTcyYSI+2LPZhNmI2YMg2KfZhNiu2YTZitipINin2YTZhtio2KfYqtmK2Kkg2YHZiiDYp9mE2YXYrdin2YTZitmEINin2YTZhdiu2KrZhNmB2Kk8L3RleHQ+CiAgICAgIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDI1LDQwKSI+CiAgICAgICAgPHJlY3Qgd2lkdGg9IjE1NSIgaGVpZ2h0PSIxMzAiIHJ4PSIxMCIgZmlsbD0iI2VjZmVmZiIgc3Ryb2tlPSIjMDg5MWIyIi8+CiAgICAgICAgPHJlY3QgeD0iMzgiIHk9IjIyIiB3aWR0aD0iNzgiIGhlaWdodD0iNjIiIHJ4PSIxMCIgZmlsbD0iI2JiZjdkMCIgc3Ryb2tlPSIjMTU4MDNkIiBzdHJva2Utd2lkdGg9IjIuNSIvPgogICAgICAgIDxlbGxpcHNlIGN4PSI3NyIgY3k9IjUzIiByeD0iMzAiIHJ5PSIyMCIgZmlsbD0iIzM4YmRmOCIgb3BhY2l0eT0iMC42NSIvPgogICAgICAgIDx0ZXh0IHg9Ijc3IiB5PSIxMDUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTIiIGZvbnQtd2VpZ2h0PSJib2xkIiBmaWxsPSIjMGU3NDkwIj7Zhdit2YTZiNmEINmF2YbYrtmB2LYg2KfZhNiq2YjYqtixPC90ZXh0PgogICAgICAgIDx0ZXh0IHg9Ijc3IiB5PSIxMjIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTEiIGZpbGw9IiMzMzQxNTUiPtin2YXYqtmE2KfYoSDYp9mE2K7ZhNmK2Kkg2KjYp9mE2YXYp9ihPC90ZXh0PgogICAgICA8L2c+CiAgICAgIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDIwMiw0MCkiPgogICAgICAgIDxyZWN0IHdpZHRoPSIxNTUiIGhlaWdodD0iMTMwIiByeD0iMTAiIGZpbGw9IiNmOGZhZmMiIHN0cm9rZT0iIzY0NzQ4YiIvPgogICAgICAgIDxyZWN0IHg9IjM4IiB5PSIyMiIgd2lkdGg9Ijc4IiBoZWlnaHQ9IjYyIiByeD0iMTAiIGZpbGw9IiNkY2ZjZTciIHN0cm9rZT0iIzE1ODAzZCIgc3Ryb2tlLXdpZHRoPSIyLjUiLz4KICAgICAgICA8ZWxsaXBzZSBjeD0iNzciIGN5PSI1MyIgcng9IjIyIiByeT0iMTUiIGZpbGw9IiM5NGEzYjgiIG9wYWNpdHk9IjAuNTUiLz4KICAgICAgICA8dGV4dCB4PSI3NyIgeT0iMTA1IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjEyIiBmb250LXdlaWdodD0iYm9sZCIgZmlsbD0iIzMzNDE1NSI+2YXYrdmE2YjZhCDZhdiq2LPYp9mI2Yog2KfZhNiq2YjYqtixPC90ZXh0PgogICAgICAgIDx0ZXh0IHg9Ijc3IiB5PSIxMjIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTEiIGZpbGw9IiM0NzU1NjkiPtin2KrYstin2YYg2K/ZitmG2KfZhdmK2YPZijwvdGV4dD4KICAgICAgPC9nPgogICAgICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgzODAsNDApIj4KICAgICAgICA8cmVjdCB3aWR0aD0iMTU1IiBoZWlnaHQ9IjEzMCIgcng9IjEwIiBmaWxsPSIjZmVmMmYyIiBzdHJva2U9IiNkYzI2MjYiLz4KICAgICAgICA8cmVjdCB4PSIzOCIgeT0iMjIiIHdpZHRoPSI3OCIgaGVpZ2h0PSI2MiIgcng9IjEwIiBmaWxsPSIjZmVlMmUyIiBzdHJva2U9IiMxNTgwM2QiIHN0cm9rZS13aWR0aD0iMi41Ii8+CiAgICAgICAgPHBhdGggZD0iTTU1LDM4IFE3NywzMiA5OCwzOCBROTIsNTMgOTgsNjggUTc3LDYyIDU1LDY4IFE2Miw1MyA1NSwzOCBaIiBmaWxsPSIjZmNhNWE1IiBzdHJva2U9IiNiOTFjMWMiLz4KICAgICAgICA8dGV4dCB4PSI3NyIgeT0iMTA1IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjEyIiBmb250LXdlaWdodD0iYm9sZCIgZmlsbD0iI2I5MWMxYyI+2YXYrdmE2YjZhCDZhdmB2LHYtyDYp9mE2KrZiNiq2LE8L3RleHQ+CiAgICAgICAgPHRleHQgeD0iNzciIHk9IjEyMiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxMSIgZmlsbD0iIzdmMWQxZCI+2KjZhNiy2YXYqSDZiNin2YbZg9mF2KfYtCDYp9mE2LrYtNin2KE8L3RleHQ+CiAgICAgIDwvZz4KICAgIDwvc3ZnPg==", "diag_atp_resp": "data:image/svg+xml;base64,PHN2ZyBzdHlsZT0iZm9udC1mYW1pbHk6VGFob21hLEFyaWFsLHNhbnMtc2VyaWY7ZGlyZWN0aW9uOnJ0bDsiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgdmlld0JveD0iMCAwIDU2MCAxODUiIHJvbGU9ImltZyIgYXJpYS1sYWJlbD0i2YXYsdin2K3ZhCDYp9mE2KrZhtmB2LMg2KfZhNiu2YTZiNmKINin2YTZh9mI2KfYptmKIj4KICAgICAgPHJlY3Qgd2lkdGg9IjU2MCIgaGVpZ2h0PSIxODUiIHJ4PSIxNCIgZmlsbD0iI2Y4ZmFmYyIgc3Ryb2tlPSIjY2JkNWUxIi8+CiAgICAgIDx0ZXh0IHg9IjI4MCIgeT0iMjQiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTQiIGZvbnQtd2VpZ2h0PSJib2xkIiBmaWxsPSIjMGYxNzJhIj7Zhdix2KfYrdmEINin2YTYqtmG2YHYsyDYp9mE2K7ZhNmI2Yog2KfZhNmH2YjYp9im2Yog2YjYpdmG2KrYp9isINin2YTYt9in2YLYqTwvdGV4dD4KICAgICAgPHJlY3QgeD0iMzg1IiB5PSI0NSIgd2lkdGg9IjE1MCIgaGVpZ2h0PSIxMTAiIHJ4PSIxMCIgZmlsbD0iI2UwZjJmZSIgc3Ryb2tlPSIjMDI4NGM3Ii8+CiAgICAgIDx0ZXh0IHg9IjQ2MCIgeT0iNzAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTIiIGZvbnQtd2VpZ2h0PSJib2xkIiBmaWxsPSIjMDM2OWExIj4xLiDYp9mE2KrYrdmE2YQg2KfZhNiz2YPYsdmKPC90ZXh0PgogICAgICA8dGV4dCB4PSI0NjAiIHk9IjkyIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjExIiBmaWxsPSIjMzM0MTU1Ij7Yp9mE2YXZg9in2YY6INin2YTYs9mK2KrZiNio2YTYp9iy2YU8L3RleHQ+CiAgICAgIDx0ZXh0IHg9IjQ2MCIgeT0iMTEyIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjExIiBmaWxsPSIjMzM0MTU1Ij7ZhNinINmK2KrYt9mE2Kgg2KPZg9iz2KzZitmGPC90ZXh0PgogICAgICA8dGV4dCB4PSI0NjAiIHk9IjEzNiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxMiIgZm9udC13ZWlnaHQ9ImJvbGQiIGZpbGw9IiMwZjc2NmUiPti12KfZgdmKOiAyIEFUUDwvdGV4dD4KICAgICAgPGxpbmUgeDE9IjM4NSIgeTE9IjEwMCIgeDI9IjM2MCIgeTI9IjEwMCIgc3Ryb2tlPSIjMGYxNzJhIiBzdHJva2Utd2lkdGg9IjIiLz4KICAgICAgPHJlY3QgeD0iMjA1IiB5PSI0NSIgd2lkdGg9IjE1NSIgaGVpZ2h0PSIxMTAiIHJ4PSIxMCIgZmlsbD0iI2ZlZjNjNyIgc3Ryb2tlPSIjZDk3NzA2Ii8+CiAgICAgIDx0ZXh0IHg9IjI4MiIgeT0iNzAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTIiIGZvbnQtd2VpZ2h0PSJib2xkIiBmaWxsPSIjOTI0MDBlIj4yLiDYrdmE2YLYqSDZg9ix2KjYszwvdGV4dD4KICAgICAgPHRleHQgeD0iMjgyIiB5PSI5MiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxMSIgZmlsbD0iIzMzNDE1NSI+2KfZhNmF2YPYp9mGOiDYrdi02YjYqSDYp9mE2YXZitiq2YjZg9mI2YbYr9ix2YrYpzwvdGV4dD4KICAgICAgPHRleHQgeD0iMjgyIiB5PSIxMTIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTEiIGZpbGw9IiMzMzQxNTUiPtil2LfZhNin2YIgQ0/igoIg2YjZhtmI2KfZgtmEINil2YTZg9iq2LHZiNmGPC90ZXh0PgogICAgICA8dGV4dCB4PSIyODIiIHk9IjEzNiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxMiIgZm9udC13ZWlnaHQ9ImJvbGQiIGZpbGw9IiNiNDUzMDkiPti12KfZgdmKOiAyIEFUUDwvdGV4dD4KICAgICAgPGxpbmUgeDE9IjIwNSIgeTE9IjEwMCIgeDI9IjE4MCIgeTI9IjEwMCIgc3Ryb2tlPSIjMGYxNzJhIiBzdHJva2Utd2lkdGg9IjIiLz4KICAgICAgPHJlY3QgeD0iMjUiIHk9IjQ1IiB3aWR0aD0iMTU1IiBoZWlnaHQ9IjExMCIgcng9IjEwIiBmaWxsPSIjZGNmY2U3IiBzdHJva2U9IiMxNmEzNGEiLz4KICAgICAgPHRleHQgeD0iMTAyIiB5PSI3MCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxMiIgZm9udC13ZWlnaHQ9ImJvbGQiIGZpbGw9IiMxNjY1MzQiPjMuINiz2YTYs9mE2Kkg2YbZgtmEINin2YTYpdmE2YPYqtix2YjZhjwvdGV4dD4KICAgICAgPHRleHQgeD0iMTAyIiB5PSI5MiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxMSIgZmlsbD0iIzMzNDE1NSI+2KfZhNmF2YPYp9mGOiDYp9mE2LrYtNin2KEg2KfZhNiv2KfYrtmE2Yo8L3RleHQ+CiAgICAgIDx0ZXh0IHg9IjEwMiIgeT0iMTEyIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjExIiBmaWxsPSIjMzM0MTU1Ij7Yp9mE2YXYs9iq2YLYqNmEINin2YTZhtmH2KfYptmKOiBP4oKCPC90ZXh0PgogICAgICA8dGV4dCB4PSIxMDIiIHk9IjEzNiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxMiIgZm9udC13ZWlnaHQ9ImJvbGQiIGZpbGw9IiMxNTgwM2QiPjMy4oCTMzQgQVRQPC90ZXh0PgogICAgPC9zdmc+", "diag_enzyme_inhib": "data:image/svg+xml;base64,PHN2ZyBzdHlsZT0iZm9udC1mYW1pbHk6VGFob21hLEFyaWFsLHNhbnMtc2VyaWY7ZGlyZWN0aW9uOnJ0bDsiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgdmlld0JveD0iMCAwIDU2MCAxOTAiIHJvbGU9ImltZyIgYXJpYS1sYWJlbD0i2KfZhNiq2KvYqNmK2Lcg2KfZhNil2YbYstmK2YXZiiI+CiAgICAgIDxyZWN0IHdpZHRoPSI1NjAiIGhlaWdodD0iMTkwIiByeD0iMTQiIGZpbGw9IiNmOGZhZmMiIHN0cm9rZT0iI2NiZDVlMSIvPgogICAgICA8dGV4dCB4PSIyODAiIHk9IjI0IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjE0IiBmb250LXdlaWdodD0iYm9sZCIgZmlsbD0iIzBmMTcyYSI+2KLZhNmK2KrYpyDYp9mE2KrYq9io2YrYtyDYp9mE2KXZhtiy2YrZhdmKINmI2KrYo9ir2YrYsSDYqtix2YPZitiyINin2YTYsdmD2YrYstipPC90ZXh0PgogICAgICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyOTUsNDIpIj4KICAgICAgICA8cmVjdCB3aWR0aD0iMjQwIiBoZWlnaHQ9IjEzMCIgcng9IjEwIiBmaWxsPSIjZWZmNmZmIiBzdHJva2U9IiMyNTYzZWIiLz4KICAgICAgICA8dGV4dCB4PSIxMjAiIHk9IjIyIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjEyIiBmb250LXdlaWdodD0iYm9sZCIgZmlsbD0iIzFkNGVkOCI+2KfZhNiq2KvYqNmK2Lcg2KfZhNiq2YbYp9mB2LPZijwvdGV4dD4KICAgICAgICA8cGF0aCBkPSJNNTUsNTUgaDEzMCB2NDUgaC0xMzAgeiIgZmlsbD0iIzkzYzVmZCIgc3Ryb2tlPSIjMWU0MGFmIi8+CiAgICAgICAgPHJlY3QgeD0iNTYiIHk9IjQ4IiB3aWR0aD0iMTI4IiBoZWlnaHQ9IjIyIiByeD0iNCIgZmlsbD0iI2VmNDQ0NCIvPgogICAgICAgIDx0ZXh0IHg9IjEyMCIgeT0iNjMiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTAiIGZpbGw9IiNmZmYiIGZvbnQtd2VpZ2h0PSJib2xkIj7Zhdir2KjYtyDYqNin2YTZhdmI2YLYuSDYp9mE2YbYtNi3PC90ZXh0PgogICAgICAgIDx0ZXh0IHg9IjEyMCIgeT0iMTE4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjExIiBmaWxsPSIjMWUzYThhIj7ZitmP2KrYutmE2Kgg2LnZhNmK2Ycg2KjYstmK2KfYr9ipINin2YTYsdmD2YrYstipPC90ZXh0PgogICAgICA8L2c+CiAgICAgIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDI1LDQyKSI+CiAgICAgICAgPHJlY3Qgd2lkdGg9IjI0MCIgaGVpZ2h0PSIxMzAiIHJ4PSIxMCIgZmlsbD0iI2ZlZjJmMiIgc3Ryb2tlPSIjZGMyNjI2Ii8+CiAgICAgICAgPHRleHQgeD0iMTIwIiB5PSIyMiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxMiIgZm9udC13ZWlnaHQ9ImJvbGQiIGZpbGw9IiNiOTFjMWMiPtin2YTYqtir2KjZiti3INi62YrYsSDYp9mE2KrZhtin2YHYs9mKPC90ZXh0PgogICAgICAgIDxwYXRoIGQ9Ik01NSw1NSBoMTMwIHY0NSBoLTEzMCB6IiBmaWxsPSIjZmNhNWE1IiBzdHJva2U9IiM5OTFiMWIiLz4KICAgICAgICA8Y2lyY2xlIGN4PSI2MiIgY3k9Ijg4IiByPSIxMyIgZmlsbD0iIzdjMmQxMiIvPgogICAgICAgIDx0ZXh0IHg9IjEyOCIgeT0iODMiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTAiIGZpbGw9IiM3ZjFkMWQiIGZvbnQtd2VpZ2h0PSJib2xkIj7Yqti62YrYsSDYtNmD2YQg2KfZhNmF2YjZgti5INin2YTZhti02Lc8L3RleHQ+CiAgICAgICAgPHRleHQgeD0iMTIwIiB5PSIxMTgiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTEiIGZpbGw9IiM3ZjFkMWQiPtmK2LHYqtio2Lcg2KjZhdmI2YLYuSDYqtmG2LjZitmF2Yog2KzYp9mG2KjZijwvdGV4dD4KICAgICAgPC9nPgogICAgPC9zdmc+", "diag_gel_pcr": "data:image/svg+xml;base64,PHN2ZyBzdHlsZT0iZm9udC1mYW1pbHk6VGFob21hLEFyaWFsLHNhbnMtc2VyaWY7ZGlyZWN0aW9uOnJ0bDsiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgdmlld0JveD0iMCAwIDU2MCAxOTAiIHJvbGU9ImltZyIgYXJpYS1sYWJlbD0i2KfZhNmB2LXZhCDYp9mE2YPZh9ix2KjYp9im2Yog2KfZhNmH2YTYp9mF2YoiPgogICAgICA8cmVjdCB3aWR0aD0iNTYwIiBoZWlnaHQ9IjE5MCIgcng9IjE0IiBmaWxsPSIjZjhmYWZjIiBzdHJva2U9IiNjYmQ1ZTEiLz4KICAgICAgPHRleHQgeD0iMjgwIiB5PSIyNCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxNCIgZm9udC13ZWlnaHQ9ImJvbGQiIGZpbGw9IiMwZjE3MmEiPtmF2KjYr9ijINin2YTZgdi12YQg2KfZhNmD2YfYsdio2KfYptmKINin2YTZh9mE2KfZhdmKINmE2YLYt9i5IEROQTwvdGV4dD4KICAgICAgPHJlY3QgeD0iNzAiIHk9IjQyIiB3aWR0aD0iNDIwIiBoZWlnaHQ9IjExNSIgcng9IjgiIGZpbGw9IiNlMmU4ZjAiIHN0cm9rZT0iIzQ3NTU2OSIvPgogICAgICA8dGV4dCB4PSI1MCIgeT0iNjUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTMiIGZvbnQtd2VpZ2h0PSJib2xkIiBmaWxsPSIjZGMyNjI2Ij7Zgti32KggKC0pPC90ZXh0PgogICAgICA8dGV4dCB4PSI1MTUiIHk9IjY1IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjEzIiBmb250LXdlaWdodD0iYm9sZCIgZmlsbD0iIzE2YTM0YSI+2YLYt9ioICgrKTwvdGV4dD4KICAgICAgPHJlY3QgeD0iOTAiIHk9IjU1IiB3aWR0aD0iMTIiIGhlaWdodD0iMjIiIGZpbGw9IiMxZTI5M2IiLz4KICAgICAgPHJlY3QgeD0iOTAiIHk9IjkwIiB3aWR0aD0iMTIiIGhlaWdodD0iMjIiIGZpbGw9IiMxZTI5M2IiLz4KICAgICAgPHJlY3QgeD0iOTAiIHk9IjEyNSIgd2lkdGg9IjEyIiBoZWlnaHQ9IjIyIiBmaWxsPSIjMWUyOTNiIi8+CiAgICAgIDxyZWN0IHg9IjE2NSIgeT0iNTciIHdpZHRoPSIxMCIgaGVpZ2h0PSIxOCIgZmlsbD0iIzBmNzY2ZSIvPgogICAgICA8cmVjdCB4PSIyOTAiIHk9IjU3IiB3aWR0aD0iMTAiIGhlaWdodD0iMTgiIGZpbGw9IiMwZjc2NmUiLz4KICAgICAgPHJlY3QgeD0iNDE1IiB5PSI1NyIgd2lkdGg9IjEwIiBoZWlnaHQ9IjE4IiBmaWxsPSIjMGY3NjZlIi8+CiAgICAgIDxyZWN0IHg9IjIxMCIgeT0iOTIiIHdpZHRoPSIxMCIgaGVpZ2h0PSIxOCIgZmlsbD0iIzI1NjNlYiIvPgogICAgICA8cmVjdCB4PSIzNzAiIHk9IjkyIiB3aWR0aD0iMTAiIGhlaWdodD0iMTgiIGZpbGw9IiMyNTYzZWIiLz4KICAgICAgPHJlY3QgeD0iMTY1IiB5PSIxMjciIHdpZHRoPSIxMCIgaGVpZ2h0PSIxOCIgZmlsbD0iIzBmNzY2ZSIvPgogICAgICA8cmVjdCB4PSIyOTAiIHk9IjEyNyIgd2lkdGg9IjEwIiBoZWlnaHQ9IjE4IiBmaWxsPSIjMGY3NjZlIi8+CiAgICAgIDxyZWN0IHg9IjQxNSIgeT0iMTI3IiB3aWR0aD0iMTAiIGhlaWdodD0iMTgiIGZpbGw9IiMwZjc2NmUiLz4KICAgICAgPHRleHQgeD0iMjgwIiB5PSIxNzYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTEuNSIgZm9udC13ZWlnaHQ9ImJvbGQiIGZpbGw9IiMwZjE3MmEiPtiq2KrYrNmHINmC2LfYuSBETkEg2KfZhNiz2KfZhNio2Kkg2YTZhNmC2LfYqCDYp9mE2YXZiNis2Kgg2YjYqtiq2K3YsdmDINin2YTZgti32Lkg2KfZhNij2LXYutixINmF2LPYp9mB2Kkg2KPYqNi52K88L3RleHQ+CiAgICA8L3N2Zz4=", "diag_nitrogen": "data:image/svg+xml;base64,PHN2ZyBzdHlsZT0iZm9udC1mYW1pbHk6VGFob21hLEFyaWFsLHNhbnMtc2VyaWY7ZGlyZWN0aW9uOnJ0bDsiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgdmlld0JveD0iMCAwIDU2MCAxOTAiIHJvbGU9ImltZyIgYXJpYS1sYWJlbD0i2K/ZiNix2Kkg2KfZhNmG2YrYqtix2YjYrNmK2YYiPgogICAgICA8cmVjdCB3aWR0aD0iNTYwIiBoZWlnaHQ9IjE5MCIgcng9IjE0IiBmaWxsPSIjZjhmYWZjIiBzdHJva2U9IiNjYmQ1ZTEiLz4KICAgICAgPHRleHQgeD0iMjgwIiB5PSIyNCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxNCIgZm9udC13ZWlnaHQ9ImJvbGQiIGZpbGw9IiMwZjE3MmEiPtin2YTZhdix2KfYrdmEINin2YTYsdim2YrYs9ipINmE2K/ZiNix2Kkg2KfZhNmG2YrYqtix2YjYrNmK2YYg2YHZiiDYp9mE2YbYuNin2YUg2KfZhNio2YrYptmKPC90ZXh0PgogICAgICA8cmVjdCB4PSIyMDAiIHk9IjM4IiB3aWR0aD0iMTYwIiBoZWlnaHQ9IjM0IiByeD0iOCIgZmlsbD0iI2RiZWFmZSIgc3Ryb2tlPSIjMjU2M2ViIi8+CiAgICAgIDx0ZXh0IHg9IjI4MCIgeT0iNjAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTIiIGZvbnQtd2VpZ2h0PSJib2xkIiBmaWxsPSIjMWU0MGFmIj7ZhtmK2KrYsdmI2KzZitmGINis2YjZiiAoTuKCgiA3OCUpPC90ZXh0PgogICAgICA8cmVjdCB4PSIzNzAiIHk9IjEwNSIgd2lkdGg9IjE2NSIgaGVpZ2h0PSI1OCIgcng9IjgiIGZpbGw9IiNkY2ZjZTciIHN0cm9rZT0iIzE2YTM0YSIvPgogICAgICA8dGV4dCB4PSI0NTIiIHk9IjEyOCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxMiIgZm9udC13ZWlnaHQ9ImJvbGQiIGZpbGw9IiMxNjY1MzQiPtiq2KvYqNmK2Kog2KfZhNmG2YrYqtix2YjYrNmK2YY8L3RleHQ+CiAgICAgIDx0ZXh0IHg9IjQ1MiIgeT0iMTQ4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjEwLjUiIGZpbGw9IiMxNDUzMmQiPtio2YPYqtmK2LHZitinINin2YTYudmC2K8g2KfZhNis2LDYsdmK2KkgKyDYp9mE2KjYsdmCPC90ZXh0PgogICAgICA8cmVjdCB4PSIxOTUiIHk9IjEwNSIgd2lkdGg9IjE2MCIgaGVpZ2h0PSI1OCIgcng9IjgiIGZpbGw9IiNmZWYzYzciIHN0cm9rZT0iI2Q5NzcwNiIvPgogICAgICA8dGV4dCB4PSIyNzUiIHk9IjEyOCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxMiIgZm9udC13ZWlnaHQ9ImJvbGQiIGZpbGw9IiM5MjQwMGUiPtin2YTZhtiq2LHYqtipICjYo9mF2YjZhtmK2Kcg4oaQINmG2KrYsdin2KopPC90ZXh0PgogICAgICA8dGV4dCB4PSIyNzUiIHk9IjE0OCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxMC41IiBmaWxsPSIjNzgzNTBmIj7ZitmF2KrYtdmH2Kcg2KfZhNmG2KjYp9iqINmE2KjZhtin2KEg2KfZhNio2LHZiNiq2YrZhjwvdGV4dD4KICAgICAgPHJlY3QgeD0iMjAiIHk9IjEwNSIgd2lkdGg9IjE2MCIgaGVpZ2h0PSI1OCIgcng9IjgiIGZpbGw9IiNmZWUyZTIiIHN0cm9rZT0iI2RjMjYyNiIvPgogICAgICA8dGV4dCB4PSIxMDAiIHk9IjEyOCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxMiIgZm9udC13ZWlnaHQ9ImJvbGQiIGZpbGw9IiM5OTFiMWIiPtil2LLYp9mE2Kkg2KfZhNmG2KrYsdiq2Kk8L3RleHQ+CiAgICAgIDx0ZXh0IHg9IjEwMCIgeT0iMTQ4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjEwLjUiIGZpbGw9IiM3ZjFkMWQiPtil2LnYp9iv2Kkg2KfZhNi62KfYsiDZhNmE2LrZhNin2YEg2KfZhNis2YjZijwvdGV4dD4KICAgIDwvc3ZnPg==", "diag_5e_cycle": "data:image/svg+xml;base64,PHN2ZyBzdHlsZT0iZm9udC1mYW1pbHk6VGFob21hLEFyaWFsLHNhbnMtc2VyaWY7ZGlyZWN0aW9uOnJ0bDsiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgdmlld0JveD0iMCAwIDU2MCAxNzUiIHJvbGU9ImltZyIgYXJpYS1sYWJlbD0i2K/ZiNix2Kkg2KfZhNiq2LnZhNmFINin2YTYrtmF2KfYs9mK2KkiPgogICAgICA8cmVjdCB3aWR0aD0iNTYwIiBoZWlnaHQ9IjE3NSIgcng9IjE0IiBmaWxsPSIjZjhmYWZjIiBzdHJva2U9IiNjYmQ1ZTEiLz4KICAgICAgPHRleHQgeD0iMjgwIiB5PSIyNSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxNCIgZm9udC13ZWlnaHQ9ImJvbGQiIGZpbGw9IiMwZjE3MmEiPtmF2LHYp9it2YQg2K/ZiNix2Kkg2KfZhNiq2LnZhNmFINin2YTYrtmF2KfYs9mK2Kkg2KfZhNio2YbYp9im2YrYqTwvdGV4dD4KICAgICAgPGcgZm9udC1zaXplPSIxMiIgZm9udC13ZWlnaHQ9ImJvbGQiIHRleHQtYW5jaG9yPSJtaWRkbGUiPgogICAgICAgIDxyZWN0IHg9IjQ0NSIgeT0iNTUiIHdpZHRoPSI5NSIgaGVpZ2h0PSI4MiIgcng9IjEwIiBmaWxsPSIjZGJlYWZlIiBzdHJva2U9IiMyNTYzZWIiLz4KICAgICAgICA8dGV4dCB4PSI0OTIiIHk9IjEwMCIgZmlsbD0iIzFlNDBhZiI+MS4g2KfZhNiq2YfZitim2Kk8L3RleHQ+CiAgICAgICAgPHJlY3QgeD0iMzM4IiB5PSI1NSIgd2lkdGg9Ijk1IiBoZWlnaHQ9IjgyIiByeD0iMTAiIGZpbGw9IiNjY2ZiZjEiIHN0cm9rZT0iIzBkOTQ4OCIvPgogICAgICAgIDx0ZXh0IHg9IjM4NSIgeT0iMTAwIiBmaWxsPSIjMTE1ZTU5Ij4yLiDYp9mE2KfYs9iq2YPYtNin2YE8L3RleHQ+CiAgICAgICAgPHJlY3QgeD0iMjMyIiB5PSI1NSIgd2lkdGg9Ijk1IiBoZWlnaHQ9IjgyIiByeD0iMTAiIGZpbGw9IiNmZWYzYzciIHN0cm9rZT0iI2Q5NzcwNiIvPgogICAgICAgIDx0ZXh0IHg9IjI3OSIgeT0iMTAwIiBmaWxsPSIjOTI0MDBlIj4zLiDYp9mE2KrZgdiz2YrYsTwvdGV4dD4KICAgICAgICA8cmVjdCB4PSIxMjYiIHk9IjU1IiB3aWR0aD0iOTUiIGhlaWdodD0iODIiIHJ4PSIxMCIgZmlsbD0iI2VkZTlmZSIgc3Ryb2tlPSIjN2MzYWVkIi8+CiAgICAgICAgPHRleHQgeD0iMTczIiB5PSIxMDAiIGZpbGw9IiM1YjIxYjYiPjQuINin2YTYqtmI2LPYuTwvdGV4dD4KICAgICAgICA8cmVjdCB4PSIyMCIgeT0iNTUiIHdpZHRoPSI5NSIgaGVpZ2h0PSI4MiIgcng9IjEwIiBmaWxsPSIjZGNmY2U3IiBzdHJva2U9IiMxNmEzNGEiLz4KICAgICAgICA8dGV4dCB4PSI2NyIgeT0iMTAwIiBmaWxsPSIjMTY2NTM0Ij41LiDYp9mE2KrZgtmI2YrZhTwvdGV4dD4KICAgICAgPC9nPgogICAgPC9zdmc+", "diag_punnett_x": "data:image/svg+xml;base64,PHN2ZyBzdHlsZT0iZm9udC1mYW1pbHk6VGFob21hLEFyaWFsLHNhbnMtc2VyaWY7ZGlyZWN0aW9uOnJ0bDsiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgdmlld0JveD0iMCAwIDU2MCAxODUiIHJvbGU9ImltZyIgYXJpYS1sYWJlbD0i2KfZhNmI2LHYp9ir2Kkg2KfZhNmF2LHYqtio2LfYqSDYqNin2YTYrNmG2LMiPgogICAgICA8cmVjdCB3aWR0aD0iNTYwIiBoZWlnaHQ9IjE4NSIgcng9IjE0IiBmaWxsPSIjZjhmYWZjIiBzdHJva2U9IiNjYmQ1ZTEiLz4KICAgICAgPHRleHQgeD0iMjgwIiB5PSIyNCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxNCIgZm9udC13ZWlnaHQ9ImJvbGQiIGZpbGw9IiMwZjE3MmEiPtiq2YjYp9ix2Ksg2LXZgdipINmF2KrZhtit2YrYqSDZhdix2KrYqNi32Kkg2KjYp9mE2YPYsdmI2YXZiNiz2YjZhSBYICjYo9mFINit2KfZhdmE2Kkgw5cg2KPYqCDYs9mE2YrZhSk8L3RleHQ+CiAgICAgIDxyZWN0IHg9IjEzMCIgeT0iNDIiIHdpZHRoPSIzMDAiIGhlaWdodD0iMTIwIiByeD0iOCIgZmlsbD0iI2ZmZmZmZiIgc3Ryb2tlPSIjOTRhM2I4Ii8+CiAgICAgIDxsaW5lIHgxPSIyMzAiIHkxPSI0MiIgeDI9IjIzMCIgeTI9IjE2MiIgc3Ryb2tlPSIjY2JkNWUxIiBzdHJva2Utd2lkdGg9IjEuNSIvPgogICAgICA8bGluZSB4MT0iMzMwIiB5MT0iNDIiIHgyPSIzMzAiIHkyPSIxNjIiIHN0cm9rZT0iI2NiZDVlMSIgc3Ryb2tlLXdpZHRoPSIxLjUiLz4KICAgICAgPGxpbmUgeDE9IjEzMCIgeTE9IjgyIiB4Mj0iNDMwIiB5Mj0iODIiIHN0cm9rZT0iI2NiZDVlMSIgc3Ryb2tlLXdpZHRoPSIxLjUiLz4KICAgICAgPGxpbmUgeDE9IjEzMCIgeTE9IjEyMiIgeDI9IjQzMCIgeTI9IjEyMiIgc3Ryb2tlPSIjY2JkNWUxIiBzdHJva2Utd2lkdGg9IjEuNSIvPgogICAgICA8ZyB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjEyIiBmb250LXdlaWdodD0iYm9sZCI+CiAgICAgICAgPHRleHQgeD0iMTgwIiB5PSI2NyIgZmlsbD0iIzY0NzQ4YiI+2KfZhNij2YXYtNin2Kw8L3RleHQ+PHRleHQgeD0iMjgwIiB5PSI2NyIgZmlsbD0iIzBmNzY2ZSI+WOG0tCAo2KfZhNij2YUpPC90ZXh0Pjx0ZXh0IHg9IjM4MCIgeT0iNjciIGZpbGw9IiNiNDUzMDkiPljKsCAo2KfZhNij2YUpPC90ZXh0PgogICAgICAgIDx0ZXh0IHg9IjE4MCIgeT0iMTA3IiBmaWxsPSIjMWQ0ZWQ4Ij5Y4bS0ICjYp9mE2KPYqCk8L3RleHQ+PHRleHQgeD0iMjgwIiB5PSIxMDciIGZpbGw9IiMxNTgwM2QiPljhtLRY4bS0ICjYo9mG2KvZiSDYs9mE2YrZhdipKTwvdGV4dD48dGV4dCB4PSIzODAiIHk9IjEwNyIgZmlsbD0iI2I0NTMwOSI+WOG0tFjKsCAo2KPZhtir2Ykg2K3Yp9mF2YTYqSk8L3RleHQ+CiAgICAgICAgPHRleHQgeD0iMTgwIiB5PSIxNDciIGZpbGw9IiMxZDRlZDgiPlkgKNin2YTYo9ioKTwvdGV4dD48dGV4dCB4PSIyODAiIHk9IjE0NyIgZmlsbD0iIzE1ODAzZCI+WOG0tFkgKNiw2YPYsSDYs9mE2YrZhSk8L3RleHQ+PHRleHQgeD0iMzgwIiB5PSIxNDciIGZpbGw9IiNkYzI2MjYiPljKsFkgKNiw2YPYsSDZhdi12KfYqCk8L3RleHQ+CiAgICAgIDwvZz4KICAgIDwvc3ZnPg==", "diag_microscope": "data:image/svg+xml;base64,PHN2ZyBzdHlsZT0iZm9udC1mYW1pbHk6VGFob21hLEFyaWFsLHNhbnMtc2VyaWY7ZGlyZWN0aW9uOnJ0bDsiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgdmlld0JveD0iMCAwIDU2MCAxNzUiIHJvbGU9ImltZyIgYXJpYS1sYWJlbD0i2K3Ys9in2Kgg2YLZiNipINin2YTYqtmD2KjZitixIj4KICAgICAgPHJlY3Qgd2lkdGg9IjU2MCIgaGVpZ2h0PSIxNzUiIHJ4PSIxNCIgZmlsbD0iI2Y4ZmFmYyIgc3Ryb2tlPSIjY2JkNWUxIi8+CiAgICAgIDx0ZXh0IHg9IjI4MCIgeT0iMjUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTQiIGZvbnQtd2VpZ2h0PSJib2xkIiBmaWxsPSIjMGYxNzJhIj7Yp9mE2LnZhNin2YLYqSDYqNmK2YYg2YLZiNipINin2YTYqtmD2KjZitixINmI2YXYrNin2YQg2KfZhNix2KTZitipINmB2Yog2KfZhNmF2KzZh9ixINin2YTYttmI2KbZijwvdGV4dD4KICAgICAgPHJlY3QgeD0iNDAiIHk9IjQ4IiB3aWR0aD0iNDgwIiBoZWlnaHQ9IjU4IiByeD0iMTIiIGZpbGw9IiNlMGYyZmUiIHN0cm9rZT0iIzAyODRjNyIvPgogICAgICA8dGV4dCB4PSIyODAiIHk9IjgyIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjE1IiBmb250LXdlaWdodD0iYm9sZCIgZmlsbD0iIzBjNGE2ZSI+2KfZhNiq2YPYqNmK2LEg2KfZhNmD2YTZiiA9INmC2YjYqSDYp9mE2LnYr9iz2Kkg2KfZhNi52YrZhtmK2Kkgw5cg2YLZiNipINin2YTYudiv2LPYqSDYp9mE2LTZitim2YrYqTwvdGV4dD4KICAgICAgPHRleHQgeD0iMjgwIiB5PSIxMzUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTIiIGZpbGw9IiMzMzQxNTUiPtmD2YTZhdinINin2LHYqtmB2LnYqiDZgtmI2Kkg2KfZhNiq2YPYqNmK2LEg2LbYp9mCINmF2KzYp9mEINin2YTYsdik2YrYqSDZiNmC2YTZkdiqINi02K/YqSDYp9mE2KXYttin2KHYqSDYp9mE2YjYp9i12YTYqSDZhNmE2LnZitmGPC90ZXh0PgogICAgPC9zdmc+"};
+    var SANDBOX_BANK = null;
+
+    var STORAGE_SESSION = "ahyai_pro_session_v3";
+    var STORAGE_DEVICE = "ahyai_pro_device_id_v3";
+    var STORAGE_PROGRESS = "ahyai_pro_exam_progress_v3";
+    var STORAGE_HISTORY = "ahyai_pro_attempt_history_v3";
+
+    document.querySelectorAll(".store-buy-link").forEach(function(a) { a.href = CONFIG.STORE_URL || "#"; });
+    if (CONFIG.API_URL) {
+      var sb = document.getElementById("merchant-sandbox-box");
+      if (sb) sb.classList.add("hidden");
+      document.getElementById("mode-status-pill").textContent = "🟢 متصل بخادم التفعيل السحابي";
+    }
+
+    var session = null;
+    var bank = null;
+    var progress = null;
+    var attemptHistory = [];
+    var demoState = { idx: 0, answers: {}, done: false };
+    var timerId = null;
+    var modalCb = null;
+    var isStartingAttempt = false;
+
+    function esc(s) {
+      return String(s == null ? "" : s)
+        .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+    }
+    function safeGet(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } }
+    function safeSet(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+    function safeDel(k) { try { localStorage.removeItem(k); } catch (e) {} }
+
+    function getOrCreateDeviceToken() {
+      var tok = null;
+      try { tok = localStorage.getItem(STORAGE_DEVICE); } catch (e) {}
+      if (!tok) {
+        tok = "DEV-" + Math.random().toString(36).slice(2, 10).toUpperCase() + "-" + Date.now().toString(36).toUpperCase();
+        try { localStorage.setItem(STORAGE_DEVICE, tok); } catch (e) {}
+      }
+      return tok;
+    }
+
+    function shuffleArray(arr) {
+      var copy = arr.slice();
+      for (var i = copy.length - 1; i > 0; i--) {
+        var j = Math.floor(Math.random() * (i + 1));
+        var tmp = copy[i]; copy[i] = copy[j]; copy[j] = tmp;
+      }
+      return copy;
+    }
+
+    function shuffleQuestionOptions(q, runNum) {
+      var pairs = q.options.map(function(txt, idx) { return { txt: txt, isCorrect: idx === q.correct }; });
+      var mixed = shuffleArray(pairs);
+      var newCorrect = 0;
+      var newOpts = mixed.map(function(p, idx) {
+        if (p.isCorrect) newCorrect = idx;
+        return p.txt;
+      });
+      return {
+        runNum: runNum,
+        id: q.id,
+        std: q.std,
+        indicator: q.indicator,
+        text: q.text,
+        options: newOpts,
+        correct: newCorrect,
+        questionDiagram: q.questionDiagram || null,
+        feedback: q.feedback
+      };
+    }
+
+    // 3 Equivalent Forms + Adaptive Smart Mix Engine (Attempt 4+) + Double Shuffle
+    function buildExamRun(attemptNum, prevStdScores) {
+      var forms = (bank && bank.examForms && bank.examForms.length) ? bank.examForms : [];
+      var selectedRaw = [];
+      var formLabel = "";
+      var formDesc = "";
+
+      if (attemptNum <= 1 && forms[0]) {
+        selectedRaw = forms[0].slice();
+        formLabel = "النموذج 1 — التشخيص القبلي";
+        formDesc = "36 سؤالاً (3 لكل معيار) بتبديل مزدوج للأسئلة والبدائل";
+      } else if (attemptNum === 2 && forms[1]) {
+        selectedRaw = forms[1].slice();
+        formLabel = "النموذج 2 — قياس التحسن البعدي";
+        formDesc = "36 سؤالاً جديداً بالكامل (0% تكرار مع النموذج الأول)";
+      } else if (attemptNum === 3 && forms[2]) {
+        selectedRaw = forms[2].slice();
+        formLabel = "النموذج 3 — المحاكاة النهائية";
+        formDesc = "36 سؤالاً جديداً بالكامل لجاهزية ليلة الاختبار";
+      } else {
+        // Attempt 4+: Adaptive Smart Mix (60% weak standards <80%, 40% other standards)
+        formLabel = "نموذج تكيفي ذكي (المحاولة " + attemptNum + ")";
+        var allPool = [];
+        forms.forEach(function(f) { allPool = allPool.concat(f); });
+        var weakIds = [];
+        var strongIds = [];
+        if (prevStdScores) {
+          bank.standards.forEach(function(s) {
+            var sc = prevStdScores[s.id];
+            if (!sc || sc.pct < 80) weakIds.push(s.id);
+            else strongIds.push(s.id);
+          });
+        }
+        if (weakIds.length > 0 && strongIds.length > 0) {
+          var weakPool = shuffleArray(allPool.filter(function(q) { return weakIds.indexOf(q.std) !== -1; }));
+          var strongPool = shuffleArray(allPool.filter(function(q) { return strongIds.indexOf(q.std) !== -1; }));
+          var targetWeak = Math.min(22, weakPool.length);
+          var targetStrong = Math.min(36 - targetWeak, strongPool.length);
+          selectedRaw = weakPool.slice(0, targetWeak).concat(strongPool.slice(0, targetStrong));
+          if (selectedRaw.length < 36) {
+            var usedIds = {};
+            selectedRaw.forEach(function(q) { usedIds[q.id] = true; });
+            var extra = shuffleArray(allPool.filter(function(q) { return !usedIds[q.id]; }));
+            selectedRaw = selectedRaw.concat(extra.slice(0, 36 - selectedRaw.length));
+          }
+          formDesc = "توزيع تكيفي: 60% تركيز على فجواتك السابقة + 40% تثبيت شامل";
+        } else {
+          // Balanced random 3 per standard across the 108-Q pool
+          bank.standards.forEach(function(s) {
+            var stdPool = shuffleArray(allPool.filter(function(q) { return q.std === s.id; }));
+            selectedRaw = selectedRaw.concat(stdPool.slice(0, 3));
+          });
+          formDesc = "توليفة شاملة متوازنة من بنك الـ 108 أسئلة (3 لكل معيار)";
+        }
+      }
+
+      var shuffledQs = shuffleArray(selectedRaw);
+      var prepared = shuffledQs.map(function(q, idx) {
+        return shuffleQuestionOptions(q, idx + 1);
+      });
+      return {
+        attemptNum: attemptNum,
+        formLabel: formLabel,
+        formDesc: formDesc,
+        questions: prepared
+      };
+    }
+
+    function fmtMMSS(sec) {
+      var s = Math.max(0, Math.floor(sec));
+      var m = Math.floor(s / 60), r = s % 60;
+      return (m < 10 ? "0" : "") + m + ":" + (r < 10 ? "0" : "") + r;
+    }
+
+    function toast(msg) {
+      var t = document.getElementById("app-toast");
+      t.textContent = msg;
+      t.classList.remove("hidden");
+      clearTimeout(toast._t);
+      toast._t = setTimeout(function() { t.classList.add("hidden"); }, 3200);
+    }
+
+    function openModal(title, body, okText, cb) {
+      document.getElementById("modal-title").textContent = title;
+      document.getElementById("modal-body").textContent = body;
+      document.getElementById("modal-ok").textContent = okText || "تأكيد";
+      modalCb = cb;
+      document.getElementById("app-modal").classList.remove("hidden");
+    }
+    function closeModal() { document.getElementById("app-modal").classList.add("hidden"); modalCb = null; }
+
+    function renderDiagram(diagId) {
+      if (!diagId || !PUBLIC_DIAGRAMS[diagId]) return "";
+      return '<div class="diagram-box"><img class="diagram-img" src="' + PUBLIC_DIAGRAMS[diagId] + '" alt="رسم علمي توضيحي" style="width:100%;max-width:580px;height:auto;display:block;margin:0 auto;border-radius:10px;" /></div>';
+    }
+
+    function renderVideoCardHTML(stdObj, v, scorePct) {
+      return '<a class="yt-card" href="' + esc(v.url) + '" target="_blank" rel="noopener noreferrer">' +
+        '<div>' +
+          '<div class="yt-top">' +
+            '<span class="yt-play">▶ شرح يوتيوب</span>' +
+            '<span class="badge b-navy">معيار ' + esc(stdObj.code) + (scorePct !== undefined ? ' (' + scorePct + '%)' : '') + '</span>' +
+          '</div>' +
+          '<div class="yt-title">' + esc(v.title) + '</div>' +
+        '</div>' +
+        '<div class="yt-meta">📺 ' + esc(v.channel) + ' • ⏱️ ' + esc(v.duration) + '</div>' +
+      '</a>';
+    }
+
+    function updateWatermark() {
+      var wm = document.getElementById("watermark-layer");
+      if (!session) { wm.classList.add("hidden"); wm.innerHTML = ""; return; }
+      var label = esc(session.customerName + " • " + session.code);
+      var html = "";
+      for (var i = 0; i < 12; i++) html += '<div class="wm-item">' + label + '</div>';
+      wm.innerHTML = html;
+      wm.classList.remove("hidden");
+    }
+
+    function updateRibbon() {
+      var rib = document.getElementById("sub-ribbon");
+      if (!session) { rib.classList.add("hidden"); return; }
+      rib.classList.remove("hidden");
+      document.getElementById("sub-customer-name").textContent = "👤 " + session.customerName;
+      document.getElementById("sub-plan-chip").textContent = session.planName;
+      document.getElementById("sub-days-chip").textContent = "⏳ متبقي " + session.daysLeft + " يوماً (حتى " + session.expiresAt + ")";
+      document.getElementById("sub-attempts-chip").textContent = "🎯 المحاولات: " + session.attemptsUsed + " / " + session.maxAttempts;
+    }
+
+    function showView(name) {
+      stopTimer();
+      ["landing", "demo", "dashboard", "exam", "results", "remedial"].forEach(function(v) {
+        document.getElementById("view-" + v).classList.toggle("hidden", v !== name);
+      });
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      if (name === "demo") renderDemo();
+      else if (name === "dashboard") renderDashboard();
+      else if (name === "exam") { renderExam(); startTimer(); }
+      else if (name === "results") renderResults();
+      else if (name === "remedial") renderRemedial();
+    }
+
+    function callApi(payload) {
+      if (CONFIG.API_URL) {
+        return fetch(CONFIG.API_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload),
+          redirect: "follow"
+        }).then(function(r) { return r.json(); });
+      }
+      if (IS_LIVE_BUILD || !SANDBOX_BANK) {
+        return Promise.resolve({
+          ok: false,
+          error: "لم يتم ربط رابط خادم Google Apps Script (API_URL) في ملف الإنتاج بعد."
+        });
+      }
+      // Merchant Preview Sandbox Mode (PREVIEW build only)
+      return new Promise(function(resolve) {
+        setTimeout(function() {
+          if (payload.action === "activate") {
+            var c = String(payload.code || "").toUpperCase();
+            if (c === "EXPIRED-01") {
+              resolve({ ok: false, error: "انتهت صلاحية هذا الكود (14 يوماً). يمكنك تجديد الاشتراك من المتجر." });
+              return;
+            }
+            var plans = {
+              "DEMO-30D": { planName: "باقة تجريبية (30 يوماً)", daysLeft: 30, maxAttempts: 3 },
+              "VIP-60D": { planName: "باقة الجاهزية الكاملة (60 يوماً)", daysLeft: 60, maxAttempts: 5 }
+            };
+            var p = plans[c];
+            if (!p) {
+              resolve({ ok: false, error: "كود غير صحيح. جرّب VIP-60D أو DEMO-30D في وضع المعاينة." });
+              return;
+            }
+            var exp = new Date(Date.now() + p.daysLeft * 86400000).toISOString().slice(0, 10);
+            var prev = safeGet(STORAGE_SESSION);
+            var used = (prev && prev.code === c) ? (prev.attemptsUsed || 0) : 0;
+            resolve({
+              ok: true,
+              session: {
+                code: c,
+                customerName: payload.customerName || "مشترك تجريبي",
+                planName: p.planName,
+                daysLeft: p.daysLeft,
+                expiresAt: exp,
+                maxAttempts: p.maxAttempts,
+                attemptsUsed: used,
+                deviceToken: payload.deviceToken
+              },
+              bank: SANDBOX_BANK
+            });
+            return;
+          }
+          if (payload.action === "start_attempt") {
+            if (session.attemptsUsed >= session.maxAttempts) {
+              resolve({ ok: false, error: "استنفدت جميع المحاولات المتاحة في باقتك (" + session.maxAttempts + " محاولات)." });
+              return;
+            }
+            session.attemptsUsed += 1;
+            safeSet(STORAGE_SESSION, session);
+            resolve({ ok: true, attemptsUsed: session.attemptsUsed, maxAttempts: session.maxAttempts, daysLeft: session.daysLeft });
+            return;
+          }
+          resolve({ ok: true });
+        }, 220);
+      });
+    }
+
+    function loadHistoryForCode(code) {
+      var allH = safeGet(STORAGE_HISTORY) || {};
+      return Array.isArray(allH[code]) ? allH[code] : [];
+    }
+    function saveHistoryForCode(code, list) {
+      var allH = safeGet(STORAGE_HISTORY) || {};
+      allH[code] = list;
+      safeSet(STORAGE_HISTORY, allH);
+    }
+
+    function completeActivation(res, silent) {
+      session = res.session;
+      bank = res.bank;
+      safeSet(STORAGE_SESSION, session);
+      progress = safeGet(STORAGE_PROGRESS);
+      if (progress && progress.code !== session.code) progress = null;
+      attemptHistory = loadHistoryForCode(session.code);
+      updateRibbon();
+      updateWatermark();
+      if (!silent) toast("تم تفعيل اشتراكك بنجاح!");
+      showView("dashboard");
+    }
+
+    // Auto-restore & server re-validation on page refresh
+    function bootRestoreSession() {
+      var saved = safeGet(STORAGE_SESSION);
+      if (!saved || !saved.code) return;
+      callApi({
+        action: "activate",
+        code: saved.code,
+        customerName: saved.customerName || "",
+        deviceToken: getOrCreateDeviceToken()
+      }).then(function(res) {
+        if (res && res.ok && res.bank && res.bank.examForms) {
+          completeActivation(res, true);
+          toast("تمت استعادة جلستك تلقائياً");
+        } else {
+          safeDel(STORAGE_SESSION);
+          if (res && res.error) {
+            var errBox = document.getElementById("gate-error");
+            errBox.textContent = res.error;
+            errBox.classList.remove("hidden");
+          }
+        }
+      }).catch(function() {});
+    }
+
+    document.querySelectorAll("[data-fill-code]").forEach(function(el) {
+      el.addEventListener("click", function() {
+        document.getElementById("gate-code").value = el.getAttribute("data-fill-code");
+        if (!document.getElementById("gate-name").value.trim()) {
+          document.getElementById("gate-name").value = "مشترك تجريبي";
+        }
+      });
+    });
+
+    document.getElementById("btn-activate-code").addEventListener("click", function() {
+      var btn = this;
+      var errBox = document.getElementById("gate-error");
+      errBox.classList.add("hidden");
+      var code = document.getElementById("gate-code").value.trim().toUpperCase();
+      var name = document.getElementById("gate-name").value.trim();
+      if (!code) {
+        errBox.textContent = "يرجى كتابة كود التفعيل أولاً.";
+        errBox.classList.remove("hidden");
+        return;
+      }
+      btn.disabled = true;
+      btn.textContent = "جاري التحقق من الكود...";
+
+      callApi({
+        action: "activate",
+        code: code,
+        customerName: name,
+        deviceToken: getOrCreateDeviceToken()
+      }).then(function(res) {
+        btn.disabled = false;
+        btn.textContent = "تفعيل الاشتراك والدخول للمنصة";
+        if (!res || !res.ok || !res.bank || !res.bank.examForms) {
+          errBox.textContent = (res && res.error) ? res.error : "تعذر الاتصال بخادم التفعيل أو تحديث بنك الأسئلة.";
+          errBox.classList.remove("hidden");
+          return;
+        }
+        completeActivation(res, false);
+      }).catch(function() {
+        btn.disabled = false;
+        btn.textContent = "تفعيل الاشتراك والدخول للمنصة";
+        errBox.textContent = "تعذر الاتصال بالخادم — تحقق من اتصال الإنترنت أو رابط Web App.";
+        errBox.classList.remove("hidden");
+      });
+    });
+
+    // ========= FREE 6-QUESTION DEMO =========
+    document.getElementById("btn-start-free-demo").addEventListener("click", function() {
+      demoState = { idx: 0, answers: {}, done: false };
+      showView("demo");
+    });
+    document.getElementById("btn-demo-back").addEventListener("click", function() { showView("landing"); });
+
+    function renderDemo() {
+      var cont = document.getElementById("demo-container");
+      if (demoState.done) {
+        var score = 0;
+        PREVIEW_QUESTIONS.forEach(function(q) { if (demoState.answers[q.id] === q.correct) score++; });
+        var pct = Math.round((score / PREVIEW_QUESTIONS.length) * 100);
+        cont.innerHTML = '<div class="card" style="text-align:center;">' +
+          '<div style="font-size:2.4rem;">🎯</div>' +
+          '<h2 style="margin:8px 0;">نتيجتك في التشخيص المصغّر: ' + pct + '% (' + score + ' من 6)</h2>' +
+          '<p style="color:var(--muted); max-width:620px; margin:0 auto 20px;">عند تفعيل اشتراكك ستفتح 3 نماذج اختبارية مستقلة بالكامل (108 أسئلة) + محاولات تكيفية ذكية تستهدف فجواتك + 60 سؤالاً علاجياً (5 لكل معيار) + شروحات يوتيوب موجهة للوصول لدرجة 70+ بثقة.</p>' +
+          '<div style="display:flex; justify-content:center; gap:10px; flex-wrap:wrap;">' +
+            '<button type="button" class="btn btn-teal" id="btn-demo-to-gate">🔐 لدي كود تفعيل — افتح المنصة الكاملة</button>' +
+            '<a href="' + esc(CONFIG.STORE_URL) + '" target="_blank" rel="noopener" class="btn btn-gold">🛒 شراء كود اشتراك الآن</a>' +
+          '</div>' +
+        '</div>';
+        return;
+      }
+      var q = PREVIEW_QUESTIONS[demoState.idx];
+      document.getElementById("demo-progress-text").textContent = "سؤال " + (demoState.idx + 1) + " من " + PREVIEW_QUESTIONS.length;
+      var chosen = demoState.answers[q.id];
+      var answered = chosen !== undefined;
+
+      var opts = q.options.map(function(o, i) {
+        var cls = "opt-btn";
+        if (answered) {
+          if (i === q.correct) cls += " correct";
+          else if (i === chosen) cls += " wrong";
+        }
+        return '<button type="button" class="' + cls + '" data-demo-opt="' + i + '"' + (answered ? ' disabled' : '') + '>' +
+          '<span class="opt-letter">' + LETTERS[i] + '</span><span>' + esc(o) + '</span></button>';
+      }).join("");
+
+      cont.innerHTML = '<div class="card">' +
+        '<div class="q-meta"><span class="badge b-teal">معاينة مجانية • مؤشر ' + esc(q.indicator) + '</span><span class="badge b-navy">سؤال ' + (demoState.idx + 1) + ' / 6</span></div>' +
+        '<div class="q-stem">' + esc(q.text) + '</div>' +
+        renderDiagram(q.questionDiagram, PUBLIC_DIAGRAMS) +
+        '<div class="options-list">' + opts + '</div>' +
+        (answered ? '<div class="feedback-box ' + (chosen === q.correct ? 'ok' : 'bad') + '"><strong>التغذية الراجعة العلمية:</strong> ' + esc(q.feedback) + '</div>' +
+          '<div style="margin-top:16px; text-align:left;"><button type="button" class="btn btn-teal" id="btn-demo-next">' +
+          (demoState.idx < PREVIEW_QUESTIONS.length - 1 ? 'السؤال التالي ←' : 'عرض النتيجة المبدئية ←') + '</button></div>' : '') +
+      '</div>';
+    }
+
+    document.getElementById("demo-container").addEventListener("click", function(e) {
+      var opt = e.target.closest("[data-demo-opt]");
+      if (opt) {
+        var q = PREVIEW_QUESTIONS[demoState.idx];
+        demoState.answers[q.id] = Number(opt.getAttribute("data-demo-opt"));
+        renderDemo();
+        return;
+      }
+      if (e.target.closest("#btn-demo-next")) {
+        if (demoState.idx < PREVIEW_QUESTIONS.length - 1) demoState.idx++;
+        else demoState.done = true;
+        renderDemo();
+        return;
+      }
+      if (e.target.closest("#btn-demo-to-gate")) { showView("landing"); }
+    });
+
+    // ========= SUBSCRIBER DASHBOARD =========
+    function getNextAttemptPreviewLabel() {
+      var nextNum = session.attemptsUsed + 1;
+      if (nextNum === 1) return "النموذج 1 — التشخيص القبلي (36 سؤالاً)";
+      if (nextNum === 2) return "النموذج 2 — قياس التحسن البعدي (36 سؤالاً جديداً)";
+      if (nextNum === 3) return "النموذج 3 — المحاكاة النهائية (36 سؤالاً جديداً)";
+      return "نموذج تكيفي ذكي #" + nextNum + " (60% تركيز على فجواتك)";
+    }
+
+    function renderDashboard() {
+      if (!session || !bank) { showView("landing"); return; }
+      updateRibbon();
+      document.getElementById("dash-welcome-title").textContent = "أهلاً بك، " + session.customerName;
+      document.getElementById("dash-quota-desc").textContent =
+        "باقتك: " + session.planName + " • متبقي " + session.daysLeft + " يوماً • المحاولات المستخدمة: " + session.attemptsUsed + " من " + session.maxAttempts;
+
+      var resumeBtn = document.getElementById("btn-dash-resume");
+      var hasActive = progress && !progress.submitted && progress.examRun && progress.examRun.questions && progress.examRun.questions.length > 0;
+      resumeBtn.classList.toggle("hidden", !hasActive);
+
+      var newBtn = document.getElementById("btn-dash-new-exam");
+      if (session.attemptsUsed >= session.maxAttempts) {
+        newBtn.textContent = "استنفدت جميع المحاولات (" + session.maxAttempts + "/" + session.maxAttempts + ")";
+        newBtn.disabled = true;
+      } else {
+        newBtn.disabled = false;
+        newBtn.textContent = "بدء: " + getNextAttemptPreviewLabel();
+      }
+
+      // Render 4-Stage Roadmap
+      var used = session.attemptsUsed;
+      var steps = [
+        { n: 1, title: "المحاولة 1: النموذج 1", desc: "التشخيص القبلي وكشف الفجوات (36 سؤالاً)" },
+        { n: 2, title: "المحاولة 2: النموذج 2", desc: "قياس التحسن بعد العلاج (36 سؤالاً جديداً)" },
+        { n: 3, title: "المحاولة 3: النموذج 3", desc: "المحاكاة النهائية ليلة الاختبار (36 سؤالاً جديداً)" },
+        { n: 4, title: "المحاولة 4+: تكيفي ذكي", desc: "60% فجواتك السابقة + 40% تثبيت شامل" }
+      ];
+      document.getElementById("dash-roadmap").innerHTML = steps.map(function(st) {
+        var cls = "roadmap-step";
+        var statusTxt = "قادم";
+        if (used >= st.n) { cls += " done"; statusTxt = "✓ تم بدؤه"; }
+        else if (used + 1 === st.n) { cls += " active"; statusTxt = "◀ المحاولة القادمة"; }
+        return '<div class="' + cls + '">' +
+          '<div style="font-size:0.75rem; font-weight:800; color:var(--teal-dark);">' + statusTxt + '</div>' +
+          '<div style="font-weight:900; font-size:0.88rem; margin:3px 0;">' + st.title + '</div>' +
+          '<div style="font-size:0.77rem; color:var(--muted);">' + st.desc + '</div>' +
+        '</div>';
+      }).join("");
+
+      // Render Attempt History Progression
+      var histBox = document.getElementById("dash-history-box");
+      if (attemptHistory && attemptHistory.length > 0) {
+        histBox.classList.remove("hidden");
+        var firstPct = attemptHistory[0].pct;
+        var lastPct = attemptHistory[attemptHistory.length - 1].pct;
+        var delta = lastPct - firstPct;
+        var deltaTag = attemptHistory.length > 1
+          ? ' <span class="badge ' + (delta >= 0 ? 'b-teal' : 'b-gold') + '">' + (delta >= 0 ? '+' : '') + delta + '% تطور عن المحاولة الأولى</span>'
+          : '';
+        histBox.innerHTML = '<div><strong>📈 مسار تطور أدائك نحو هدف 70+:</strong>' + deltaTag + '</div>' +
+          '<div class="history-row">' + attemptHistory.map(function(h) {
+            return '<div class="hist-pill' + (h.pct >= 70 ? ' pass70' : '') + '">' +
+              '<strong>المحاولة ' + h.attemptNum + ': ' + h.pct + '%</strong> (' + h.correctCount + '/' + h.total + ')' +
+              '<div style="font-size:0.74rem; color:var(--muted);">' + esc(h.formLabel) + '</div>' +
+            '</div>';
+          }).join('<span style="font-weight:900; color:var(--muted);">←</span>') + '</div>';
+      } else {
+        histBox.classList.add("hidden");
+      }
+
+      var lastBox = document.getElementById("dash-last-result-box");
+      if (progress && progress.submitted && progress.results) {
+        lastBox.classList.remove("hidden");
+        lastBox.innerHTML = '<div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">' +
+          '<div><strong>آخر تقرير محفوظ (' + esc(progress.examRun ? progress.examRun.formLabel : '') + '): ' + progress.results.pct + '% (' + progress.results.correctCount + '/36)</strong>' +
+          '<div style="font-size:0.82rem; color:var(--muted);">يمكنك مراجعة التقرير والإثراء المرئي أو إكمال استوديو سد الفجوات (5 أسئلة/معيار) دون استهلاك محاولة جديدة.</div></div>' +
+          '<div style="display:flex; gap:8px;">' +
+            '<button type="button" class="btn btn-outline btn-sm" id="btn-dash-view-res">التقرير والإثراء</button>' +
+            '<button type="button" class="btn btn-teal btn-sm" id="btn-dash-open-rem">استوديو سد الفجوات</button>' +
+          '</div></div>';
+      } else {
+        lastBox.classList.add("hidden");
+      }
+    }
+
+    document.getElementById("btn-dash-resume").addEventListener("click", function() { showView("exam"); });
+    document.getElementById("dash-last-result-box").addEventListener("click", function(e) {
+      if (e.target.closest("#btn-dash-view-res")) showView("results");
+      if (e.target.closest("#btn-dash-open-rem")) showView("remedial");
+    });
+
+    document.getElementById("btn-dash-new-exam").addEventListener("click", function() {
+      if (isStartingAttempt) return;
+      var selectedMode = document.querySelector('input[name="pro-mode"]:checked').value;
+      if (session.attemptsUsed >= session.maxAttempts) {
+        toast("استنفدت جميع المحاولات المتاحة في باقتك (" + session.maxAttempts + ").");
+        return;
+      }
+      var nextLabel = getNextAttemptPreviewLabel();
+      openModal(
+        "بدء " + nextLabel + "؟",
+        "سيتم احتساب محاولة واحدة من رصيدك (" + (session.attemptsUsed + 1) + " من " + session.maxAttempts + "). سيتم تبديل ترتيب الأسئلة والبدائل الأربعة تلقائياً، ويمكنك الحفظ والإكمال لاحقاً.",
+        "ابدأ المحاولة الآن",
+        function() {
+          if (isStartingAttempt) return;
+          isStartingAttempt = true;
+          toast("جاري تجهيز النموذج والتحقق من الرصيد...");
+          callApi({ action: "start_attempt", code: session.code, deviceToken: session.deviceToken }).then(function(res) {
+            isStartingAttempt = false;
+            if (!res || !res.ok) {
+              toast((res && res.error) ? res.error : "تعذر بدء المحاولة.");
+              return;
+            }
+            session.attemptsUsed = res.attemptsUsed;
+            if (res.daysLeft !== undefined) session.daysLeft = res.daysLeft;
+            safeSet(STORAGE_SESSION, session);
+            updateRibbon();
+
+            var prevStdScores = (progress && progress.results && progress.results.stdScores)
+              ? progress.results.stdScores
+              : (attemptHistory.length ? attemptHistory[attemptHistory.length - 1].stdScores : null);
+
+            var run = buildExamRun(session.attemptsUsed, prevStdScores);
+            progress = {
+              code: session.code,
+              mode: selectedMode,
+              examRun: run,
+              currentIdx: 0,
+              answers: {},
+              flagged: {},
+              secondsLeft: 50 * 60,
+              elapsedSeconds: 0,
+              submitted: false,
+              results: null,
+              remedial: null
+            };
+            safeSet(STORAGE_PROGRESS, progress);
+            showView("exam");
+          }).catch(function() {
+            isStartingAttempt = false;
+            toast("تعذر الاتصال بالخادم — تحقق من الإنترنت وحاول مجدداً.");
+          });
+        }
+      );
+    });
+
+    // ========= PROTECTED EXAM =========
+    function getActiveExamQuestions() {
+      return (progress && progress.examRun && progress.examRun.questions) ? progress.examRun.questions : [];
+    }
+
+    function startTimer() {
+      stopTimer();
+      updateTimerDisplay();
+      timerId = setInterval(function() {
+        if (!progress) return;
+        progress.elapsedSeconds++;
+        if (progress.mode === "timed") {
+          progress.secondsLeft = Math.max(0, progress.secondsLeft - 1);
+          if (progress.secondsLeft === 0) {
+            stopTimer();
+            submitProExam();
+            return;
+          }
+        }
+        if (progress.elapsedSeconds % 5 === 0) safeSet(STORAGE_PROGRESS, progress);
+        updateTimerDisplay();
+      }, 1000);
+    }
+    function stopTimer() { if (timerId) { clearInterval(timerId); timerId = null; } }
+
+    function updateTimerDisplay() {
+      var badge = document.getElementById("exam-timer-badge");
+      var txt = document.getElementById("exam-timer-text");
+      if (!progress || !badge) return;
+      if (progress.mode === "timed") {
+        txt.textContent = fmtMMSS(progress.secondsLeft);
+        badge.classList.remove("warn", "danger");
+        if (progress.secondsLeft <= 300) badge.classList.add("danger");
+        else if (progress.secondsLeft <= 600) badge.classList.add("warn");
+      } else {
+        txt.textContent = "مرن (" + fmtMMSS(progress.elapsedSeconds) + ")";
+      }
+      var qs = getActiveExamQuestions();
+      var ansN = Object.keys(progress.answers).length;
+      document.getElementById("exam-pace-text").textContent = "الإجابات: " + ansN + " / " + qs.length;
+    }
+
+    function renderExam() {
+      var qs = getActiveExamQuestions();
+      if (!qs.length) { showView("dashboard"); return; }
+      var idx = progress.currentIdx;
+      var q = qs[idx];
+      var std = bank.standards.find(function(s) { return s.id === q.std; });
+      var chosen = progress.answers[q.id];
+      var isFlg = !!progress.flagged[q.id];
+
+      document.getElementById("exam-form-badge").textContent = progress.examRun.formLabel;
+
+      var opts = q.options.map(function(o, i) {
+        return '<button type="button" class="opt-btn' + (chosen === i ? ' selected' : '') + '" data-pro-opt="' + i + '">' +
+          '<span class="opt-letter">' + LETTERS[i] + '</span><span>' + esc(o) + '</span></button>';
+      }).join("");
+
+      document.getElementById("exam-q-area").innerHTML = '<div class="card">' +
+        '<div class="q-meta">' +
+          '<div style="display:flex; gap:6px; flex-wrap:wrap;">' +
+            '<span class="badge b-navy">سؤال ' + q.runNum + ' / ' + qs.length + '</span>' +
+            '<span class="badge b-teal">معيار ' + esc(std.code) + ' • ' + esc(std.name) + '</span>' +
+            '<span class="badge b-gold">مؤشر ' + esc(q.indicator) + '</span>' +
+          '</div>' +
+          '<button type="button" class="btn btn-outline btn-sm" id="btn-pro-flag">' + (isFlg ? '⚑ مميز' : '⚐ تمييز') + '</button>' +
+        '</div>' +
+        '<div class="q-stem">' + esc(q.text) + '</div>' +
+        renderDiagram(q.questionDiagram) +
+        '<div class="options-list">' + opts + '</div>' +
+        '<div style="display:flex; justify-content:space-between; margin-top:18px; padding-top:14px; border-top:1px solid var(--border);">' +
+          '<button type="button" class="btn btn-outline btn-sm" id="btn-pro-prev"' + (idx === 0 ? ' disabled style="opacity:0.4;"' : '') + '>→ السابق</button>' +
+          (idx < qs.length - 1
+            ? '<button type="button" class="btn btn-teal btn-sm" id="btn-pro-next">التالي ←</button>'
+            : '<button type="button" class="btn btn-gold btn-sm" id="btn-pro-finish">✓ إنهاء وتسليم</button>') +
+        '</div>' +
+      '</div>';
+
+      document.getElementById("exam-palette").innerHTML = qs.map(function(item, i) {
+        var cls = "pal-btn";
+        if (progress.answers[item.id] !== undefined) cls += " answered";
+        if (i === idx) cls += " current";
+        if (progress.flagged[item.id]) cls += " flagged";
+        return '<button type="button" class="' + cls + '" data-pal-i="' + i + '">' + item.runNum + '</button>';
+      }).join("");
+      updateTimerDisplay();
+    }
+
+    document.getElementById("exam-q-area").addEventListener("click", function(e) {
+      var qs = getActiveExamQuestions();
+      if (!qs.length) return;
+      var opt = e.target.closest("[data-pro-opt]");
+      if (opt) {
+        var q = qs[progress.currentIdx];
+        progress.answers[q.id] = Number(opt.getAttribute("data-pro-opt"));
+        safeSet(STORAGE_PROGRESS, progress);
+        renderExam();
+        return;
+      }
+      if (e.target.closest("#btn-pro-flag")) {
+        var qf = qs[progress.currentIdx];
+        progress.flagged[qf.id] = !progress.flagged[qf.id];
+        safeSet(STORAGE_PROGRESS, progress);
+        renderExam();
+        return;
+      }
+      if (e.target.closest("#btn-pro-prev") && progress.currentIdx > 0) {
+        progress.currentIdx--; safeSet(STORAGE_PROGRESS, progress); renderExam();
+      }
+      if (e.target.closest("#btn-pro-next") && progress.currentIdx < qs.length - 1) {
+        progress.currentIdx++; safeSet(STORAGE_PROGRESS, progress); renderExam();
+      }
+      if (e.target.closest("#btn-pro-finish")) promptSubmit();
+    });
+
+    document.getElementById("exam-palette").addEventListener("click", function(e) {
+      var b = e.target.closest("[data-pal-i]");
+      if (!b) return;
+      progress.currentIdx = Number(b.getAttribute("data-pal-i"));
+      safeSet(STORAGE_PROGRESS, progress);
+      renderExam();
+    });
+
+    document.getElementById("btn-exam-save-exit").addEventListener("click", function() {
+      safeSet(STORAGE_PROGRESS, progress);
+      toast("تم حفظ موضعك وترتيب أسئلتك والوقت المتبقي");
+      showView("dashboard");
+    });
+
+    function promptSubmit() {
+      var qs = getActiveExamQuestions();
+      var ansN = Object.keys(progress.answers).length;
+      openModal("تسليم الاختبار التشخيصي", "أجبت عن " + ansN + " من " + qs.length + " سؤالاً. هل تريد التصحيح وإصدار التقرير وخطة الإثراء الآن؟", "تسليم وإصدار التقرير", submitProExam);
+    }
+    document.getElementById("btn-exam-submit").addEventListener("click", promptSubmit);
+
+    function getTier(pct) {
+      if (pct >= 80) return { label: "معلم خبير (≥ 80%)", desc: "أداء متميز يتجاوز هدف المنصة (70+) ويؤهلك لرتبة الخبير بثقة." };
+      if (pct >= 70) return { label: "معلم متقدم (70% – 79%)", desc: "حققت الحد المستهدف للجاهزية (70+)! أغلق الفجوات المتبقية لتثبيت مستواك والارتقاء للخبير." };
+      if (pct >= 50) return { label: "معلم ممارس (50% – 69%)", desc: "لا تزال دون هدف المنصة (70+). شاهد الشروحات الإثرائية وأتمّ الـ 5 أسئلة المكثفة لكل فجوة ثم انتقل للنموذج التالي." };
+      return { label: "دون حد الاجتياز (< 50%)", desc: "تحتاج لتأسيس مكثف للوصول لهدف 70+. ابدأ فوراً بالقسم الإثرائي المرئي ثم التدريب التكيفي." };
+    }
+
+    function submitProExam() {
+      stopTimer();
+      var qs = getActiveExamQuestions();
+      var correctCount = 0;
+      var stdScores = {};
+      bank.standards.forEach(function(s) { stdScores[s.id] = { correct: 0, total: 0, pct: 0 }; });
+      qs.forEach(function(q) {
+        stdScores[q.std].total++;
+        if (progress.answers[q.id] === q.correct) {
+          correctCount++;
+          stdScores[q.std].correct++;
+        }
+      });
+      Object.keys(stdScores).forEach(function(k) {
+        stdScores[k].pct = stdScores[k].total > 0 ? Math.round((stdScores[k].correct / stdScores[k].total) * 100) : 100;
+      });
+      var pct = Math.round((correctCount / qs.length) * 100);
+      var tier = getTier(pct);
+
+      progress.submitted = true;
+      progress.results = {
+        correctCount: correctCount,
+        total: qs.length,
+        pct: pct,
+        tier: tier.label,
+        stdScores: stdScores,
+        formLabel: progress.examRun.formLabel
+      };
+
+      // Record in Attempt History
+      attemptHistory.push({
+        attemptNum: progress.examRun.attemptNum,
+        formLabel: progress.examRun.formLabel,
+        pct: pct,
+        correctCount: correctCount,
+        total: qs.length,
+        stdScores: stdScores,
+        date: new Date().toISOString().slice(0, 10)
+      });
+      saveHistoryForCode(session.code, attemptHistory);
+
+      // Build Adaptive Remedial Plan (5 Qs/std for every standard < 80%)
+      var weak = bank.standards.map(function(s) { return s.id; }).filter(function(id) { return stdScores[id].pct < 80; });
+      var targets = weak.length ? weak : bank.standards.map(function(s) { return s.id; });
+      var remProg = {};
+      targets.forEach(function(id) {
+        var qList = bank.remedialBank[id].map(function(rq) { return shuffleQuestionOptions(rq, 0); });
+        remProg[id] = {
+          items: qList,
+          queue: [0, 1, 2, 3, 4],
+          mastered: [],
+          missed: [],
+          choice: null,
+          completed: false
+        };
+      });
+      progress.remedial = { targets: targets, activeStd: targets[0], prog: remProg };
+      safeSet(STORAGE_PROGRESS, progress);
+
+      callApi({
+        action: "save_result",
+        code: session.code,
+        deviceToken: session.deviceToken,
+        scorePct: pct,
+        tier: tier.label,
+        formLabel: progress.examRun.formLabel
+      });
+      showView("results");
+    }
+
+    // ========= RESULTS + PERSONALIZED YOUTUBE ENRICHMENT =========
+    function renderResults() {
+      var r = progress.results;
+      var qs = getActiveExamQuestions();
+      var tier = getTier(r.pct);
+      document.getElementById("res-sub-label").textContent =
+        (r.formLabel || "التقرير التشخيصي") + " — " + session.customerName + " (" + session.code + ")";
+      document.getElementById("res-tier-heading").textContent = tier.label;
+      document.getElementById("res-tier-sub").textContent = tier.desc;
+      document.getElementById("res-pct-big").textContent = r.pct + "%";
+      document.getElementById("res-raw-small").textContent = r.correctCount + " / " + r.total;
+
+      var goalBadge = document.getElementById("res-goal-70-badge");
+      if (r.pct >= 70) {
+        goalBadge.textContent = "✅ تم تحقيق هدف الجاهزية الأدنى (70%+) — ركّز على تثبيت الفجوات الجزئية";
+      } else {
+        var diff = 70 - r.pct;
+        goalBadge.textContent = "📈 يفصلك " + diff + "% عن هدف الجاهزية (70+) — خطتك الإثرائية والعلاجية جاهزة أدناه";
+      }
+
+      document.getElementById("res-bars-area").innerHTML = bank.standards.map(function(s) {
+        var sc = r.stdScores[s.id];
+        var col = sc.pct >= 80 ? "#059669" : (sc.pct >= 67 ? "#d97706" : "#dc2626");
+        return '<div class="chart-row">' +
+          '<div style="font-size:0.85rem; font-weight:700;">' + esc(s.code) + ' — ' + esc(s.name) + '</div>' +
+          '<div class="chart-track"><div class="chart-fill" style="width:' + sc.pct + '%; background:' + col + ';"></div><div class="chart-mark-70" title="حد 70%"></div><div class="chart-mark-80" title="حد 80%"></div></div>' +
+          '<div style="font-weight:900; font-size:0.85rem; color:' + col + '; text-align:left;">' + sc.pct + '% (' + sc.correct + '/' + sc.total + ')</div>' +
+        '</div>';
+      }).join("");
+
+      var weakStds = bank.standards.filter(function(s) { return r.stdScores[s.id].pct < 80; });
+      var enrGrid = document.getElementById("res-enrichment-grid");
+      var enrSub = document.getElementById("res-enrichment-sub");
+      if (weakStds.length === 0) {
+        enrSub.textContent = "ممتاز! لم تُسجل فجوات دون 80% — إليك مختارات إثرائية سريعة لتثبيت التميز:";
+        enrGrid.innerHTML = bank.standards.slice(0, 4).map(function(s) {
+          return renderVideoCardHTML(s, s.videos[0], r.stdScores[s.id].pct);
+        }).join("");
+      } else {
+        enrSub.textContent = "تم ترشيح هذه الشروحات المرئية المباشرة تلقائياً لمعالجة فجواتك في (" + weakStds.length + ") معايير قبل البدء بالتدريب التكيفي:";
+        var cards = [];
+        weakStds.forEach(function(s) {
+          (s.videos || []).forEach(function(v) {
+            cards.push(renderVideoCardHTML(s, v, r.stdScores[s.id].pct));
+          });
+        });
+        enrGrid.innerHTML = cards.join("");
+      }
+
+      var wrongQs = qs.filter(function(q) { return progress.answers[q.id] !== q.correct; });
+      document.getElementById("res-wrong-review").innerHTML = wrongQs.length === 0
+        ? '<div class="card-soft" style="text-align:center; color:#059669; font-weight:800;">لا توجد أي أخطاء في هذه المحاولة!</div>'
+        : wrongQs.map(function(q) {
+            var u = progress.answers[q.id];
+            return '<div class="card-soft" style="margin-bottom:12px; border-right:4px solid #dc2626;">' +
+              '<div style="font-weight:800; margin-bottom:6px;">س' + q.runNum + ': ' + esc(q.text) + '</div>' +
+              '<div style="font-size:0.86rem;"><strong>إجابتك:</strong> ' + (u !== undefined ? LETTERS[u] + ') ' + esc(q.options[u]) : 'لم تُجب') + '</div>' +
+              '<div style="font-size:0.86rem; color:#059669;"><strong>الإجابة الصحيحة:</strong> ' + LETTERS[q.correct] + ') ' + esc(q.options[q.correct]) + '</div>' +
+              '<div class="feedback-box ok" style="margin-top:8px;">' + esc(q.feedback) + '</div>' +
+              renderDiagram(q.questionDiagram) +
+            '</div>';
+          }).join("");
+    }
+
+    document.getElementById("btn-open-remedial").addEventListener("click", function() { showView("remedial"); });
+    document.getElementById("btn-res-dashboard").addEventListener("click", function() { showView("dashboard"); });
+
+    // ========= ADAPTIVE REMEDIAL STUDIO (5 Qs PER STANDARD + OPTION RESHUFFLE) =========
+    function renderRemedial() {
+      var rem = progress.remedial;
+      var done = rem.targets.filter(function(id) { return rem.prog[id].completed; }).length;
+      document.getElementById("rem-status-line").textContent = "تم إتقان وسد " + done + " من " + rem.targets.length + " معايير مستهدفة (5 أسئلة/معيار)";
+
+      var cert = document.getElementById("rem-cert-banner");
+      if (done === rem.targets.length) {
+        cert.classList.remove("hidden");
+        document.getElementById("rem-cert-name").textContent = session.customerName;
+        document.getElementById("rem-cert-desc").textContent =
+          "أتمّ بنجاح " + (progress.results.formLabel || "الاختبار التشخيصي") + " بنسبة " + progress.results.pct + "% وأغلق جميع الفجوات المعيارية (" + rem.targets.length + " معايير × 5 أسئلة مكثفة) بإتقان 100% للوصول لمستوى الجاهزية (70+).";
+      } else {
+        cert.classList.add("hidden");
+      }
+
+      document.getElementById("rem-std-nav").innerHTML = rem.targets.map(function(id) {
+        var s = bank.standards.find(function(x) { return x.id === id; });
+        var p = rem.prog[id];
+        var before = progress.results.stdScores[id].pct;
+        var active = rem.activeStd === id;
+        return '<button type="button" data-rstd="' + id + '" class="card-soft" style="text-align:right; cursor:pointer; border:2px solid ' + (active ? '#0d9488' : (p.completed ? '#10b981' : '#dce4ee')) + '; background:' + (p.completed ? '#ecfdf5' : '#fff') + ';">' +
+          '<div style="font-size:0.78rem; font-weight:800; color:#0f766e;">معيار ' + esc(s.code) + '</div>' +
+          '<div style="font-weight:800; font-size:0.88rem;">' + esc(s.name) + '</div>' +
+          '<div style="font-size:0.76rem; margin-top:4px; color:var(--muted);">قبل: ' + before + '% ← ' + (p.completed ? '<strong style="color:#059669;">بعد: 100% ✓</strong>' : 'متقن ' + p.mastered.length + ' / 5') + '</div>' +
+        '</button>';
+      }).join("");
+
+      var sk = rem.activeStd;
+      var sObj = bank.standards.find(function(x) { return x.id === sk; });
+      var pObj = rem.prog[sk];
+      var main = document.getElementById("rem-main-area");
+
+      var bullets = sObj.bullets.map(function(b) { return '<li>' + esc(b) + '</li>'; }).join("");
+      var stdVideosHTML = (sObj.videos || []).map(function(v) {
+        return renderVideoCardHTML(sObj, v);
+      }).join("");
+
+      var briefCard = '<div class="card">' +
+        '<span class="badge b-teal">ملخص التثبيت + إثراء مرئي للمعيار ' + esc(sObj.code) + '</span>' +
+        '<h3 style="margin:8px 0;">' + esc(sObj.name) + '</h3>' +
+        '<ul style="margin:0 0 14px; padding-right:20px; font-size:0.9rem; color:var(--muted);">' + bullets + '</ul>' +
+        '<div style="border-top:1px solid var(--border); padding-top:12px;">' +
+          '<div style="font-size:0.82rem; font-weight:800; color:#b91c1c; margin-bottom:6px;">📺 شاهد الشرح المبسط على يوتيوب لتثبيت المفهوم قبل أو أثناء التدريب:</div>' +
+          '<div class="yt-grid" style="margin-top:0;">' + stdVideosHTML + '</div>' +
+        '</div>' +
+      '</div>';
+
+      if (pObj.completed) {
+        var nextId = rem.targets.find(function(id) { return !rem.prog[id].completed; });
+        main.innerHTML = briefCard + '<div class="card" style="text-align:center; background:#ecfdf5; border-color:#6ee7b7;">' +
+          '<h3 style="margin:0 0 8px; color:#065f46;">✅ تم سد الفجوة وإتقان جميع الأسئلة الـ 5 للمعيار ' + esc(sObj.code) + ' بنسبة 100%</h3>' +
+          (nextId ? '<button type="button" class="btn btn-teal" data-rstd="' + nextId + '">الانتقال للمعيار التالي ←</button>' : '<strong>مبارك! أغلقت جميع الفجوات بنجاح — يمكنك الآن الانتقال للنموذج الاختباري التالي من لوحة المشترك لقياس تحسنك الحقيقي.</strong>') +
+        '</div>';
+        return;
+      }
+
+      var qIdx = pObj.queue[0];
+      var rq = pObj.items[qIdx];
+      var ans = pObj.choice !== null && pObj.choice !== undefined;
+      var ok = ans && pObj.choice === rq.correct;
+
+      var opts = rq.options.map(function(o, i) {
+        var cls = "opt-btn";
+        if (ans) {
+          if (i === rq.correct) cls += " correct";
+          else if (i === pObj.choice) cls += " wrong";
+        }
+        return '<button type="button" class="' + cls + '" data-ropt="' + i + '"' + (ans ? ' disabled' : '') + '>' +
+          '<span class="opt-letter">' + LETTERS[i] + '</span><span>' + esc(o) + '</span></button>';
+      }).join("");
+
+      main.innerHTML = briefCard + '<div class="card">' +
+        '<div class="q-meta"><span class="badge b-navy">تدريب تكيفي • متقن ' + pObj.mastered.length + ' / 5</span>' +
+        '<span class="badge b-teal">مؤشر ' + esc(rq.indicator) + '</span>' +
+        (pObj.missed.indexOf(qIdx) !== -1 ? '<span class="badge b-gold">🔁 إعادة تثبيت ببدائل معاد ترتيبها</span>' : '') + '</div>' +
+        '<div class="q-stem">' + esc(rq.text) + '</div>' +
+        '<div class="options-list">' + opts + '</div>' +
+        (ans ? '<div class="feedback-box ' + (ok ? 'ok' : 'bad') + '"><strong>' + (ok ? '✓ إتقان صحيح!' : '✕ إجابة غير دقيقة — سيُعاد هذا السؤال لاحقاً ببدائل معاد ترتيبها للتأكد من الفهم:') + '</strong> ' + esc(rq.feedback) + '</div>' +
+          '<div style="margin-top:14px; text-align:left;"><button type="button" class="btn btn-teal" id="btn-rem-next">المتابعة للسؤال التالي ←</button></div>' : '') +
+      '</div>';
+    }
+
+    document.getElementById("view-remedial").addEventListener("click", function(e) {
+      var sBtn = e.target.closest("[data-rstd]");
+      if (sBtn) {
+        progress.remedial.activeStd = sBtn.getAttribute("data-rstd");
+        safeSet(STORAGE_PROGRESS, progress);
+        renderRemedial();
+        return;
+      }
+      var oBtn = e.target.closest("[data-ropt]");
+      if (oBtn) {
+        var p = progress.remedial.prog[progress.remedial.activeStd];
+        if (p.choice !== null && p.choice !== undefined) return;
+        p.choice = Number(oBtn.getAttribute("data-ropt"));
+        safeSet(STORAGE_PROGRESS, progress);
+        renderRemedial();
+        return;
+      }
+      if (e.target.closest("#btn-rem-next")) {
+        var sk = progress.remedial.activeStd;
+        var p2 = progress.remedial.prog[sk];
+        var qi = p2.queue.shift();
+        var rq = p2.items[qi];
+        if (p2.choice === rq.correct) {
+          if (p2.mastered.indexOf(qi) === -1) p2.mastered.push(qi);
+        } else {
+          if (p2.missed.indexOf(qi) === -1) p2.missed.push(qi);
+          // Re-shuffle the 4 options before re-queueing so trainee cannot memorize letter position
+          p2.items[qi] = shuffleQuestionOptions(rq, 0);
+          p2.queue.push(qi);
+        }
+        p2.choice = null;
+        if (p2.queue.length === 0) p2.completed = true;
+        safeSet(STORAGE_PROGRESS, progress);
+        renderRemedial();
+      }
+    });
+
+    document.getElementById("btn-rem-back-res").addEventListener("click", function() { showView("results"); });
+    document.getElementById("btn-rem-back-dash").addEventListener("click", function() { showView("dashboard"); });
+    document.getElementById("btn-go-dashboard").addEventListener("click", function() { showView("dashboard"); });
+    document.getElementById("btn-logout").addEventListener("click", function() {
+      openModal("تسجيل الخروج", "هل تريد تسجيل الخروج من هذا الكود؟ سيبقى تقدمك وسجل محاولاتك محفوظين عند العودة بنفس الكود.", "خروج", function() {
+        session = null; bank = null;
+        safeDel(STORAGE_SESSION);
+        updateRibbon(); updateWatermark();
+        showView("landing");
+      });
+    });
+
+    document.getElementById("modal-cancel").addEventListener("click", closeModal);
+    document.getElementById("modal-ok").addEventListener("click", function() {
+      var fn = modalCb; closeModal(); if (typeof fn === "function") fn();
+    });
+
+    bootRestoreSession();
+  })();
+  </script>
+</body>
+</html>
