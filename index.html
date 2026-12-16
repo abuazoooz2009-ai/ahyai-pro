@@ -5,7 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>أحيائي برو | المنصة الاحترافية للرخصة المهنية للأحياء</title>
   <style>
-    /* ========= 100% SELF-CONTAINED EXECUTIVE SAAS CSS (ZERO CDN) ========= */
     *, *::before, *::after { box-sizing: border-box; }
     :root {
       --font-ar: -apple-system, BlinkMacSystemFont, 'SF Pro Arabic', 'Segoe UI', Tahoma, Arial, sans-serif;
@@ -52,6 +51,12 @@
       -webkit-user-select: none;
     }
 
+    /* Keyword Highlighter */
+    .kw-mark {
+      background: #fef08a; color: #713f12; padding: 1px 5px; border-radius: 6px;
+      box-shadow: inset 0 -2px 0 #f59e0b;
+    }
+
     /* Dynamic Anti-Leak Watermark Overlay */
     #watermark-layer {
       position: fixed; inset: 0; pointer-events: none; z-index: 90;
@@ -74,7 +79,7 @@
       display: flex; align-items: center; justify-content: space-between;
       gap: 12px; flex-wrap: wrap;
     }
-    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand { display: flex; align-items: center; gap: 12px; cursor: pointer; }
     .brand-mark {
       width: 42px; height: 42px; border-radius: 12px;
       background: linear-gradient(135deg, #14b8a6, #0284c7);
@@ -87,7 +92,9 @@
     .nav-pill {
       background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.22);
       padding: 5px 12px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; color: #e2e8f0;
+      cursor: pointer; text-decoration: none;
     }
+    .nav-pill:hover { background: rgba(255,255,255,0.2); }
 
     .sub-ribbon {
       background: #0f172a; color: #f8fafc; border-bottom: 2px solid #14b8a6;
@@ -95,12 +102,12 @@
     }
     .sub-ribbon-inner {
       max-width: 1180px; margin: 0 auto;
-      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
     }
-    .sub-metrics { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .sub-metrics { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     .sub-chip {
       background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.18);
-      padding: 4px 11px; border-radius: 999px; font-weight: 700;
+      padding: 4px 10px; border-radius: 999px; font-weight: 700; font-size: 0.8rem;
     }
     .sub-chip.teal { background: rgba(20, 184, 166, 0.22); border-color: #2dd4bf; color: #99f6e4; }
     .sub-chip.gold { background: rgba(217, 119, 6, 0.24); border-color: #fbbf24; color: #fde68a; }
@@ -127,6 +134,7 @@
     .btn-teal:hover:not(:disabled) { background: var(--teal-dark); }
     .btn-navy { background: var(--navy-900); color: #fff; }
     .btn-gold { background: var(--gold); color: #fff; box-shadow: 0 6px 16px rgba(217, 119, 6, 0.26); }
+    .btn-whatsapp { background: #16a34a; color: #fff; box-shadow: 0 6px 16px rgba(22, 163, 74, 0.25); }
     .btn-outline { background: #fff; color: var(--text); border-color: var(--border-strong); }
     .btn-outline:hover:not(:disabled) { border-color: var(--teal); color: var(--teal-dark); background: var(--teal-soft); }
     .btn-danger-outline { background: #fff; color: var(--danger); border-color: #fecaca; }
@@ -166,11 +174,11 @@
     }
     .field { margin-bottom: 14px; }
     .field label { display: block; font-weight: 800; font-size: 0.88rem; margin-bottom: 6px; }
-    .field input {
-      width: 100%; padding: 12px 14px; border-radius: 12px;
+    .field input, .field select {
+      width: 100%; padding: 11px 14px; border-radius: 12px;
       border: 1.5px solid var(--border-strong); background: #f8fafc; color: var(--text); outline: none;
     }
-    .field input:focus { border-color: var(--teal); background: #fff; box-shadow: 0 0 0 4px rgba(13, 148, 136, 0.14); }
+    .field input:focus, .field select:focus { border-color: var(--teal); background: #fff; box-shadow: 0 0 0 4px rgba(13, 148, 136, 0.14); }
     .code-input { text-transform: uppercase; letter-spacing: 1.5px; font-weight: 900; text-align: center; direction: ltr; }
     .error-box {
       background: var(--danger-soft); border: 1px solid #fca5a5; color: #991b1b;
@@ -233,16 +241,16 @@
     .b-gold { background: var(--gold-soft); color: #92400e; border: 1px solid #fde68a; }
     .b-yt { background: #fef2f2; color: #b91c1c; border: 1px solid #fecaca; }
 
-    .q-stem { font-size: 1.08rem; font-weight: 800; margin: 0 0 16px; line-height: 1.7; }
+    .q-stem { font-size: 1.08rem; font-weight: 800; margin: 0 0 16px; line-height: 1.75; }
     .diagram-box {
       background: #f8fafc; border: 1.5px solid #cbd5e1; border-radius: 14px;
-      padding: 12px; margin-bottom: 16px; text-align: center; overflow-x: auto;
+      padding: 12px; margin-bottom: 16px; text-align: center;
     }
-    .diagram-box svg { max-width: 100%; height: auto; display: block; margin: 0 auto; }
 
     .options-list { display: flex; flex-direction: column; gap: 10px; }
+    .opt-row { display: flex; align-items: stretch; gap: 8px; }
     .opt-btn {
-      width: 100%; text-align: right; display: flex; align-items: flex-start; gap: 12px;
+      flex: 1; text-align: right; display: flex; align-items: flex-start; gap: 12px;
       padding: 14px 16px; border-radius: 14px; border: 2px solid var(--border);
       background: #fff; color: var(--text); font-size: 0.96rem; font-weight: 600; cursor: pointer;
     }
@@ -250,6 +258,15 @@
     .opt-btn.selected { border-color: var(--teal); background: var(--teal-soft); box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.16); }
     .opt-btn.correct { border-color: #059669; background: #ecfdf5; color: #064e3b; }
     .opt-btn.wrong { border-color: #dc2626; background: #fef2f2; color: #7f1d1d; }
+    .opt-btn.eliminated { opacity: 0.45; text-decoration: line-through; background: #f1f5f9; border-style: dashed; }
+    .elim-btn {
+      width: 44px; flex-shrink: 0; border-radius: 12px; border: 1.5px solid var(--border);
+      background: #f8fafc; color: var(--muted); font-weight: 900; font-size: 0.85rem; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .elim-btn:hover { border-color: var(--danger); color: var(--danger); background: var(--danger-soft); }
+    .elim-btn.active { background: #fee2e2; border-color: #ef4444; color: #b91c1c; }
+
     .opt-letter {
       width: 30px; height: 30px; border-radius: 9px; background: #e2e8f0;
       display: flex; align-items: center; justify-content: center; font-weight: 900; flex-shrink: 0;
@@ -269,7 +286,49 @@
       content: ""; position: absolute; top: 3px; left: 3px; width: 7px; height: 7px; border-radius: 50%; background: #f59e0b;
     }
 
-    /* Chart Bars with 70% & 80% Markers */
+    /* Time vs Accuracy Matrix (2x2) */
+    .matrix-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 12px; }
+    @media (max-width: 640px) { .matrix-grid { grid-template-columns: 1fr; } }
+    .matrix-cell { border-radius: 14px; padding: 14px; border: 1.5px solid var(--border); }
+    .m-fast-ok { background: #ecfdf5; border-color: #6ee7b7; }
+    .m-slow-ok { background: #eff6ff; border-color: #93c5fd; }
+    .m-fast-bad { background: #fffbeb; border-color: #fcd34d; }
+    .m-slow-bad { background: #fef2f2; border-color: #fca5a5; }
+    .matrix-num { font-size: 1.55rem; font-weight: 900; line-height: 1.2; }
+
+    /* Rescue Roadmap Table */
+    .rescue-day {
+      display: grid; grid-template-columns: 95px 1fr; gap: 12px; align-items: start;
+      padding: 12px; border-radius: 12px; background: #f8fafc; border: 1px solid var(--border); margin-bottom: 8px;
+    }
+    @media (max-width: 560px) { .rescue-day { grid-template-columns: 1fr; } }
+
+    /* Flashcard (Night Before Exam) */
+    .flashcard {
+      background: linear-gradient(145deg, #ffffff, #f8fafc);
+      border: 2px solid var(--teal); border-radius: 20px; padding: 26px;
+      min-height: 240px; cursor: pointer; box-shadow: var(--shadow);
+      display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .flashcard.flipped {
+      background: linear-gradient(145deg, #f0fdfa, #ecfdf5);
+      border-color: #059669;
+    }
+
+    /* Quick Keys & Calculator */
+    .tools-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+    .calc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
+    .calc-result-box {
+      background: linear-gradient(135deg, #0f172a, #134e4a); color: #fff;
+      border-radius: 18px; padding: 20px; margin-top: 16px;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px;
+    }
+    .qk-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 12px; margin-top: 12px; }
+    .qk-card {
+      background: #fff; border: 1.5px solid var(--border); border-radius: 14px; padding: 14px;
+      border-right: 4px solid var(--teal);
+    }
+
     .chart-row {
       display: grid; grid-template-columns: 220px 1fr 78px; gap: 12px; align-items: center;
       padding: 8px 0; border-bottom: 1px dashed var(--border);
@@ -280,20 +339,11 @@
     .chart-mark-70 { position: absolute; top: 0; bottom: 0; right: 70%; width: 2px; background: #b45309; opacity: 0.78; }
     .chart-mark-80 { position: absolute; top: 0; bottom: 0; right: 80%; width: 2px; background: #0f172a; opacity: 0.55; }
 
-    /* History Progression Pills */
-    .history-row {
-      display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 10px;
-    }
-    .hist-pill {
-      background: #fff; border: 1.5px solid var(--border); border-radius: 12px;
-      padding: 8px 12px; font-size: 0.82rem;
-    }
+    .history-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 10px; }
+    .hist-pill { background: #fff; border: 1.5px solid var(--border); border-radius: 12px; padding: 8px 12px; font-size: 0.82rem; }
     .hist-pill.pass70 { border-color: #6ee7b7; background: #ecfdf5; }
 
-    /* YouTube Enrichment Cards */
-    .yt-grid {
-      display: grid; grid-template-columns: repeat(auto-fill, minmax(265px, 1fr)); gap: 12px; margin-top: 12px;
-    }
+    .yt-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(265px, 1fr)); gap: 12px; margin-top: 12px; }
     .yt-card {
       display: flex; flex-direction: column; justify-content: space-between;
       background: #ffffff; border: 1.5px solid #fecaca; border-radius: 14px; padding: 14px;
@@ -323,9 +373,25 @@
       box-shadow: 0 24px 48px rgba(0,0,0,0.28);
     }
     .toast {
-      position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
-      background: var(--navy-900); color: #fff; padding: 11px 20px; border-radius: 999px;
-      font-weight: 800; font-size: 0.88rem; z-index: 120; box-shadow: 0 10px 26px rgba(0,0,0,0.28);
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(15, 23, 42, 0.96);
+      color: #f8fafc;
+      padding: 12px 18px;
+      border-radius: 14px;
+      border: 1px solid rgba(45, 212, 191, 0.35);
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.28);
+      font-size: 0.88rem;
+      font-weight: 700;
+      line-height: 1.5;
+      text-align: center;
+      max-width: min(90vw, 380px);
+      width: max-content;
+      pointer-events: none;
+      transition: opacity 0.22s ease, transform 0.22s ease;
+      z-index: 9999;
     }
 
     .footer {
@@ -333,9 +399,18 @@
       border-top: 1px solid var(--border); background: #fff;
     }
 
+    html, body { overflow-x: hidden; max-width: 100%; }
+    button, a, .opt-btn, .nav-pill { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+    .exam-grid > *, .hero-grid > *, .pricing-grid > * { min-width: 0; }
+    .svg-box img, .diagram-wrap img { max-width: 100%; height: auto; display: block; margin: 0 auto; }
+    @page { size: A4; margin: 10mm; }
     @media print {
-      .navbar, .sub-ribbon, .toolbar, .no-print, .footer { display: none !important; }
+      * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+      .navbar, .sub-ribbon, .toolbar, .no-print, .footer, .modal-backdrop { display: none !important; }
       #watermark-layer { opacity: 0.08; }
+      .card, .rescue-day { break-inside: avoid; page-break-inside: avoid; }
+      body.print-rescue-only #view-results > .card:not(#res-rescue-card) { display: none !important; }
+      body.print-cert-only #view-remedial > *:not(#rem-cert-box) { display: none !important; }
     }
   </style>
 </head>
@@ -348,7 +423,7 @@
 
   <header class="navbar">
     <div class="nav-inner">
-      <div class="brand">
+      <div class="brand" id="brand-home-btn">
         <div class="brand-mark">أ</div>
         <div>
           <div class="brand-title">أحيائي برو | Ahyai Pro</div>
@@ -356,8 +431,9 @@
         </div>
       </div>
       <div class="nav-pills">
-        <span class="nav-pill" id="mode-status-pill">🔒 نسخة الإنتاج المحمية (LIVE)</span>
-        <a href="#pricing-section" class="nav-pill" style="text-decoration:none; background:#d97706; border-color:#f59e0b; color:#fff;">الحصول على كود تفعيل</a>
+        <span class="nav-pill" id="mode-status-pill">🟢 متصل بخادم التفعيل السحابي</span>
+        <button type="button" class="nav-pill" id="btn-nav-tools">🧮 حاسبة المفاضلة ومفاتيح الحل</button>
+        <a href="#pricing-section" class="nav-pill" id="btn-nav-pricing" style="background:#d97706; border-color:#f59e0b; color:#fff;">الحصول على كود تفعيل</a>
       </div>
     </div>
   </header>
@@ -369,10 +445,10 @@
         <span class="sub-chip teal" id="sub-plan-chip">—</span>
         <span class="sub-chip gold" id="sub-days-chip">⏳ متبقي — يوماً</span>
         <span class="sub-chip" id="sub-attempts-chip">🎯 المحاولات: —</span>
-        <span class="sub-chip">🔐 جلسة محمية لجهاز واحد</span>
       </div>
-      <div class="no-print" style="display:flex; gap:8px;">
+      <div class="no-print" style="display:flex; gap:6px; flex-wrap:wrap;">
         <button type="button" class="btn btn-outline btn-sm" style="background:transparent; color:#fff; border-color:rgba(255,255,255,0.3);" id="btn-go-dashboard">لوحة المشترك</button>
+        <button type="button" class="btn btn-outline btn-sm" style="background:rgba(217,119,6,0.2); color:#fde68a; border-color:rgba(251,191,36,0.45);" id="btn-go-vault">🔐 خزنة أخطائي (<span id="vault-count-badge">0</span>)</button>
         <button type="button" class="btn btn-danger-outline btn-sm" style="background:rgba(220,38,38,0.18); color:#fecaca; border-color:rgba(248,113,113,0.4);" id="btn-logout">خروج</button>
       </div>
     </div>
@@ -385,20 +461,20 @@
         <div class="hero-panel">
           <div>
             <div class="hero-kicker">🎯 هندسة قياس متكاملة لتأهيلك لدرجة 70+ (معلم متقدم) كحد أدنى</div>
-            <h1>3 نماذج اختبارية مستقلة + محاكاة تكيفية ذكية + 60 سؤالاً علاجياً لإغلاق كل فجوة</h1>
+            <h1>3 نماذج اختبارية مستقلة + مصفوفة فخاخ قياس + خطة إنقاذ يومية لإغلاق كل فجوة</h1>
             <p>
               منصة تدريب تخصصية متقدمة لمعلمي الأحياء مبنية وفق معايير هيئة تقويم التعليم والتدريب (6.8.1 – 6.8.12):
-              <strong>174 سؤالاً تخصصياً</strong> بدون تكرار أو تلميحات، تبديل مزدوج للأسئلة والبدائل في كل محاولة، شروحات يوتيوب موجهة لنقاط ضعفك، وتدريب تكيفي مكثف (5 أسئلة لكل معيار) حتى الإتقان الكامل.
+              <strong>178 سؤالاً تخصصياً</strong> ببدائل قياسية محكمة، أدوات بيئة قياس الحقيقية (شطب المشتتات وتمييز الكلمات المفتاحية)، خزنة أخطاء وبطاقات ليلة الاختبار، شروحات يوتيوب موجهة، وتدريب تكيفي (5 أسئلة/معيار).
             </p>
             <div class="hero-kpis">
-              <div class="kpi-tile"><strong>174 سؤالاً</strong><span>3 نماذج مكافئة + بنك علاجي</span></div>
-              <div class="kpi-tile"><strong>تبديل مزدوج</strong><span>عشوائية الأسئلة والبدائل + نموذج تكيفي</span></div>
-              <div class="kpi-tile"><strong>5 أسئلة / معيار</strong><span>إثراء يوتيوب + سد فجوات 100%</span></div>
+              <div class="kpi-tile"><strong>178 سؤالاً</strong><span>3 نماذج مكافئة + بنك علاجي</span></div>
+              <div class="kpi-tile"><strong>تشخيص الفخاخ</strong><span>مصفوفة الوقت × الدقة + خطة PDF</span></div>
+              <div class="kpi-tile"><strong>أدوات قياس</strong><span>شطب المشتتات + خزنة ليلة الاختبار</span></div>
             </div>
           </div>
           <div style="display:flex; gap:10px; flex-wrap:wrap;">
-            <button type="button" class="btn btn-gold" id="btn-start-free-demo">🧪 جرّب 6 أسئلة مجانية الآن</button>
-            <a href="#pricing-section" class="btn btn-outline" style="background:rgba(255,255,255,0.1); color:#fff; border-color:rgba(255,255,255,0.3);">استعرض الباقات والاشتراك</a>
+            <button type="button" class="btn btn-gold" id="btn-start-free-demo">🧪 اختبر مستواك مجاناً (10 أسئلة تشخيصية)</button>
+            <button type="button" class="btn btn-outline" id="btn-hero-tools" style="background:rgba(255,255,255,0.1); color:#fff; border-color:rgba(255,255,255,0.3);">🧮 حاسبة المفاضلة ومفاتيح الحل</button>
           </div>
         </div>
 
@@ -409,7 +485,7 @@
               <span class="badge b-teal">تفعيل سحابي فوري</span>
             </div>
             <p style="margin:0 0 16px; font-size:0.86rem; color:var(--muted);">
-              أدخل كود الاشتراك الذي وصلك بعد الشراء لفتح النماذج الـ 3 المستقلة، المحاولات التكيفية الذكية، القسم الإثرائي المرئي، واستوديو سد الفجوات.
+              أدخل كود الاشتراك الذي وصلك من المتجر لفتح النماذج الـ 3 المستقلة، مصفوفة الوقت والدقة، خطة الإنقاذ اليومية، خزنة الأخطاء، واستوديو سد الفجوات.
             </p>
             <div id="gate-error" class="error-box hidden"></div>
             <div class="field">
@@ -428,7 +504,7 @@
 
       <div class="card" id="pricing-section">
         <h2 style="margin:0 0 4px; font-size:1.2rem;">باقات الاشتراك في منصة أحيائي برو</h2>
-        <p style="margin:0; font-size:0.88rem; color:var(--muted);">استلام فوري لكود التفعيل بعد الشراء — خطة علمية متدرجة عبر 3 نماذج مكافئة لضمان 70+ فما فوق</p>
+        <p style="margin:0; font-size:0.88rem; color:var(--muted);">استلام فوري لكود التفعيل بعد الشراء عبر سلة — خطة علمية متدرجة عبر 3 نماذج مكافئة لضمان 70+ فما فوق</p>
         <div class="pricing-grid">
           <div class="price-card">
             <div>
@@ -438,11 +514,11 @@
               <ul class="price-list">
                 <li>صلاحية لمدة <strong>14 يوماً</strong> من أول تفعيل</li>
                 <li><strong>محاولتان</strong> بنموذجين مختلفين بالكامل (قبلي + بعدي)</li>
-                <li>تدريب علاجي تكيفي (60 سؤالاً — 5 لكل معيار)</li>
-                <li>قسم إثرائي مرئي بشروحات يوتيوب مخصصة</li>
+                <li>مصفوفة الوقت والدقة + خطة إنقاذ يومية PDF</li>
+                <li>60 سؤالاً علاجياً + خزنة أخطاء + شروحات يوتيوب</li>
               </ul>
             </div>
-            <a href="#" class="btn btn-outline store-buy-link" target="_blank" rel="noopener">اطلب كود الباقة الآن</a>
+            <a href="#" class="btn btn-outline plan-link-14d" target="_blank" rel="noopener">اطلب كود الباقة الآن</a>
           </div>
 
           <div class="price-card featured">
@@ -453,11 +529,11 @@
               <ul class="price-list">
                 <li>صلاحية لمدة <strong>60 يوماً</strong> من أول تفعيل</li>
                 <li><strong>5 محاولات</strong>: 3 نماذج مستقلة + محاولتان تكيفيتان (60% فجوات)</li>
-                <li>تبديل مزدوج للأسئلة والبدائل + تتبع مسار تطور الدرجة</li>
+                <li>خطة إنقاذ 7/14 يوماً + بطاقات ليلة الاختبار + ترتيب الأقران</li>
                 <li>60 سؤالاً علاجياً + شروحات يوتيوب + شهادة جاهزية للطباعة</li>
               </ul>
             </div>
-            <a href="#" class="btn btn-teal store-buy-link" target="_blank" rel="noopener">اشترك الآن واستلم الكود فوراً</a>
+            <a href="#" class="btn btn-teal plan-link-60d" target="_blank" rel="noopener">اشترك الآن واستلم الكود فوراً</a>
           </div>
 
           <div class="price-card">
@@ -472,18 +548,18 @@
                 <li>كامل المزايا التشخيصية والإثرائية والعلاجية</li>
               </ul>
             </div>
-            <a href="#" class="btn btn-navy store-buy-link" target="_blank" rel="noopener">اطلب باقة المجموعة</a>
+            <a href="#" class="btn btn-navy plan-link-group" target="_blank" rel="noopener">اطلب باقة المجموعة</a>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ==================== VIEW 2: FREE 6-QUESTION PREVIEW ==================== -->
+    <!-- ==================== VIEW 2: FREE 10-QUESTION MINI-DIAGNOSTIC ==================== -->
     <section id="view-demo" class="hidden">
       <div class="toolbar">
         <div>
-          <strong style="color:var(--navy-900);">🧪 التجربة المجانية السريعة (6 أسئلة تطبيقية + رسوم علمية)</strong>
-          <div style="font-size:0.8rem; color:var(--muted);" id="demo-progress-text">سؤال 1 من 6</div>
+          <strong style="color:var(--navy-900);">🧪 التشخيص المجاني المصغّر (10 أسئلة من معايير قياس للأحياء)</strong>
+          <div style="font-size:0.8rem; color:var(--muted);" id="demo-progress-text">سؤال 1 من 10</div>
         </div>
         <button type="button" class="btn btn-outline btn-sm" id="btn-demo-back">العودة لشاشة التفعيل</button>
       </div>
@@ -506,9 +582,29 @@
         </div>
       </div>
 
+      <!-- Quick Value Shortcuts -->
+      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:12px; margin-bottom:20px;">
+        <button type="button" class="card-soft" id="btn-dash-playbook" style="text-align:right; cursor:pointer; border:1.5px solid #cbd5e1; background:#f8fafc;">
+          <div style="font-weight:900; color:#334155;" id="dash-playbook-title">🔒 الدليل البصري والتكتيكي (PDF)</div>
+          <div style="font-size:0.8rem; color:var(--muted);" id="dash-playbook-sub">يُفتح تلقائياً بعد إتمام المحاولة التشخيصية الأولى</div>
+        </button>
+        <button type="button" class="card-soft" id="btn-dash-open-vault" style="text-align:right; cursor:pointer; border:1.5px solid #fcd34d; background:#fffbeb;">
+          <div style="font-weight:900; color:#92400e;">🔐 خزنة أخطائي وبطاقات ليلة الاختبار</div>
+          <div style="font-size:0.8rem; color:var(--muted);" id="dash-vault-sub">مراجعة سريعة لأخطائك وأسئلتك المميزة</div>
+        </button>
+        <button type="button" class="card-soft" id="btn-dash-open-tools" style="text-align:right; cursor:pointer; border:1.5px solid #99f6e4; background:#f0fdfa;">
+          <div style="font-weight:900; color:#0f766e;">🧮 حاسبة المفاضلة + مفاتيح الحل السريع</div>
+          <div style="font-size:0.8rem; color:var(--muted);">احسب أثر +5 درجات وراجع القوانين الذهبية</div>
+        </button>
+        <button type="button" class="card-soft" id="btn-dash-share-card" style="text-align:right; cursor:pointer; border:1.5px solid #bfdbfe; background:#eff6ff;">
+          <div style="font-weight:900; color:#1d4ed8;">🎨 بطاقة «بصمة تقدّمي» للمشاركة</div>
+          <div style="font-size:0.8rem; color:var(--muted);">حمّل صورة جاهزيتك لحالات واتساب وتويتر</div>
+        </button>
+      </div>
+
       <div class="card">
         <h3 style="margin:0 0 6px; font-size:1.05rem;">🗺️ خريطة النماذج المتدرجة (بدون تكرار أسئلة)</h3>
-        <p style="margin:0; font-size:0.84rem; color:var(--muted);">يتم تبديل ترتيب الأسئلة والبدائل الأربعة تلقائياً في كل محاولة لقياس الفهم الحقيقي دون حفظ.</p>
+        <p style="margin:0; font-size:0.84rem; color:var(--muted);">تبديل مزدوج لترتيب الأسئلة والبدائل الأربعة + أدوات بيئة قياس (شطب المشتتات وتمييز الكلمات المفتاحية).</p>
         <div class="roadmap-grid" id="dash-roadmap"></div>
       </div>
 
@@ -517,11 +613,11 @@
         <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:12px;">
           <label class="card-soft" style="cursor:pointer; display:flex; align-items:flex-start; gap:10px;">
             <input type="radio" name="pro-mode" value="timed" checked style="margin-top:4px;" />
-            <div><strong>⏱️ محاكاة الزمن الرسمي (50 دقيقة)</strong><div style="font-size:0.8rem; color:var(--muted);">~83 ثانية/سؤال مطابقة لوتيرة قياس</div></div>
+            <div><strong>⏱️ محاكاة قياس الصارمة (50 دقيقة)</strong><div style="font-size:0.8rem; color:var(--muted);">بدون تغذية فورية • قياس دقيق للزمن والدقة</div></div>
           </label>
           <label class="card-soft" style="cursor:pointer; display:flex; align-items:flex-start; gap:10px;">
             <input type="radio" name="pro-mode" value="untimed" style="margin-top:4px;" />
-            <div><strong>📖 وضع التدريب المرن (بدون عدّاد)</strong><div style="font-size:0.8rem; color:var(--muted);">مناسب للمراجعة المتأنية</div></div>
+            <div><strong>📖 وضع التدريب المرن (بدون عدّاد تنازلي)</strong><div style="font-size:0.8rem; color:var(--muted);">يظل يرصد زمن كل سؤال لتحليل مصفوفة الفخاخ</div></div>
           </label>
         </div>
         <div id="dash-history-box" class="card-soft hidden" style="margin-top:16px; border-right:4px solid #d97706;"></div>
@@ -538,7 +634,8 @@
           <span style="font-size:0.84rem; font-weight:800; color:var(--muted);" id="exam-pace-text">الإجابات: 0 / 36</span>
         </div>
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
-          <button type="button" class="btn btn-outline btn-sm" id="btn-exam-save-exit">💾 حفظ وخروج للوحة المشترك</button>
+          <button type="button" class="btn btn-outline btn-sm" id="btn-exam-hl">🖍️ تمييز الكلمات المفتاحية</button>
+          <button type="button" class="btn btn-outline btn-sm" id="btn-exam-save-exit">💾 حفظ وخروج</button>
           <button type="button" class="btn btn-gold btn-sm" id="btn-exam-submit">✓ تسليم الاختبار</button>
         </div>
       </div>
@@ -546,12 +643,13 @@
         <div id="exam-q-area"></div>
         <aside class="card" style="padding:18px; margin-bottom:0; position:sticky; top:84px;">
           <strong style="font-size:0.94rem;">خريطة الأسئلة (36)</strong>
+          <div style="font-size:0.76rem; color:var(--muted); margin-top:3px;">استخدم زر (✕) يسار كل خيار لشطب المشتتات المستبعدة.</div>
           <div class="palette-grid" id="exam-palette"></div>
         </aside>
       </div>
     </section>
 
-    <!-- ==================== VIEW 5: DIAGNOSTIC RESULTS + ENRICHMENT ==================== -->
+    <!-- ==================== VIEW 5: DIAGNOSTIC RESULTS + MATRIX + RESCUE ROADMAP + ENRICHMENT ==================== -->
     <section id="view-results" class="hidden">
       <div class="card" id="res-hero-card" style="background:linear-gradient(135deg, #0f172a, #0f766e); color:#fff;">
         <div style="display:flex; justify-content:space-between; align-items:center; gap:16px; flex-wrap:wrap;">
@@ -559,20 +657,39 @@
             <div style="font-size:0.84rem; color:#99f6e4;" id="res-sub-label">التقرير التشخيصي المعتمد</div>
             <h2 style="margin:6px 0;" id="res-tier-heading">—</h2>
             <p style="margin:0; color:#e2e8f0; font-size:0.92rem;" id="res-tier-sub">—</p>
-            <div id="res-goal-70-badge" style="margin-top:10px; display:inline-block; background:rgba(255,255,255,0.16); border:1px solid rgba(255,255,255,0.3); padding:5px 12px; border-radius:999px; font-size:0.82rem; font-weight:800;"></div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:10px;">
+              <div id="res-goal-70-badge" style="background:rgba(255,255,255,0.16); border:1px solid rgba(255,255,255,0.3); padding:5px 12px; border-radius:999px; font-size:0.8rem; font-weight:800;"></div>
+              <div id="res-peer-badge" style="background:rgba(217,119,6,0.28); border:1px solid #fbbf24; color:#fef3c7; padding:5px 12px; border-radius:999px; font-size:0.8rem; font-weight:800;">🏆 جاري حساب ترتيبك بين أقرانك...</div>
+            </div>
           </div>
           <div style="text-align:center; background:rgba(255,255,255,0.14); padding:16px 24px; border-radius:18px; border:2px solid rgba(255,255,255,0.3);">
             <div style="font-size:2rem; font-weight:900; line-height:1.1;" id="res-pct-big">0%</div>
             <div style="font-size:0.86rem;" id="res-raw-small">0 / 36</div>
           </div>
         </div>
-        <div class="no-print" style="margin-top:18px; display:flex; gap:10px; flex-wrap:wrap;">
-          <button type="button" class="btn btn-gold" id="btn-open-remedial">🔬 فتح استوديو سد الفجوات (5 أسئلة/معيار)</button>
-          <button type="button" class="btn btn-outline" style="background:rgba(255,255,255,0.14); color:#fff; border-color:rgba(255,255,255,0.35);" onclick="window.print()">🖨️ طباعة التقرير</button>
-          <button type="button" class="btn btn-outline" style="background:transparent; color:#fff; border-color:rgba(255,255,255,0.3);" id="btn-res-dashboard">العودة للوحة المشترك</button>
+        <div class="no-print" style="margin-top:18px; display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="button" class="btn btn-gold btn-sm" id="btn-open-remedial">🔬 استوديو سد الفجوات (5/معيار)</button>
+          <button type="button" class="btn btn-teal btn-sm" id="btn-res-open-vault">🔐 خزنة أخطائي (بطاقات ليلة الاختبار)</button>
+          <button type="button" class="btn btn-outline btn-sm" id="btn-res-viral-card" style="background:rgba(255,255,255,0.16); color:#fff; border-color:rgba(255,255,255,0.38);">🎨 حمّل بطاقة «بصمة تقدّمي»</button>
+          <button type="button" class="btn btn-whatsapp btn-sm" id="btn-res-challenge">⚔️ تحدَّ زميلك على واتساب</button>
+          <button type="button" class="btn btn-outline btn-sm" style="background:transparent; color:#fff; border-color:rgba(255,255,255,0.3);" id="btn-res-dashboard">لوحة المشترك</button>
         </div>
       </div>
 
+      <!-- UPGRADE 1: Time vs Accuracy Matrix -->
+      <div class="card" id="res-matrix-card">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <div>
+            <span class="badge b-navy">⚡ مصفوفة «الوقت مقابل الدقة» وتشخيص فخاخ قياس</span>
+            <h3 style="margin:6px 0 2px; font-size:1.08rem;">لماذا خسرت الدرجات وكيف تستعيدها؟ (المعيار الزمني: 75 ثانية/سؤال)</h3>
+          </div>
+          <span style="font-size:0.82rem; font-weight:800; color:var(--muted);" id="res-avg-time-label">متوسط زمن السؤال: —</span>
+        </div>
+        <div class="matrix-grid" id="res-matrix-grid"></div>
+        <div class="card-soft" id="res-matrix-advice" style="margin-top:12px; border-right:4px solid var(--gold); font-size:0.9rem;"></div>
+      </div>
+
+      <!-- Standards Bar Chart -->
       <div class="card">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
           <h3 style="margin:0; font-size:1.08rem;">تحليل الأداء عبر المعايير الـ 12</h3>
@@ -581,12 +698,46 @@
         <div id="res-bars-area"></div>
       </div>
 
+      <!-- UPGRADE 2: Auto-Generated Printable 7/14-Day Rescue Roadmap -->
+      <!-- Exclusive Tactical Playbook PDF Card (Unlocked after Attempt 1) -->
+      <div class="card no-print" id="res-playbook-card" style="border:2px solid #0f766e; background:linear-gradient(135deg, #0f172a 0%, #134e4a 100%); color:#ffffff;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:14px;">
+          <div style="flex:1; min-width:240px;">
+            <span class="badge b-teal" style="background:rgba(45,212,191,0.2); color:#99f6e4; border-color:#2dd4bf;">📘 هدية المشتركين الحصرية — فُتح لك الآن بعد المحاولة الأولى</span>
+            <h3 style="margin:8px 0 6px; font-size:1.12rem; color:#ffffff;">الدليل البصري والتكتيكي الشامل للرخصة المهنية للأحياء (26 صفحة PDF)</h3>
+            <p style="margin:0 0 8px; font-size:0.88rem; color:#e2e8f0; line-height:1.6;">
+              <strong>توجيه ذهبي:</strong> لا تقرأ الدليل كله — افتح فقط صفحات المعايير الحمراء والصفراء في تقريرك (10 دقائق لكل معيار)، ثم عد فوراً لحل الأسئلة العلاجية الخمسة.
+            </p>
+            <div id="res-playbook-pages" style="font-size:0.84rem; color:#fde68a; font-weight:700;"></div>
+          </div>
+          <div>
+            <button type="button" class="btn btn-gold" id="btn-res-download-playbook" style="width:100%; max-width:100%; white-space:normal;">📘 تحميل الدليل البصري والتكتيكي (PDF)</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" id="res-rescue-card" style="border-color:#99f6e4; background:linear-gradient(180deg, #f0fdfa 0%, #ffffff 22%);">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
+          <div>
+            <span class="badge b-teal">📅 خطة «الإنقاذ الفردية» المولّدة تلقائياً</span>
+            <h3 style="margin:6px 0 2px; font-size:1.08rem;">جدولك اليومي المخصص لإغلاق المعايير الضعيفة فقط دون تشتّت</h3>
+          </div>
+          <div class="no-print" style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-teal btn-sm" id="btn-rescue-7">خطة 7 أيام (مكثفة)</button>
+            <button type="button" class="btn btn-outline btn-sm" id="btn-rescue-14">خطة 14 يوماً (متوازنة)</button>
+            <button type="button" class="btn btn-navy btn-sm" id="btn-download-rescue-pdf">📄 تحميل PDF مباشر</button>
+            <button type="button" class="btn btn-outline btn-sm" id="btn-print-rescue">🖨️ طباعة</button>
+          </div>
+        </div>
+        <div id="res-rescue-body"></div>
+      </div>
+
       <!-- Personalized Video Enrichment Section -->
       <div class="card" id="res-enrichment-card" style="background:linear-gradient(180deg, #fff5f5 0%, #ffffff 35%); border-color:#fecaca;">
         <div>
           <span class="badge b-yt">📺 القسم الإثرائي المرئي المخصص لفجواتك</span>
           <h3 style="margin:8px 0 4px; font-size:1.1rem;">شروحات يوتيوب مباشرة تستهدف المعايير والمفاهيم التي تحتاج تقوية</h3>
-          <p style="margin:0; font-size:0.86rem; color:var(--muted);" id="res-enrichment-sub">تم اختيار هذه المقاطع تلقائياً بناءً على أخطائك في الاختبار التشخيصي:</p>
+          <p style="margin:0; font-size:0.86rem; color:var(--muted);" id="res-enrichment-sub"></p>
         </div>
         <div class="yt-grid" id="res-enrichment-grid"></div>
       </div>
@@ -597,7 +748,7 @@
       </div>
     </section>
 
-    <!-- ==================== VIEW 6: ADAPTIVE REMEDIAL STUDIO (5 Qs / STANDARD) ==================== -->
+    <!-- ==================== VIEW 6: ADAPTIVE REMEDIAL STUDIO ==================== -->
     <section id="view-remedial" class="hidden">
       <div class="toolbar no-print">
         <div>
@@ -617,7 +768,8 @@
         <p id="rem-cert-desc" style="max-width:640px; margin:0 auto 16px; color:var(--muted);"></p>
         <div style="font-size:0.82rem; font-weight:800; color:var(--navy-900); margin-bottom:14px;">منصة أحيائي برو | Ahyai Pro — معايير هيئة تقويم التعليم والتدريب</div>
         <div class="no-print">
-          <button type="button" class="btn btn-teal" onclick="window.print()">🖨️ طباعة الشهادة</button>
+          <button type="button" class="btn btn-teal" id="btn-download-cert-pdf">📄 تحميل الشهادة PDF</button>
+          <button type="button" class="btn btn-outline" id="btn-print-cert">🖨️ طباعة</button>
         </div>
       </div>
 
@@ -625,9 +777,71 @@
         <div id="rem-main-area"></div>
         <aside class="card" style="padding:18px; margin-bottom:0;">
           <strong style="font-size:0.94rem;">المعايير المستهدفة (قبل ← بعد)</strong>
-          <div style="font-size:0.78rem; color:var(--muted); margin-top:4px;">يتطلب إغلاق كل معيار إتقان 5 أسئلة مكثفة بنسبة 100% (مع إعادة ترتيب البدائل عند التكرار).</div>
+          <div style="font-size:0.78rem; color:var(--muted); margin-top:4px;">يتطلب إغلاق كل معيار إتقان 5 أسئلة مكثفة بنسبة 100%.</div>
           <div id="rem-std-nav" style="margin-top:10px; display:flex; flex-direction:column; gap:8px;"></div>
         </aside>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 7: MISTAKE VAULT + NIGHT-BEFORE-EXAM FLASHCARDS ==================== -->
+    <section id="view-vault" class="hidden">
+      <div class="toolbar">
+        <div>
+          <strong>🔐 خزنة أخطائي + بطاقات ليلة الاختبار التفاعلية</strong>
+          <div style="font-size:0.8rem; color:var(--muted);" id="vault-subtitle">تجمع تلقائياً كل سؤال أخطأت فيه أو ميّزته بـ ⚑ عبر جميع محاولاتك</div>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="button" class="btn btn-teal btn-sm" id="btn-vault-mode-cards">🌙 وضع بطاقات ليلة الاختبار</button>
+          <button type="button" class="btn btn-outline btn-sm" id="btn-vault-mode-list">📋 قائمة المراجعة</button>
+          <button type="button" class="btn btn-outline btn-sm" id="btn-vault-back">العودة</button>
+        </div>
+      </div>
+      <div id="vault-body"></div>
+    </section>
+
+    <!-- ==================== VIEW 8: MOE CALCULATOR + BIOLOGY QUICK-KEYS ==================== -->
+    <section id="view-tools" class="hidden">
+      <div class="toolbar">
+        <div>
+          <strong>🧮 حاسبة أثر الدرجة على المفاضلة والترقية + ورقة مفاتيح الحل السريع</strong>
+          <div style="font-size:0.8rem; color:var(--muted);">أدوات مجانية لمعلمي الأحياء وفق أوزان وزارة التعليم (50/30/10/10) ومعايير ETEC</div>
+        </div>
+        <button type="button" class="btn btn-outline btn-sm" id="btn-tools-back">العودة</button>
+      </div>
+
+      <div class="card">
+        <span class="badge b-gold">⚖️ أوزان المفاضلة الرسمية: 50% تخصص + 30% تربوي عام + 10% معدل + 10% أقدمية</span>
+        <h3 style="margin:8px 0 12px; font-size:1.12rem;">احسب نقاط مفاضلتك ورتبتك وأثر كل +5 درجات في تخصص الأحياء</h3>
+        <div class="calc-grid">
+          <div class="field">
+            <label for="calc-spec">درجتك في تخصص الأحياء (0 – 100)</label>
+            <input type="number" id="calc-spec" min="0" max="100" value="65" />
+          </div>
+          <div class="field">
+            <label for="calc-gen">درجتك في التربوي العام (0 – 100)</label>
+            <input type="number" id="calc-gen" min="0" max="100" value="72" />
+          </div>
+          <div class="field">
+            <label for="calc-gpa">المعدل الجامعي (من 5)</label>
+            <input type="number" id="calc-gpa" min="1" max="5" step="0.05" value="4.20" />
+          </div>
+          <div class="field">
+            <label for="calc-yrs">سنوات الأقدمية (0 – 10 سنوات)</label>
+            <input type="number" id="calc-yrs" min="0" max="10" value="3" />
+          </div>
+        </div>
+        <div class="calc-result-box" id="calc-output"></div>
+      </div>
+
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:10px;">
+          <div>
+            <span class="badge b-teal">⚡ ورقة مفاتيح الحل السريع التفاعلية (12 معياراً)</span>
+            <h3 style="margin:6px 0 0; font-size:1.1rem;">القوانين والمقارنات الذهبية وفخاخ قياس في صفحة واحدة</h3>
+          </div>
+          <input type="search" id="qk-search" placeholder="ابحث: ATP، مندل، إنزيم، مجهر، 5E..." style="padding:9px 14px; border-radius:12px; border:1.5px solid var(--border-strong); min-width:250px;" />
+        </div>
+        <div class="qk-grid" id="qk-grid"></div>
       </div>
     </section>
   </main>
@@ -658,25 +872,35 @@
     if (jsNotice) jsNotice.style.display = "none";
 
     // =========================================================================
-    //  ⚙️ إعدادات الربط التجاري (عدّل هذين السطرين فقط بعد نشر Google Apps Script)
+    //  ⚙️ إعدادات الربط التجاري (روابط الخادم وروابط باقات متجر سلة المباشرة)
     // =========================================================================
     var CONFIG = {
       API_URL: "https://script.google.com/macros/s/AKfycbyr9DytKWymZj18SlJwhgeMXFwBV80mVJVIGvpRbxIy2rRMHzAiaWqihlYRr9HBjPmb/exec",
-      STORE_URL: "https://salla.sa/"
+      SITE_URL: "https://abuazoooz2009-ai.github.io/ahyai-pro/",
+      STORE_URL: "https://salla.sa/c.s.d",
+      PLAN_14D_URL: "https://salla.sa/c.s.d",
+      PLAN_60D_URL: "https://salla.sa/c.s.d/p717189165",
+      PLAN_GROUP_URL: "https://salla.sa/c.s.d",
+      PLAYBOOK_PDF_URL: "https://abuazoooz2009-ai.github.io/ahyai-pro/ahyai_pro_biology_tactical_playbook.pdf"
     };
 
     var IS_LIVE_BUILD = true;
     var LETTERS = ["أ", "ب", "ج", "د"];
-    var PREVIEW_QUESTIONS = [{"id": "p1", "std": "s4", "indicator": "6.8.4.3", "text": "عند وضع شريحة من خلايا البشرة لنبات البصل في محلول سكري عالي التركيز وفحصها مجهرياً، يلاحظ ابتعاد الغشاء البلازمي عن الجدار الخلوي. ما الظاهرة التي حدثت وما تفسيرها؟", "options": ["الامتلاء الخلوي نتيجة دخول الماء إلى الفجوة العصارية بالانتشار", "البلزمة الخلوية نتيجة خروج الماء من الفجوة العصارية بالأسموزية", "الانحلال الخلوي نتيجة تفكك ألياف السيليلوز في الجدار الخلوي", "النقل النشط نتيجة اندفاع جزيئات السكر إلى داخل السيتوبلازم"], "correct": 1, "questionDiagram": "diag_osmosis", "feedback": "في المحلول مفرط التوتر يخرج الماء من الفجوة العصارية للخلية النباتية بالأسموزية نحو الوسط الأعلى تركيزاً بالمذاب، فينكمش السيتوبلازم ويبتعد الغشاء البلازمي عن الجدار الخلوي (البلزمة)."}, {"id": "p2", "std": "s6", "indicator": "6.8.6.2", "text": "أُضيفت مادة مثبطة إلى تفاعل إنزيمي فانخفضت سرعته، وعند مضاعفة تركيز المادة المتفاعلة بدرجة كبيرة عادت سرعة التفاعل إلى قيمتها القصوى. يدل ذلك على أن المثبط:", "options": ["مثبط غير تنافسي ارتبط بموقع تنظيمي بعيد عن الموقع النشط", "عامل حراري أدى إلى تمسّخ البنية الثلاثية للإنزيم بشكل دائم", "مثبط تنافسي يشابه الركيزة في الشكل وينافسها على الموقع النشط", "إنزيم مرافق أدى إلى رفع طاقة التنشيط اللازمة لبدء التفاعل"], "correct": 2, "questionDiagram": "diag_enzyme_inhib", "feedback": "في التثبيط التنافسي يتنافس المثبط والركيزة على الموقع النشط ذاته؛ لذا فإن رفع تركيز الركيزة يرجّح ارتباطها بالإنزيم ويعيد سرعة التفاعل إلى قيمتها القصوى."}, {"id": "p3", "std": "s8", "indicator": "6.8.8.4", "text": "تزوج رجل سليم من عمى الألوان بامرأة حاملة للأليل المتنحي المرتبط بالكروموسوم X. ما احتمال إنجاب «ذكر مصاب» من بين جميع الأبناء المحتملين؟", "options": ["0%", "25%", "50%", "75%"], "correct": 1, "questionDiagram": "diag_punnett_x", "feedback": "الأبناء المحتملون هم (XᴴXᴴ، XᴴXʰ، XᴴY، XʰY) فيكون احتمال الذكر المصاب 1 من 4 أي 25% من جميع الأبناء؛ بينما لو سأل عن الذكور فقط لكان 50% — وهو من أدق فخاخ قياس."}, {"id": "p4", "std": "s10", "indicator": "6.8.10.2", "text": "في تجربة الفصل الكهربائي الهلامي لقطع المادة الوراثية DNA، أي القطع تصل إلى أبعد مسافة نحو القطب الموجب خلال نفس الفترة الزمنية؟", "options": ["القطع الأطول والأكبر حجماً لأن شحنتها السالبة الإجمالية أعلى", "القطع الأقصر والأصغر حجماً لسهولة عبورها عبر مسام الهلام", "القطع المتعادلة كهربائياً لعدم تأثرها بقوى التجاذب المغناطيسي", "القطع الملتفة حلزونياً لأنها تنزلق بسرعة متساوية مع البقية"], "correct": 1, "questionDiagram": "diag_gel_pcr", "feedback": "جميع قطع DNA سالبة الشحنة فتتجه للقطب الموجب، ويعمل الهلام كشبكة مسامية تبطئ حركة القطع الطويلة بينما تتحرك القطع القصيرة بسرعة أكبر ومسافة أبعد."}, {"id": "p5", "std": "s9", "indicator": "6.8.9.4", "text": "أي الكائنات الحية الآتية تحوّل النيتروجين الجوي إلى مركبات أمونيوم يستفيد منها النبات داخل العقد الجذرية للبقوليات؟", "options": ["الفطريات المترممة المحللة لأوراق الأشجار المتساقطة", "البكتيريا المزيلة للنترتة في التربة المشبعة بالماء", "الطحالب الخضراء المعلقة في المياه العذبة السطحية", "بكتيريا الرايزوبيوم المثبتة للنيتروجين المتكافلة مع الجذور"], "correct": 3, "questionDiagram": "diag_nitrogen", "feedback": "تعيش بكتيريا الرايزوبيوم في علاقة تقايض داخل العقد الجذرية للبقوليات، وتثبت النيتروجين الجوي محوّلة إياه إلى أمونيا يستفيد منها النبات في بناء أحماضه الأمينية."}, {"id": "p6", "std": "s12", "indicator": "6.8.12.1", "text": "بعد أن نفّذ الطلاب تجربة على الإنزيمات وفسّروا نتائجها واستنتجوا أثر الحرارة، طلب المعلم منهم توظيف ما تعلموه لتفسير سبب حفظ الفاكهة مبردة لإبطاء فسادها. أي مرحلة من دورة التعلم الخماسية يمثلها هذا الطلب؟", "options": ["التهيئة", "الاستكشاف", "التفسير", "التوسع"], "correct": 3, "questionDiagram": "diag_5e_cycle", "feedback": "في مرحلة التوسع ينقل المتعلم أثر التعلم ويطبق المفهوم العلمي المكتسب في مواقف حياتية جديدة لم يتناولها النشاط الاستكشافي الأول."}];
+    var PREVIEW_QUESTIONS = [{"id": "p1", "std": "s4", "indicator": "6.8.4.3", "text": "عند وضع شريحة من خلايا البشرة لنبات البصل في محلول سكري عالي التركيز وفحصها مجهرياً، يلاحظ ابتعاد الغشاء البلازمي عن الجدار الخلوي. ما الظاهرة التي حدثت وما تفسيرها؟", "options": ["البلزمة الخلوية نتيجة خروج الماء من الفجوة العصارية بالأسموزية", "الامتلاء الخلوي نتيجة دخول الماء إلى الفجوة العصارية بالانتشار", "الانحلال الخلوي نتيجة تفكك ألياف السيليلوز في الجدار الخلوي", "النقل النشط نتيجة اندفاع جزيئات السكر إلى داخل السيتوبلازم"], "correct": 0, "questionDiagram": "diag_osmosis", "feedback": "في المحلول مفرط التوتر يخرج الماء من الفجوة العصارية للخلية النباتية بالأسموزية نحو الوسط الأعلى تركيزاً بالمذاب، فينكمش السيتوبلازم ويبتعد الغشاء البلازمي عن الجدار الخلوي (البلزمة)."}, {"id": "p2", "std": "s6", "indicator": "6.8.6.2", "text": "أُضيفت مادة مثبطة إلى تفاعل إنزيمي فانخفضت سرعته، وعند مضاعفة تركيز المادة المتفاعلة بدرجة كبيرة عادت سرعة التفاعل إلى قيمتها القصوى. يدل ذلك على أن المثبط:", "options": ["مثبط غير تنافسي ارتبط بموقع تنظيمي بعيد عن الموقع النشط", "مثبط تنافسي يشابه الركيزة في الشكل وينافسها على الموقع النشط", "عامل حراري أدى إلى تمسّخ البنية الثلاثية للإنزيم بشكل دائم", "إنزيم مرافق أدى إلى رفع طاقة التنشيط اللازمة لبدء التفاعل"], "correct": 1, "questionDiagram": "diag_enzyme_inhib", "feedback": "في التثبيط التنافسي يتنافس المثبط والركيزة على الموقع النشط ذاته؛ لذا فإن رفع تركيز الركيزة يرجّح ارتباطها بالإنزيم ويعيد سرعة التفاعل إلى قيمتها القصوى."}, {"id": "p3", "std": "s8", "indicator": "6.8.8.4", "text": "تزوج رجل سليم من عمى الألوان بامرأة حاملة للأليل المتنحي المرتبط بالكروموسوم X. ما احتمال إنجاب «ذكر مصاب» من بين جميع الأبناء المحتملين؟", "options": ["0%", "50%", "25%", "75%"], "correct": 2, "questionDiagram": "diag_punnett_x", "feedback": "الأبناء المحتملون هم (XᴴXᴴ، XᴴXʰ، XᴴY، XʰY) فيكون احتمال الذكر المصاب 1 من 4 أي 25% من جميع الأبناء؛ بينما لو سأل عن الذكور فقط لكان 50% — وهو من أدق فخاخ قياس."}, {"id": "p4", "std": "s10", "indicator": "6.8.10.2", "text": "في تجربة الفصل الكهربائي الهلامي لقطع المادة الوراثية DNA، أي القطع تصل إلى أبعد مسافة نحو القطب الموجب خلال نفس الفترة الزمنية؟", "options": ["القطع الأطول والأكبر حجماً لأن شحنتها السالبة الإجمالية أعلى", "القطع الملتفة حلزونياً لأنها تنزلق بسرعة متساوية مع البقية", "القطع المتعادلة كهربائياً لعدم تأثرها بقوى التجاذب المغناطيسي", "القطع الأقصر والأصغر حجماً لسهولة عبورها عبر مسام الهلام"], "correct": 3, "questionDiagram": "diag_gel_pcr", "feedback": "جميع قطع DNA سالبة الشحنة فتتجه للقطب الموجب، ويعمل الهلام كشبكة مسامية تبطئ حركة القطع الطويلة بينما تتحرك القطع القصيرة بسرعة أكبر ومسافة أبعد."}, {"id": "p5", "std": "s9", "indicator": "6.8.9.4", "text": "أي الكائنات الحية الآتية تحوّل النيتروجين الجوي إلى مركبات أمونيوم يستفيد منها النبات داخل العقد الجذرية للبقوليات؟", "options": ["بكتيريا الرايزوبيوم المثبتة للنيتروجين المتكافلة مع الجذور", "البكتيريا المزيلة للنترتة في التربة المشبعة بالماء", "الطحالب الخضراء المعلقة في المياه العذبة السطحية", "الفطريات المترممة المحللة لأوراق الأشجار المتساقطة"], "correct": 0, "questionDiagram": "diag_nitrogen", "feedback": "تعيش بكتيريا الرايزوبيوم في علاقة تقايض داخل العقد الجذرية للبقوليات، وتثبت النيتروجين الجوي محوّلة إياه إلى أمونيا يستفيد منها النبات في بناء أحماضه الأمينية."}, {"id": "p6", "std": "s12", "indicator": "6.8.12.1", "text": "بعد أن نفّذ الطلاب تجربة على الإنزيمات وفسّروا نتائجها واستنتجوا أثر الحرارة، طلب المعلم منهم توظيف ما تعلموه لتفسير سبب حفظ الفاكهة مبردة لإبطاء فسادها. أي مرحلة من دورة التعلم الخماسية يمثلها هذا الطلب؟", "options": ["التهيئة", "التوسع", "التفسير", "الاستكشاف"], "correct": 1, "questionDiagram": "diag_5e_cycle", "feedback": "في مرحلة التوسع ينقل المتعلم أثر التعلم ويطبق المفهوم العلمي المكتسب في مواقف حياتية جديدة لم يتناولها النشاط الاستكشافي الأول."}, {"id": "pre7", "std": "s2", "indicator": "6.8.2.3", "text": "عند تصميم تجربة لاختبار أثر شدة الضوء في معدل البناء الضوئي لنبات الإيلوديا، ما المتغير المستقل والمتغير التابع على الترتيب؟", "options": ["نوع النبات، ودرجة حرارة الماء", "عدد فقاعات الأكسجين، وشدة الضوء", "شدة الضوء، وعدد فقاعات الأكسجين المتصاعدة في الدقيقة", "كمية الماء في الكأس، وتركيز ثاني أكسيد الكربون"], "correct": 2, "questionDiagram": null, "feedback": "المتغير المستقل هو العامل الذي يغيّره الباحث عمداً (شدة الضوء)، والمتغير التابع هو ما يُقاس استجابةً له (معدل تصاعد فقاعات الأكسجين)، بينما تُثبّت بقية العوامل كمتغيرات ضابطة."}, {"id": "pre8", "std": "s3", "indicator": "6.8.3.2", "text": "عند فحص عينة بكتيرية بالعدسة الشيئية الكبرى (100x) مع عدسة عينية (10x)، أي إجراء يُعدّ الأصح لتوضيح الصورة وحماية الشريحة من الكسر؟", "options": ["تدوير الضابط الكبير بسرعة حتى تتضح حدود الخلايا", "تثبيت الشريحة مقلوبة لتقريب العينة من العدسة العينية", "إبعاد المكثّف بالكامل وإغلاق الحجاب الحدقي لتقليل الضوء", "استخدام الضابط الدقيق فقط مع إضافة قطرة من زيت الانغماس"], "correct": 3, "questionDiagram": "diag_microscope", "feedback": "عند التكبير العالي (1000x) تكون المسافة بين العدسة والشريحة ضئيلة جداً، لذا يُستخدم الضابط الدقيق فقط لمنع كسر الشريحة، ويُضاف زيت الانغماس لتقليل انكسار الضوء ورفع دقة التمييز."}, {"id": "pre9", "std": "s5", "indicator": "6.8.5.2", "text": "أي الخصائص التالية تُعدّ المعيار الحاسم للتفريق بين فوق مملكة البدائيات وفوق مملكة البكتيريا الحقيقية؟", "options": ["خلو الجدار الخلوي للبدائيات من الببتيدوجلايكان واختلاف دهون غشائها", "وجود نواة حقيقية محاطة بغلاف نووي في البدائيات", "امتلاك البكتيريا الحقيقية ميتوكوندريا وبلاستيدات خضراء", "قدرة البدائيات فقط على التكاثر بالانشطار الثنائي"], "correct": 0, "questionDiagram": null, "feedback": "كلاهما بدائي النواة، لكن البدائيات تختلف جذرياً بخلو جدارها من الببتيدوجلايكان وتركيب دهون أغشيتها المقاوم للبيئات القاسية."}, {"id": "pre10", "std": "s6", "indicator": "6.8.6.2", "text": "في تجربة لدراسة نشاط إنزيم الأميليز، أُضيف مركّب كيميائي يشبه الركيزة في شكله ويرتبط مباشرة بالموقع النشط للإنزيم. كيف يمكن التغلب على أثر هذا المثبّط؟", "options": ["خفض درجة الحرارة إلى الصفر المئوي", "زيادة تركيز الركيزة بشكل ملحوظ", "تغيير الرقم الهيدروجيني إلى وسط شديد الحموضة", "إزالة الإنزيم بالكامل من وسط التفاعل"], "correct": 1, "questionDiagram": "diag_enzyme_inhib", "feedback": "هذا تثبيط تنافسي لأن المثبّط ينافس الركيزة على الموقع النشط نفسه، ويمكن التغلب عليه بزيادة تركيز الركيزة لرفع احتمالية ارتباطها بالموقع النشط."}];
     var PUBLIC_DIAGRAMS = {"diag_osmosis": "data:image/svg+xml;base64,PHN2ZyBzdHlsZT0iZm9udC1mYW1pbHk6VGFob21hLEFyaWFsLHNhbnMtc2VyaWY7ZGlyZWN0aW9uOnJ0bDsiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgdmlld0JveD0iMCAwIDU2MCAxOTAiIHJvbGU9ImltZyIgYXJpYS1sYWJlbD0i2K3Yp9mE2KfYqiDYp9mE2K7ZhNmK2Kkg2YHZiiDYp9mE2YXYrdin2YTZitmEINin2YTYo9iz2YXZiNiy2YrYqSI+CiAgICAgIDxyZWN0IHdpZHRoPSI1NjAiIGhlaWdodD0iMTkwIiByeD0iMTQiIGZpbGw9IiNmOGZhZmMiIHN0cm9rZT0iI2NiZDVlMSIvPgogICAgICA8dGV4dCB4PSIyODAiIHk9IjI0IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjE0IiBmb250LXdlaWdodD0iYm9sZCIgZmlsbD0iIzBmMTcyYSI+2LPZhNmI2YMg2KfZhNiu2YTZitipINin2YTZhtio2KfYqtmK2Kkg2YHZiiDYp9mE2YXYrdin2YTZitmEINin2YTZhdiu2KrZhNmB2Kk8L3RleHQ+CiAgICAgIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDI1LDQwKSI+CiAgICAgICAgPHJlY3Qgd2lkdGg9IjE1NSIgaGVpZ2h0PSIxMzAiIHJ4PSIxMCIgZmlsbD0iI2VjZmVmZiIgc3Ryb2tlPSIjMDg5MWIyIi8+CiAgICAgICAgPHJlY3QgeD0iMzgiIHk9IjIyIiB3aWR0aD0iNzgiIGhlaWdodD0iNjIiIHJ4PSIxMCIgZmlsbD0iI2JiZjdkMCIgc3Ryb2tlPSIjMTU4MDNkIiBzdHJva2Utd2lkdGg9IjIuNSIvPgogICAgICAgIDxlbGxpcHNlIGN4PSI3NyIgY3k9IjUzIiByeD0iMzAiIHJ5PSIyMCIgZmlsbD0iIzM4YmRmOCIgb3BhY2l0eT0iMC42NSIvPgogICAgICAgIDx0ZXh0IHg9Ijc3IiB5PSIxMDUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTIiIGZvbnQtd2VpZ2h0PSJib2xkIiBmaWxsPSIjMGU3NDkwIj7Zhdit2YTZiNmEINmF2YbYrtmB2LYg2KfZhNiq2YjYqtixPC90ZXh0PgogICAgICAgIDx0ZXh0IHg9Ijc3IiB5PSIxMjIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTEiIGZpbGw9IiMzMzQxNTUiPtin2YXYqtmE2KfYoSDYp9mE2K7ZhNmK2Kkg2KjYp9mE2YXYp9ihPC90ZXh0PgogICAgICA8L2c+CiAgICAgIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDIwMiw0MCkiPgogICAgICAgIDxyZWN0IHdpZHRoPSIxNTUiIGhlaWdodD0iMTMwIiByeD0iMTAiIGZpbGw9IiNmOGZhZmMiIHN0cm9rZT0iIzY0NzQ4YiIvPgogICAgICAgIDxyZWN0IHg9IjM4IiB5PSIyMiIgd2lkdGg9Ijc4IiBoZWlnaHQ9IjYyIiByeD0iMTAiIGZpbGw9IiNkY2ZjZTciIHN0cm9rZT0iIzE1ODAzZCIgc3Ryb2tlLXdpZHRoPSIyLjUiLz4KICAgICAgICA8ZWxsaXBzZSBjeD0iNzciIGN5PSI1MyIgcng9IjIyIiByeT0iMTUiIGZpbGw9IiM5NGEzYjgiIG9wYWNpdHk9IjAuNTUiLz4KICAgICAgICA8dGV4dCB4PSI3NyIgeT0iMTA1IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjEyIiBmb250LXdlaWdodD0iYm9sZCIgZmlsbD0iIzMzNDE1NSI+2YXYrdmE2YjZhCDZhdiq2LPYp9mI2Yog2KfZhNiq2YjYqtixPC90ZXh0PgogICAgICAgIDx0ZXh0IHg9Ijc3IiB5PSIxMjIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTEiIGZpbGw9IiM0NzU1NjkiPtin2KrYstin2YYg2K/ZitmG2KfZhdmK2YPZijwvdGV4dD4KICAgICAgPC9nPgogICAgICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgzODAsNDApIj4KICAgICAgICA8cmVjdCB3aWR0aD0iMTU1IiBoZWlnaHQ9IjEzMCIgcng9IjEwIiBmaWxsPSIjZmVmMmYyIiBzdHJva2U9IiNkYzI2MjYiLz4KICAgICAgICA8cmVjdCB4PSIzOCIgeT0iMjIiIHdpZHRoPSI3OCIgaGVpZ2h0PSI2MiIgcng9IjEwIiBmaWxsPSIjZmVlMmUyIiBzdHJva2U9IiMxNTgwM2QiIHN0cm9rZS13aWR0aD0iMi41Ii8+CiAgICAgICAgPHBhdGggZD0iTTU1LDM4IFE3NywzMiA5OCwzOCBROTIsNTMgOTgsNjggUTc3LDYyIDU1LDY4IFE2Miw1MyA1NSwzOCBaIiBmaWxsPSIjZmNhNWE1IiBzdHJva2U9IiNiOTFjMWMiLz4KICAgICAgICA8dGV4dCB4PSI3NyIgeT0iMTA1IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjEyIiBmb250LXdlaWdodD0iYm9sZCIgZmlsbD0iI2I5MWMxYyI+2YXYrdmE2YjZhCDZhdmB2LHYtyDYp9mE2KrZiNiq2LE8L3RleHQ+CiAgICAgICAgPHRleHQgeD0iNzciIHk9IjEyMiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxMSIgZmlsbD0iIzdmMWQxZCI+2KjZhNiy2YXYqSDZiNin2YbZg9mF2KfYtCDYp9mE2LrYtNin2KE8L3RleHQ+CiAgICAgIDwvZz4KICAgIDwvc3ZnPg==", "diag_atp_resp": "data:image/svg+xml;base64,PHN2ZyBzdHlsZT0iZm9udC1mYW1pbHk6VGFob21hLEFyaWFsLHNhbnMtc2VyaWY7ZGlyZWN0aW9uOnJ0bDsiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgdmlld0JveD0iMCAwIDU2MCAxODUiIHJvbGU9ImltZyIgYXJpYS1sYWJlbD0i2YXYsdin2K3ZhCDYp9mE2KrZhtmB2LMg2KfZhNiu2YTZiNmKINin2YTZh9mI2KfYptmKIj4KICAgICAgPHJlY3Qgd2lkdGg9IjU2MCIgaGVpZ2h0PSIxODUiIHJ4PSIxNCIgZmlsbD0iI2Y4ZmFmYyIgc3Ryb2tlPSIjY2JkNWUxIi8+CiAgICAgIDx0ZXh0IHg9IjI4MCIgeT0iMjQiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTQiIGZvbnQtd2VpZ2h0PSJib2xkIiBmaWxsPSIjMGYxNzJhIj7Zhdix2KfYrdmEINin2YTYqtmG2YHYsyDYp9mE2K7ZhNmI2Yog2KfZhNmH2YjYp9im2Yog2YjYpdmG2KrYp9isINin2YTYt9in2YLYqTwvdGV4dD4KICAgICAgPHJlY3QgeD0iMzg1IiB5PSI0NSIgd2lkdGg9IjE1MCIgaGVpZ2h0PSIxMTAiIHJ4PSIxMCIgZmlsbD0iI2UwZjJmZSIgc3Ryb2tlPSIjMDI4NGM3Ii8+CiAgICAgIDx0ZXh0IHg9IjQ2MCIgeT0iNzAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTIiIGZvbnQtd2VpZ2h0PSJib2xkIiBmaWxsPSIjMDM2OWExIj4xLiDYp9mE2KrYrdmE2YQg2KfZhNiz2YPYsdmKPC90ZXh0PgogICAgICA8dGV4dCB4PSI0NjAiIHk9IjkyIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjExIiBmaWxsPSIjMzM0MTU1Ij7Yp9mE2YXZg9in2YY6INin2YTYs9mK2KrZiNio2YTYp9iy2YU8L3RleHQ+CiAgICAgIDx0ZXh0IHg9IjQ2MCIgeT0iMTEyIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjExIiBmaWxsPSIjMzM0MTU1Ij7ZhNinINmK2KrYt9mE2Kgg2KPZg9iz2KzZitmGPC90ZXh0PgogICAgICA8dGV4dCB4PSI0NjAiIHk9IjEzNiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxMiIgZm9udC13ZWlnaHQ9ImJvbGQiIGZpbGw9IiMwZjc2NmUiPti12KfZgdmKOiAyIEFUUDwvdGV4dD4KICAgICAgPGxpbmUgeDE9IjM4NSIgeTE9IjEwMCIgeDI9IjM2MCIgeTI9IjEwMCIgc3Ryb2tlPSIjMGYxNzJhIiBzdHJva2Utd2lkdGg9IjIiLz4KICAgICAgPHJlY3QgeD0iMjA1IiB5PSI0NSIgd2lkdGg9IjE1NSIgaGVpZ2h0PSIxMTAiIHJ4PSIxMCIgZmlsbD0iI2ZlZjNjNyIgc3Ryb2tlPSIjZDk3NzA2Ii8+CiAgICAgIDx0ZXh0IHg9IjI4MiIgeT0iNzAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTIiIGZvbnQtd2VpZ2h0PSJib2xkIiBmaWxsPSIjOTI0MDBlIj4yLiDYrdmE2YLYqSDZg9ix2KjYszwvdGV4dD4KICAgICAgPHRleHQgeD0iMjgyIiB5PSI5MiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxMSIgZmlsbD0iIzMzNDE1NSI+2KfZhNmF2YPYp9mGOiDYrdi02YjYqSDYp9mE2YXZitiq2YjZg9mI2YbYr9ix2YrYpzwvdGV4dD4KICAgICAgPHRleHQgeD0iMjgyIiB5PSIxMTIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTEiIGZpbGw9IiMzMzQxNTUiPtil2LfZhNin2YIgQ0/igoIg2YjZhtmI2KfZgtmEINil2YTZg9iq2LHZiNmGPC90ZXh0PgogICAgICA8dGV4dCB4PSIyODIiIHk9IjEzNiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxMiIgZm9udC13ZWlnaHQ9ImJvbGQiIGZpbGw9IiNiNDUzMDkiPti12KfZgdmKOiAyIEFUUDwvdGV4dD4KICAgICAgPGxpbmUgeDE9IjIwNSIgeTE9IjEwMCIgeDI9IjE4MCIgeTI9IjEwMCIgc3Ryb2tlPSIjMGYxNzJhIiBzdHJva2Utd2lkdGg9IjIiLz4KICAgICAgPHJlY3QgeD0iMjUiIHk9IjQ1IiB3aWR0aD0iMTU1IiBoZWlnaHQ9IjExMCIgcng9IjEwIiBmaWxsPSIjZGNmY2U3IiBzdHJva2U9IiMxNmEzNGEiLz4KICAgICAgPHRleHQgeD0iMTAyIiB5PSI3MCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxMiIgZm9udC13ZWlnaHQ9ImJvbGQiIGZpbGw9IiMxNjY1MzQiPjMuINiz2YTYs9mE2Kkg2YbZgtmEINin2YTYpdmE2YPYqtix2YjZhjwvdGV4dD4KICAgICAgPHRleHQgeD0iMTAyIiB5PSI5MiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxMSIgZmlsbD0iIzMzNDE1NSI+2KfZhNmF2YPYp9mGOiDYp9mE2LrYtNin2KEg2KfZhNiv2KfYrtmE2Yo8L3RleHQ+CiAgICAgIDx0ZXh0IHg9IjEwMiIgeT0iMTEyIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjExIiBmaWxsPSIjMzM0MTU1Ij7Yp9mE2YXYs9iq2YLYqNmEINin2YTZhtmH2KfYptmKOiBP4oKCPC90ZXh0PgogICAgICA8dGV4dCB4PSIxMDIiIHk9IjEzNiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxMiIgZm9udC13ZWlnaHQ9ImJvbGQiIGZpbGw9IiMxNTgwM2QiPjMy4oCTMzQgQVRQPC90ZXh0PgogICAgPC9zdmc+", "diag_enzyme_inhib": "data:image/svg+xml;base64,PHN2ZyBzdHlsZT0iZm9udC1mYW1pbHk6VGFob21hLEFyaWFsLHNhbnMtc2VyaWY7ZGlyZWN0aW9uOnJ0bDsiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgdmlld0JveD0iMCAwIDU2MCAxOTAiIHJvbGU9ImltZyIgYXJpYS1sYWJlbD0i2KfZhNiq2KvYqNmK2Lcg2KfZhNil2YbYstmK2YXZiiI+CiAgICAgIDxyZWN0IHdpZHRoPSI1NjAiIGhlaWdodD0iMTkwIiByeD0iMTQiIGZpbGw9IiNmOGZhZmMiIHN0cm9rZT0iI2NiZDVlMSIvPgogICAgICA8dGV4dCB4PSIyODAiIHk9IjI0IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjE0IiBmb250LXdlaWdodD0iYm9sZCIgZmlsbD0iIzBmMTcyYSI+2KLZhNmK2KrYpyDYp9mE2KrYq9io2YrYtyDYp9mE2KXZhtiy2YrZhdmKINmI2KrYo9ir2YrYsSDYqtix2YPZitiyINin2YTYsdmD2YrYstipPC90ZXh0PgogICAgICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyOTUsNDIpIj4KICAgICAgICA8cmVjdCB3aWR0aD0iMjQwIiBoZWlnaHQ9IjEzMCIgcng9IjEwIiBmaWxsPSIjZWZmNmZmIiBzdHJva2U9IiMyNTYzZWIiLz4KICAgICAgICA8dGV4dCB4PSIxMjAiIHk9IjIyIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjEyIiBmb250LXdlaWdodD0iYm9sZCIgZmlsbD0iIzFkNGVkOCI+2KfZhNiq2KvYqNmK2Lcg2KfZhNiq2YbYp9mB2LPZijwvdGV4dD4KICAgICAgICA8cGF0aCBkPSJNNTUsNTUgaDEzMCB2NDUgaC0xMzAgeiIgZmlsbD0iIzkzYzVmZCIgc3Ryb2tlPSIjMWU0MGFmIi8+CiAgICAgICAgPHJlY3QgeD0iNTYiIHk9IjQ4IiB3aWR0aD0iMTI4IiBoZWlnaHQ9IjIyIiByeD0iNCIgZmlsbD0iI2VmNDQ0NCIvPgogICAgICAgIDx0ZXh0IHg9IjEyMCIgeT0iNjMiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTAiIGZpbGw9IiNmZmYiIGZvbnQtd2VpZ2h0PSJib2xkIj7Zhdir2KjYtyDYqNin2YTZhdmI2YLYuSDYp9mE2YbYtNi3PC90ZXh0PgogICAgICAgIDx0ZXh0IHg9IjEyMCIgeT0iMTE4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjExIiBmaWxsPSIjMWUzYThhIj7ZitmP2KrYutmE2Kgg2LnZhNmK2Ycg2KjYstmK2KfYr9ipINin2YTYsdmD2YrYstipPC90ZXh0PgogICAgICA8L2c+CiAgICAgIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDI1LDQyKSI+CiAgICAgICAgPHJlY3Qgd2lkdGg9IjI0MCIgaGVpZ2h0PSIxMzAiIHJ4PSIxMCIgZmlsbD0iI2ZlZjJmMiIgc3Ryb2tlPSIjZGMyNjI2Ii8+CiAgICAgICAgPHRleHQgeD0iMTIwIiB5PSIyMiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxMiIgZm9udC13ZWlnaHQ9ImJvbGQiIGZpbGw9IiNiOTFjMWMiPtin2YTYqtir2KjZiti3INi62YrYsSDYp9mE2KrZhtin2YHYs9mKPC90ZXh0PgogICAgICAgIDxwYXRoIGQ9Ik01NSw1NSBoMTMwIHY0NSBoLTEzMCB6IiBmaWxsPSIjZmNhNWE1IiBzdHJva2U9IiM5OTFiMWIiLz4KICAgICAgICA8Y2lyY2xlIGN4PSI2MiIgY3k9Ijg4IiByPSIxMyIgZmlsbD0iIzdjMmQxMiIvPgogICAgICAgIDx0ZXh0IHg9IjEyOCIgeT0iODMiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTAiIGZpbGw9IiM3ZjFkMWQiIGZvbnQtd2VpZ2h0PSJib2xkIj7Yqti62YrYsSDYtNmD2YQg2KfZhNmF2YjZgti5INin2YTZhti02Lc8L3RleHQ+CiAgICAgICAgPHRleHQgeD0iMTIwIiB5PSIxMTgiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTEiIGZpbGw9IiM3ZjFkMWQiPtmK2LHYqtio2Lcg2KjZhdmI2YLYuSDYqtmG2LjZitmF2Yog2KzYp9mG2KjZijwvdGV4dD4KICAgICAgPC9nPgogICAgPC9zdmc+", "diag_gel_pcr": "data:image/svg+xml;base64,PHN2ZyBzdHlsZT0iZm9udC1mYW1pbHk6VGFob21hLEFyaWFsLHNhbnMtc2VyaWY7ZGlyZWN0aW9uOnJ0bDsiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgdmlld0JveD0iMCAwIDU2MCAxOTAiIHJvbGU9ImltZyIgYXJpYS1sYWJlbD0i2KfZhNmB2LXZhCDYp9mE2YPZh9ix2KjYp9im2Yog2KfZhNmH2YTYp9mF2YoiPgogICAgICA8cmVjdCB3aWR0aD0iNTYwIiBoZWlnaHQ9IjE5MCIgcng9IjE0IiBmaWxsPSIjZjhmYWZjIiBzdHJva2U9IiNjYmQ1ZTEiLz4KICAgICAgPHRleHQgeD0iMjgwIiB5PSIyNCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxNCIgZm9udC13ZWlnaHQ9ImJvbGQiIGZpbGw9IiMwZjE3MmEiPtmF2KjYr9ijINin2YTZgdi12YQg2KfZhNmD2YfYsdio2KfYptmKINin2YTZh9mE2KfZhdmKINmE2YLYt9i5IEROQTwvdGV4dD4KICAgICAgPHJlY3QgeD0iNzAiIHk9IjQyIiB3aWR0aD0iNDIwIiBoZWlnaHQ9IjExNSIgcng9IjgiIGZpbGw9IiNlMmU4ZjAiIHN0cm9rZT0iIzQ3NTU2OSIvPgogICAgICA8dGV4dCB4PSI1MCIgeT0iNjUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTMiIGZvbnQtd2VpZ2h0PSJib2xkIiBmaWxsPSIjZGMyNjI2Ij7Zgti32KggKC0pPC90ZXh0PgogICAgICA8dGV4dCB4PSI1MTUiIHk9IjY1IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjEzIiBmb250LXdlaWdodD0iYm9sZCIgZmlsbD0iIzE2YTM0YSI+2YLYt9ioICgrKTwvdGV4dD4KICAgICAgPHJlY3QgeD0iOTAiIHk9IjU1IiB3aWR0aD0iMTIiIGhlaWdodD0iMjIiIGZpbGw9IiMxZTI5M2IiLz4KICAgICAgPHJlY3QgeD0iOTAiIHk9IjkwIiB3aWR0aD0iMTIiIGhlaWdodD0iMjIiIGZpbGw9IiMxZTI5M2IiLz4KICAgICAgPHJlY3QgeD0iOTAiIHk9IjEyNSIgd2lkdGg9IjEyIiBoZWlnaHQ9IjIyIiBmaWxsPSIjMWUyOTNiIi8+CiAgICAgIDxyZWN0IHg9IjE2NSIgeT0iNTciIHdpZHRoPSIxMCIgaGVpZ2h0PSIxOCIgZmlsbD0iIzBmNzY2ZSIvPgogICAgICA8cmVjdCB4PSIyOTAiIHk9IjU3IiB3aWR0aD0iMTAiIGhlaWdodD0iMTgiIGZpbGw9IiMwZjc2NmUiLz4KICAgICAgPHJlY3QgeD0iNDE1IiB5PSI1NyIgd2lkdGg9IjEwIiBoZWlnaHQ9IjE4IiBmaWxsPSIjMGY3NjZlIi8+CiAgICAgIDxyZWN0IHg9IjIxMCIgeT0iOTIiIHdpZHRoPSIxMCIgaGVpZ2h0PSIxOCIgZmlsbD0iIzI1NjNlYiIvPgogICAgICA8cmVjdCB4PSIzNzAiIHk9IjkyIiB3aWR0aD0iMTAiIGhlaWdodD0iMTgiIGZpbGw9IiMyNTYzZWIiLz4KICAgICAgPHJlY3QgeD0iMTY1IiB5PSIxMjciIHdpZHRoPSIxMCIgaGVpZ2h0PSIxOCIgZmlsbD0iIzBmNzY2ZSIvPgogICAgICA8cmVjdCB4PSIyOTAiIHk9IjEyNyIgd2lkdGg9IjEwIiBoZWlnaHQ9IjE4IiBmaWxsPSIjMGY3NjZlIi8+CiAgICAgIDxyZWN0IHg9IjQxNSIgeT0iMTI3IiB3aWR0aD0iMTAiIGhlaWdodD0iMTgiIGZpbGw9IiMwZjc2NmUiLz4KICAgICAgPHRleHQgeD0iMjgwIiB5PSIxNzYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTEuNSIgZm9udC13ZWlnaHQ9ImJvbGQiIGZpbGw9IiMwZjE3MmEiPtiq2KrYrNmHINmC2LfYuSBETkEg2KfZhNiz2KfZhNio2Kkg2YTZhNmC2LfYqCDYp9mE2YXZiNis2Kgg2YjYqtiq2K3YsdmDINin2YTZgti32Lkg2KfZhNij2LXYutixINmF2LPYp9mB2Kkg2KPYqNi52K88L3RleHQ+CiAgICA8L3N2Zz4=", "diag_nitrogen": "data:image/svg+xml;base64,PHN2ZyBzdHlsZT0iZm9udC1mYW1pbHk6VGFob21hLEFyaWFsLHNhbnMtc2VyaWY7ZGlyZWN0aW9uOnJ0bDsiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgdmlld0JveD0iMCAwIDU2MCAxOTAiIHJvbGU9ImltZyIgYXJpYS1sYWJlbD0i2K/ZiNix2Kkg2KfZhNmG2YrYqtix2YjYrNmK2YYiPgogICAgICA8cmVjdCB3aWR0aD0iNTYwIiBoZWlnaHQ9IjE5MCIgcng9IjE0IiBmaWxsPSIjZjhmYWZjIiBzdHJva2U9IiNjYmQ1ZTEiLz4KICAgICAgPHRleHQgeD0iMjgwIiB5PSIyNCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxNCIgZm9udC13ZWlnaHQ9ImJvbGQiIGZpbGw9IiMwZjE3MmEiPtin2YTZhdix2KfYrdmEINin2YTYsdim2YrYs9ipINmE2K/ZiNix2Kkg2KfZhNmG2YrYqtix2YjYrNmK2YYg2YHZiiDYp9mE2YbYuNin2YUg2KfZhNio2YrYptmKPC90ZXh0PgogICAgICA8cmVjdCB4PSIyMDAiIHk9IjM4IiB3aWR0aD0iMTYwIiBoZWlnaHQ9IjM0IiByeD0iOCIgZmlsbD0iI2RiZWFmZSIgc3Ryb2tlPSIjMjU2M2ViIi8+CiAgICAgIDx0ZXh0IHg9IjI4MCIgeT0iNjAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTIiIGZvbnQtd2VpZ2h0PSJib2xkIiBmaWxsPSIjMWU0MGFmIj7ZhtmK2KrYsdmI2KzZitmGINis2YjZiiAoTuKCgiA3OCUpPC90ZXh0PgogICAgICA8cmVjdCB4PSIzNzAiIHk9IjEwNSIgd2lkdGg9IjE2NSIgaGVpZ2h0PSI1OCIgcng9IjgiIGZpbGw9IiNkY2ZjZTciIHN0cm9rZT0iIzE2YTM0YSIvPgogICAgICA8dGV4dCB4PSI0NTIiIHk9IjEyOCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxMiIgZm9udC13ZWlnaHQ9ImJvbGQiIGZpbGw9IiMxNjY1MzQiPtiq2KvYqNmK2Kog2KfZhNmG2YrYqtix2YjYrNmK2YY8L3RleHQ+CiAgICAgIDx0ZXh0IHg9IjQ1MiIgeT0iMTQ4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjEwLjUiIGZpbGw9IiMxNDUzMmQiPtio2YPYqtmK2LHZitinINin2YTYudmC2K8g2KfZhNis2LDYsdmK2KkgKyDYp9mE2KjYsdmCPC90ZXh0PgogICAgICA8cmVjdCB4PSIxOTUiIHk9IjEwNSIgd2lkdGg9IjE2MCIgaGVpZ2h0PSI1OCIgcng9IjgiIGZpbGw9IiNmZWYzYzciIHN0cm9rZT0iI2Q5NzcwNiIvPgogICAgICA8dGV4dCB4PSIyNzUiIHk9IjEyOCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxMiIgZm9udC13ZWlnaHQ9ImJvbGQiIGZpbGw9IiM5MjQwMGUiPtin2YTZhtiq2LHYqtipICjYo9mF2YjZhtmK2Kcg4oaQINmG2KrYsdin2KopPC90ZXh0PgogICAgICA8dGV4dCB4PSIyNzUiIHk9IjE0OCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxMC41IiBmaWxsPSIjNzgzNTBmIj7ZitmF2KrYtdmH2Kcg2KfZhNmG2KjYp9iqINmE2KjZhtin2KEg2KfZhNio2LHZiNiq2YrZhjwvdGV4dD4KICAgICAgPHJlY3QgeD0iMjAiIHk9IjEwNSIgd2lkdGg9IjE2MCIgaGVpZ2h0PSI1OCIgcng9IjgiIGZpbGw9IiNmZWUyZTIiIHN0cm9rZT0iI2RjMjYyNiIvPgogICAgICA8dGV4dCB4PSIxMDAiIHk9IjEyOCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxMiIgZm9udC13ZWlnaHQ9ImJvbGQiIGZpbGw9IiM5OTFiMWIiPtil2LLYp9mE2Kkg2KfZhNmG2KrYsdiq2Kk8L3RleHQ+CiAgICAgIDx0ZXh0IHg9IjEwMCIgeT0iMTQ4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjEwLjUiIGZpbGw9IiM3ZjFkMWQiPtil2LnYp9iv2Kkg2KfZhNi62KfYsiDZhNmE2LrZhNin2YEg2KfZhNis2YjZijwvdGV4dD4KICAgIDwvc3ZnPg==", "diag_5e_cycle": "data:image/svg+xml;base64,PHN2ZyBzdHlsZT0iZm9udC1mYW1pbHk6VGFob21hLEFyaWFsLHNhbnMtc2VyaWY7ZGlyZWN0aW9uOnJ0bDsiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgdmlld0JveD0iMCAwIDU2MCAxNzUiIHJvbGU9ImltZyIgYXJpYS1sYWJlbD0i2K/ZiNix2Kkg2KfZhNiq2LnZhNmFINin2YTYrtmF2KfYs9mK2KkiPgogICAgICA8cmVjdCB3aWR0aD0iNTYwIiBoZWlnaHQ9IjE3NSIgcng9IjE0IiBmaWxsPSIjZjhmYWZjIiBzdHJva2U9IiNjYmQ1ZTEiLz4KICAgICAgPHRleHQgeD0iMjgwIiB5PSIyNSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxNCIgZm9udC13ZWlnaHQ9ImJvbGQiIGZpbGw9IiMwZjE3MmEiPtmF2LHYp9it2YQg2K/ZiNix2Kkg2KfZhNiq2LnZhNmFINin2YTYrtmF2KfYs9mK2Kkg2KfZhNio2YbYp9im2YrYqTwvdGV4dD4KICAgICAgPGcgZm9udC1zaXplPSIxMiIgZm9udC13ZWlnaHQ9ImJvbGQiIHRleHQtYW5jaG9yPSJtaWRkbGUiPgogICAgICAgIDxyZWN0IHg9IjQ0NSIgeT0iNTUiIHdpZHRoPSI5NSIgaGVpZ2h0PSI4MiIgcng9IjEwIiBmaWxsPSIjZGJlYWZlIiBzdHJva2U9IiMyNTYzZWIiLz4KICAgICAgICA8dGV4dCB4PSI0OTIiIHk9IjEwMCIgZmlsbD0iIzFlNDBhZiI+MS4g2KfZhNiq2YfZitim2Kk8L3RleHQ+CiAgICAgICAgPHJlY3QgeD0iMzM4IiB5PSI1NSIgd2lkdGg9Ijk1IiBoZWlnaHQ9IjgyIiByeD0iMTAiIGZpbGw9IiNjY2ZiZjEiIHN0cm9rZT0iIzBkOTQ4OCIvPgogICAgICAgIDx0ZXh0IHg9IjM4NSIgeT0iMTAwIiBmaWxsPSIjMTE1ZTU5Ij4yLiDYp9mE2KfYs9iq2YPYtNin2YE8L3RleHQ+CiAgICAgICAgPHJlY3QgeD0iMjMyIiB5PSI1NSIgd2lkdGg9Ijk1IiBoZWlnaHQ9IjgyIiByeD0iMTAiIGZpbGw9IiNmZWYzYzciIHN0cm9rZT0iI2Q5NzcwNiIvPgogICAgICAgIDx0ZXh0IHg9IjI3OSIgeT0iMTAwIiBmaWxsPSIjOTI0MDBlIj4zLiDYp9mE2KrZgdiz2YrYsTwvdGV4dD4KICAgICAgICA8cmVjdCB4PSIxMjYiIHk9IjU1IiB3aWR0aD0iOTUiIGhlaWdodD0iODIiIHJ4PSIxMCIgZmlsbD0iI2VkZTlmZSIgc3Ryb2tlPSIjN2MzYWVkIi8+CiAgICAgICAgPHRleHQgeD0iMTczIiB5PSIxMDAiIGZpbGw9IiM1YjIxYjYiPjQuINin2YTYqtmI2LPYuTwvdGV4dD4KICAgICAgICA8cmVjdCB4PSIyMCIgeT0iNTUiIHdpZHRoPSI5NSIgaGVpZ2h0PSI4MiIgcng9IjEwIiBmaWxsPSIjZGNmY2U3IiBzdHJva2U9IiMxNmEzNGEiLz4KICAgICAgICA8dGV4dCB4PSI2NyIgeT0iMTAwIiBmaWxsPSIjMTY2NTM0Ij41LiDYp9mE2KrZgtmI2YrZhTwvdGV4dD4KICAgICAgPC9nPgogICAgPC9zdmc+", "diag_punnett_x": "data:image/svg+xml;base64,PHN2ZyBzdHlsZT0iZm9udC1mYW1pbHk6VGFob21hLEFyaWFsLHNhbnMtc2VyaWY7ZGlyZWN0aW9uOnJ0bDsiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgdmlld0JveD0iMCAwIDU2MCAxODUiIHJvbGU9ImltZyIgYXJpYS1sYWJlbD0i2KfZhNmI2LHYp9ir2Kkg2KfZhNmF2LHYqtio2LfYqSDYqNin2YTYrNmG2LMiPgogICAgICA8cmVjdCB3aWR0aD0iNTYwIiBoZWlnaHQ9IjE4NSIgcng9IjE0IiBmaWxsPSIjZjhmYWZjIiBzdHJva2U9IiNjYmQ1ZTEiLz4KICAgICAgPHRleHQgeD0iMjgwIiB5PSIyNCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxNCIgZm9udC13ZWlnaHQ9ImJvbGQiIGZpbGw9IiMwZjE3MmEiPtiq2YjYp9ix2Ksg2LXZgdipINmF2KrZhtit2YrYqSDZhdix2KrYqNi32Kkg2KjYp9mE2YPYsdmI2YXZiNiz2YjZhSBYICjYo9mFINit2KfZhdmE2Kkgw5cg2KPYqCDYs9mE2YrZhSk8L3RleHQ+CiAgICAgIDxyZWN0IHg9IjEzMCIgeT0iNDIiIHdpZHRoPSIzMDAiIGhlaWdodD0iMTIwIiByeD0iOCIgZmlsbD0iI2ZmZmZmZiIgc3Ryb2tlPSIjOTRhM2I4Ii8+CiAgICAgIDxsaW5lIHgxPSIyMzAiIHkxPSI0MiIgeDI9IjIzMCIgeTI9IjE2MiIgc3Ryb2tlPSIjY2JkNWUxIiBzdHJva2Utd2lkdGg9IjEuNSIvPgogICAgICA8bGluZSB4MT0iMzMwIiB5MT0iNDIiIHgyPSIzMzAiIHkyPSIxNjIiIHN0cm9rZT0iI2NiZDVlMSIgc3Ryb2tlLXdpZHRoPSIxLjUiLz4KICAgICAgPGxpbmUgeDE9IjEzMCIgeTE9IjgyIiB4Mj0iNDMwIiB5Mj0iODIiIHN0cm9rZT0iI2NiZDVlMSIgc3Ryb2tlLXdpZHRoPSIxLjUiLz4KICAgICAgPGxpbmUgeDE9IjEzMCIgeTE9IjEyMiIgeDI9IjQzMCIgeTI9IjEyMiIgc3Ryb2tlPSIjY2JkNWUxIiBzdHJva2Utd2lkdGg9IjEuNSIvPgogICAgICA8ZyB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjEyIiBmb250LXdlaWdodD0iYm9sZCI+CiAgICAgICAgPHRleHQgeD0iMTgwIiB5PSI2NyIgZmlsbD0iIzY0NzQ4YiI+2KfZhNij2YXYtNin2Kw8L3RleHQ+PHRleHQgeD0iMjgwIiB5PSI2NyIgZmlsbD0iIzBmNzY2ZSI+WOG0tCAo2KfZhNij2YUpPC90ZXh0Pjx0ZXh0IHg9IjM4MCIgeT0iNjciIGZpbGw9IiNiNDUzMDkiPljKsCAo2KfZhNij2YUpPC90ZXh0PgogICAgICAgIDx0ZXh0IHg9IjE4MCIgeT0iMTA3IiBmaWxsPSIjMWQ0ZWQ4Ij5Y4bS0ICjYp9mE2KPYqCk8L3RleHQ+PHRleHQgeD0iMjgwIiB5PSIxMDciIGZpbGw9IiMxNTgwM2QiPljhtLRY4bS0ICjYo9mG2KvZiSDYs9mE2YrZhdipKTwvdGV4dD48dGV4dCB4PSIzODAiIHk9IjEwNyIgZmlsbD0iI2I0NTMwOSI+WOG0tFjKsCAo2KPZhtir2Ykg2K3Yp9mF2YTYqSk8L3RleHQ+CiAgICAgICAgPHRleHQgeD0iMTgwIiB5PSIxNDciIGZpbGw9IiMxZDRlZDgiPlkgKNin2YTYo9ioKTwvdGV4dD48dGV4dCB4PSIyODAiIHk9IjE0NyIgZmlsbD0iIzE1ODAzZCI+WOG0tFkgKNiw2YPYsSDYs9mE2YrZhSk8L3RleHQ+PHRleHQgeD0iMzgwIiB5PSIxNDciIGZpbGw9IiNkYzI2MjYiPljKsFkgKNiw2YPYsSDZhdi12KfYqCk8L3RleHQ+CiAgICAgIDwvZz4KICAgIDwvc3ZnPg==", "diag_microscope": "data:image/svg+xml;base64,PHN2ZyBzdHlsZT0iZm9udC1mYW1pbHk6VGFob21hLEFyaWFsLHNhbnMtc2VyaWY7ZGlyZWN0aW9uOnJ0bDsiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgdmlld0JveD0iMCAwIDU2MCAxNzUiIHJvbGU9ImltZyIgYXJpYS1sYWJlbD0i2K3Ys9in2Kgg2YLZiNipINin2YTYqtmD2KjZitixIj4KICAgICAgPHJlY3Qgd2lkdGg9IjU2MCIgaGVpZ2h0PSIxNzUiIHJ4PSIxNCIgZmlsbD0iI2Y4ZmFmYyIgc3Ryb2tlPSIjY2JkNWUxIi8+CiAgICAgIDx0ZXh0IHg9IjI4MCIgeT0iMjUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTQiIGZvbnQtd2VpZ2h0PSJib2xkIiBmaWxsPSIjMGYxNzJhIj7Yp9mE2LnZhNin2YLYqSDYqNmK2YYg2YLZiNipINin2YTYqtmD2KjZitixINmI2YXYrNin2YQg2KfZhNix2KTZitipINmB2Yog2KfZhNmF2KzZh9ixINin2YTYttmI2KbZijwvdGV4dD4KICAgICAgPHJlY3QgeD0iNDAiIHk9IjQ4IiB3aWR0aD0iNDgwIiBoZWlnaHQ9IjU4IiByeD0iMTIiIGZpbGw9IiNlMGYyZmUiIHN0cm9rZT0iIzAyODRjNyIvPgogICAgICA8dGV4dCB4PSIyODAiIHk9IjgyIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjE1IiBmb250LXdlaWdodD0iYm9sZCIgZmlsbD0iIzBjNGE2ZSI+2KfZhNiq2YPYqNmK2LEg2KfZhNmD2YTZiiA9INmC2YjYqSDYp9mE2LnYr9iz2Kkg2KfZhNi52YrZhtmK2Kkgw5cg2YLZiNipINin2YTYudiv2LPYqSDYp9mE2LTZitim2YrYqTwvdGV4dD4KICAgICAgPHRleHQgeD0iMjgwIiB5PSIxMzUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTIiIGZpbGw9IiMzMzQxNTUiPtmD2YTZhdinINin2LHYqtmB2LnYqiDZgtmI2Kkg2KfZhNiq2YPYqNmK2LEg2LbYp9mCINmF2KzYp9mEINin2YTYsdik2YrYqSDZiNmC2YTZkdiqINi02K/YqSDYp9mE2KXYttin2KHYqSDYp9mE2YjYp9i12YTYqSDZhNmE2LnZitmGPC90ZXh0PgogICAgPC9zdmc+"};
+    var QUICK_KEYS = [{"std": "s1", "code": "6.8.1", "category": "طبيعة العلم", "title": "الفرق الذهبي: النظرية vs القانون vs الفرضية", "key": "الفرضية: تفسير مؤقت قابل للاختبار • النظرية: تفسير شامل لـ(لماذا) مدعوم بأدلة متكررة ولا تتحول لقانون • القانون: وصف مختصر لـ(ماذا) يحدث غالباً بعلاقة رياضية.", "tip": "فخ قياس: «النظرية إذا ثبتت تصبح قانوناً» ← عبارة خاطئة دائماً!"}, {"std": "s2", "code": "6.8.2", "category": "المنهج العلمي", "title": "المتغيرات التجريبية الثلاثة وضبط التجربة", "key": "المستقل: يغيّره الباحث (السبب) • التابع: يُقاس كنتيجة (الأثر) • الضابط/الثابت: يُوحّد بين المجموعتين الضابطة والتجريبية لضمان الصدق الداخلي.", "tip": "في الرسوم البيانية: المستقل على المحور السيني (X) والتابع على الصادي (Y)."}, {"std": "s3", "code": "6.8.3", "category": "المهارات المخبرية", "title": "قوانين المجهر الضوئي والسلامة المخبرية", "key": "التكبير الكلي = العينية × الشيئية • زيادة التكبير ⇐ يضيق مجال الرؤية وتقل الإضاءة • تخفيف الحمض: يُضاف الحمض ببطء إلى الماء (وليس العكس).", "tip": "الضابط الدقيق فقط مع العدسة عالية التكبير (40x و100x) لمنع كسر الشريحة."}, {"std": "s4", "code": "6.8.4", "category": "الخلية", "title": "الأسموزية وحالات الخلية النباتية والحيوانية", "key": "محلول منخفض التوتر: يدخل الماء ⇐ تنتفخ النباتية وتنفجر الحيوانية • مفرط التوتر: يخرج الماء ⇐ بلزمة في النباتية وانكماش في الحيوانية • متساوي التوتر: اتزان ديناميكي.", "tip": "الجدار الخلوي السيليلوزي يحمي الخلية النباتية من الانفجار في المحلول منخفض التوتر."}, {"std": "s4", "code": "6.8.4", "category": "الخلية", "title": "العضيات الخلوية ووظائفها الحاسمة", "key": "الرايبوسومات: بناء البروتين • جولجي: تعديل وتغليف وتوزيع • الليسوسومات: هضم خلوي • الميتوكوندريا: ATP • البلاستيدات: بناء ضوئي • الشبكة الملساء: دهون وإزالة سموم.", "tip": "الرايبوسومات موجودة في البدائيات والحقيقيات لأنها غير محاطة بغشاء."}, {"std": "s5", "code": "6.8.5", "category": "التصنيف والتنوع", "title": "مقارنة فوق الممالك الثلاث والممالك", "key": "البكتيريا: بدائية النواة + جدار ببتيدوجلايكان • البدائيات: بدائية النواة + بدون ببتيدوجلايكان + بيئات قاسية • حقيقيات النواة: نواة وعضيات غشائية (طلائعيات، فطريات، نباتات، حيوانات).", "tip": "جدار الفطريات: كايتين • جدار النباتات: سيليلوز • الفيروسات: ليست خلايا ولا تقع ضمن الممالك."}, {"std": "s6", "code": "6.8.6", "category": "الأيض والإنزيمات", "title": "قواعد الإنزيمات والتثبيط التنافسي وغير التنافسي", "key": "التثبيط التنافسي: يرتبط بالموقع النشط ويُتغلب عليه بزيادة الركيزة • غير التنافسي: يرتبط بموقع جانبي فيغيّر شكل الموقع النشط ولا يُتغلب عليه بزيادة الركيزة.", "tip": "الإنزيمات تخفض طاقة التنشيط ولا تُستهلك ولا تغيّر محصلة طاقة التفاعل."}, {"std": "s6", "code": "6.8.6", "category": "الأيض والاتزان", "title": "حصيلة التنفس الخلوي الهوائي (ATP)", "key": "1) التحلل السكري (السيتوبلازم): صافي 2 ATP بدون O₂ • 2) حلقة كربس (حشوة الميتوكوندريا): 2 ATP + CO₂ • 3) سلسلة نقل الإلكترون (الغشاء الداخلي): 32–34 ATP والمستقبل النهائي O₂.", "tip": "إجمالي التنفس الهوائي 36–38 ATP مقابل 2 ATP فقط في التخمر اللاهوائي."}, {"std": "s7", "code": "6.8.7", "category": "المناعة والأمراض", "title": "المناعة الفطرية vs المكتسبة واللقاحات", "key": "الفطرية (غير متخصصة): جلد، مخاط، بلعميات، التهاب • المكتسبة (متخصصة وذات ذاكرة): خلايا B (أجسام مضادة / خلطية) وخلايا T القاتلة (خلوية) وخلايا T المساعدة (المنسق الرئيسي).", "tip": "اللقاح: مناعة نشطة اصطناعية (تُنتج خلايا ذاكرة) • المصل الجاهز: مناعة سلبية اصطناعية (فورية ومؤقتة)."}, {"std": "s8", "code": "6.8.8", "category": "الوراثة المندلية", "title": "قوانين مندل والوراثة المرتبطة بالجنس", "key": "تزاوج هجينين (Aa × Aa): النسبة الظاهرية 3:1 والجينية 1:2:1 • السيادة غير التامة والمشتركة: 1:2:1 • الصفات المرتبطة بـ X: الذكور أكثر تأثراً لامتلاكهم كروموسوم X واحداً فقط.", "tip": "الأب المصاب بصفة متنحية على X يورّث الأليل لجميع بناته (100%) ولا يورّثه لأي من أبنائه الذكور (0%)."}, {"std": "s8", "code": "6.8.8", "category": "الوراثة الجزيئية", "title": "النسخ والترجمة والفصل الكهربائي الهلامي", "key": "النسخ (النواة): DNA ← mRNA (يستبدل T بـ U) • الترجمة (الرايبوسوم): mRNA ← عديد ببتيد بمساعدة tRNA • الفصل الهلامي: قطع DNA السالبة تتجه للقطب الموجب والأصغر تتحرك أسرع وأبعد.", "tip": "كودون البدء: AUG (ميثيونين) • كودونات الإيقاف: UAA, UAG, UGA."}, {"std": "s9", "code": "6.8.9", "category": "البيئة والسلوك", "title": "قاعدة 10% ودورة النيتروجين والتضخم الحيوي", "key": "ينتقل 10% فقط من الطاقة لكل مستوى غذائي أعلى ويفقد 90% كحرارة • تثبيت النيتروجين: بكتيريا العقد الجذرية + البرق (N₂ ← أمونيا) • النترتة: أمونيا ← نترات • إزالة النترتة: نترات ← N₂.", "tip": "التضخم الحيوي: يزداد تركيز السموم غير القابلة للتحلل كلما ارتفعنا في السلسلة الغذائية (عكس الطاقة!)."}, {"std": "s10", "code": "6.8.10", "category": "تطبيقات الأحياء", "title": "التقنية الحيوية (PCR وCRISPR) وأخلاقيات الأحياء", "key": "تفاعل البلمرة المتسلسل (PCR): مضاعفة ملايين النسخ من قطعة DNA باستخدام إنزيم Taq المقاوم للحرارة • تقنية CRISPR-Cas9: تعديل جيني دقيق لقص واستبدال تسلسلات DNA • الخلايا الجذعية: غير متخصصة وقادرة على التمايز.", "tip": "القضايا الجدلية (الاستنساخ البشري، التعديل الجيني للأجنة) تُناقش في ضوء الضوابط الشرعية والأخلاقيات الحيوية والموافقة المستنيرة."}, {"std": "s11", "code": "6.8.11", "category": "التوجهات الحديثة", "title": "اختبارا TIMSS و PISA وتعديل التصورات البديلة", "key": "TIMSS: يقيس 3 أبعاد معرفية (المعرفة، التطبيق، الاستدلال) في العلوم والرياضيات • PISA: يقيس الثقافة العلمية الحياتية لطلاب عمر 15 عاماً • تعديل التصورات البديلة: يتطلب إحداث تناقض معرفي بدليل ملموس أولاً.", "tip": "الواقع المعزز (AR) يضيف عناصر رقمية على الواقع الحقيقي، بينما الافتراضي (VR) ينقل الطالب لبيئة رقمية مغلقة."}, {"std": "s12", "code": "6.8.12", "category": "التدريس والتقويم", "title": "دورة التعلم الخماسية (5E) ومستويات الاستقصاء", "key": "5E بالترتيب: 1) التهيئة 2) الاستكشاف (تجربة قبل المصطلح) 3) التفسير (تقديم المصطلح) 4) التوسع (تطبيق جديد) 5) التقويم • الاستقصاء الموجه: السؤال من المعلم والإجراءات والاستنتاج من الطالب • المفتوح: كل المراحل من الطالب.", "tip": "أدق أداة لتقويم المهارة العملية في المختبر بموضوعية هي سلم التقدير اللفظي (Rubric)."}];
+    var STD_NAMES = [{"id": "s1", "code": "6.8.1", "name": "طبيعة العلم وتاريخ الأحياء"}, {"id": "s2", "code": "6.8.2", "name": "المنهج العلمي والقياس والأخلاقيات"}, {"id": "s3", "code": "6.8.3", "name": "التجارب العملية والسلامة المخبرية"}, {"id": "s4", "code": "6.8.4", "name": "التنظيم التركيبي والوظيفي للخلية"}, {"id": "s5", "code": "6.8.5", "name": "تصنيف المخلوقات الحية والتنوع"}, {"id": "s6", "code": "6.8.6", "name": "العمليات الحيوية والأيض والاتزان"}, {"id": "s7", "code": "6.8.7", "name": "المناعة وعلاقتها بالأمراض"}, {"id": "s8", "code": "6.8.8", "name": "أسس ومبادئ علم الوراثة والجزيئية"}, {"id": "s9", "code": "6.8.9", "name": "علم البيئة والأنظمة البيئية والسلوك"}, {"id": "s10", "code": "6.8.10", "name": "تطبيقات الأحياء والقضايا الجدلية"}, {"id": "s11", "code": "6.8.11", "name": "التوجهات الحديثة في التربية العلمية"}, {"id": "s12", "code": "6.8.12", "name": "إستراتيجيات التدريس والتقويم في الأحياء"}];
     var SANDBOX_BANK = null;
 
-    var STORAGE_SESSION = "ahyai_pro_session_v3";
-    var STORAGE_DEVICE = "ahyai_pro_device_id_v3";
-    var STORAGE_PROGRESS = "ahyai_pro_exam_progress_v3";
-    var STORAGE_HISTORY = "ahyai_pro_attempt_history_v3";
+    var STORAGE_SESSION = "ahyai_pro_session_v4";
+    var STORAGE_DEVICE = "ahyai_pro_device_id_v4";
+    var STORAGE_PROGRESS = "ahyai_pro_exam_progress_v4";
+    var STORAGE_HISTORY = "ahyai_pro_attempt_history_v4";
+    var STORAGE_VAULT = "ahyai_pro_mistake_vault_v4";
 
-    document.querySelectorAll(".store-buy-link").forEach(function(a) { a.href = CONFIG.STORE_URL || "#"; });
+    document.querySelectorAll(".plan-link-14d").forEach(function(a) { a.href = CONFIG.PLAN_14D_URL || CONFIG.STORE_URL; });
+    document.querySelectorAll(".plan-link-60d").forEach(function(a) { a.href = CONFIG.PLAN_60D_URL || CONFIG.STORE_URL; });
+    document.querySelectorAll(".plan-link-group").forEach(function(a) { a.href = CONFIG.PLAN_GROUP_URL || CONFIG.STORE_URL; });
     if (CONFIG.API_URL) {
       var sb = document.getElementById("merchant-sandbox-box");
       if (sb) sb.classList.add("hidden");
@@ -691,6 +915,11 @@
     var timerId = null;
     var modalCb = null;
     var isStartingAttempt = false;
+    var highlightKeywords = false;
+    var rescueDays = 7;
+    var vaultMode = "cards";
+    var vaultIdx = 0;
+    var vaultFlipped = false;
 
     function esc(s) {
       return String(s == null ? "" : s)
@@ -709,6 +938,16 @@
         try { localStorage.setItem(STORAGE_DEVICE, tok); } catch (e) {}
       }
       return tok;
+    }
+
+    function highlightStemHTML(rawText) {
+      var safe = esc(rawText);
+      if (!highlightKeywords) return safe;
+      var kws = ["ما عدا", "أي مما يلي", "ليست", "ليس", "غير", "الأدق", "الأصح", "الأكبر", "الأقل", "الأعلى", "الأدنى", "فقط", "جميع", "إلا", "السبب", "النتيجة", "الفرق", "العلاقة", "أول", "تزداد", "تقل"];
+      kws.forEach(function(w) {
+        safe = safe.split(w).join('<mark class="kw-mark">' + w + '</mark>');
+      });
+      return safe;
     }
 
     function shuffleArray(arr) {
@@ -741,7 +980,6 @@
       };
     }
 
-    // 3 Equivalent Forms + Adaptive Smart Mix Engine (Attempt 4+) + Double Shuffle
     function buildExamRun(attemptNum, prevStdScores) {
       var forms = (bank && bank.examForms && bank.examForms.length) ? bank.examForms : [];
       var selectedRaw = [];
@@ -761,12 +999,10 @@
         formLabel = "النموذج 3 — المحاكاة النهائية";
         formDesc = "36 سؤالاً جديداً بالكامل لجاهزية ليلة الاختبار";
       } else {
-        // Attempt 4+: Adaptive Smart Mix (60% weak standards <80%, 40% other standards)
         formLabel = "نموذج تكيفي ذكي (المحاولة " + attemptNum + ")";
         var allPool = [];
         forms.forEach(function(f) { allPool = allPool.concat(f); });
-        var weakIds = [];
-        var strongIds = [];
+        var weakIds = [], strongIds = [];
         if (prevStdScores) {
           bank.standards.forEach(function(s) {
             var sc = prevStdScores[s.id];
@@ -788,7 +1024,6 @@
           }
           formDesc = "توزيع تكيفي: 60% تركيز على فجواتك السابقة + 40% تثبيت شامل";
         } else {
-          // Balanced random 3 per standard across the 108-Q pool
           bank.standards.forEach(function(s) {
             var stdPool = shuffleArray(allPool.filter(function(q) { return q.std === s.id; }));
             selectedRaw = selectedRaw.concat(stdPool.slice(0, 3));
@@ -834,7 +1069,7 @@
 
     function renderDiagram(diagId) {
       if (!diagId || !PUBLIC_DIAGRAMS[diagId]) return "";
-      return '<div class="diagram-box"><img class="diagram-img" src="' + PUBLIC_DIAGRAMS[diagId] + '" alt="رسم علمي توضيحي" style="width:100%;max-width:580px;height:auto;display:block;margin:0 auto;border-radius:10px;" /></div>';
+      return '<div class="diagram-box"><img src="' + PUBLIC_DIAGRAMS[diagId] + '" alt="رسم علمي توضيحي" style="width:100%;max-width:580px;height:auto;display:block;margin:0 auto;border-radius:10px;" /></div>';
     }
 
     function renderVideoCardHTML(stdObj, v, scorePct) {
@@ -848,6 +1083,34 @@
         '</div>' +
         '<div class="yt-meta">📺 ' + esc(v.channel) + ' • ⏱️ ' + esc(v.duration) + '</div>' +
       '</a>';
+    }
+
+    // ========= VAULT HELPERS =========
+    function getVault() {
+      if (!session) return [];
+      var allV = safeGet(STORAGE_VAULT) || {};
+      return Array.isArray(allV[session.code]) ? allV[session.code] : [];
+    }
+    function saveVault(list) {
+      if (!session) return;
+      var allV = safeGet(STORAGE_VAULT) || {};
+      allV[session.code] = list;
+      safeSet(STORAGE_VAULT, allV);
+      updateVaultBadge();
+    }
+    function addItemsToVault(items) {
+      var list = getVault();
+      var map = {};
+      list.forEach(function(it) { map[it.id] = it; });
+      items.forEach(function(it) { map[it.id] = it; });
+      saveVault(Object.keys(map).map(function(k) { return map[k]; }));
+    }
+    function updateVaultBadge() {
+      var n = getVault().length;
+      var b = document.getElementById("vault-count-badge");
+      if (b) b.textContent = String(n);
+      var ds = document.getElementById("dash-vault-sub");
+      if (ds) ds.textContent = n > 0 ? ("لديك " + n + " بطاقة جاهزة للمراجعة ليلة الاختبار") : "تُحفظ هنا أخطاؤك وأسئلتك المميزة تلقائياً";
     }
 
     function updateWatermark() {
@@ -866,13 +1129,15 @@
       rib.classList.remove("hidden");
       document.getElementById("sub-customer-name").textContent = "👤 " + session.customerName;
       document.getElementById("sub-plan-chip").textContent = session.planName;
-      document.getElementById("sub-days-chip").textContent = "⏳ متبقي " + session.daysLeft + " يوماً (حتى " + session.expiresAt + ")";
+      document.getElementById("sub-days-chip").textContent = "⏳ متبقي " + session.daysLeft + " يوماً";
       document.getElementById("sub-attempts-chip").textContent = "🎯 المحاولات: " + session.attemptsUsed + " / " + session.maxAttempts;
+      updateVaultBadge();
     }
 
     function showView(name) {
       stopTimer();
-      ["landing", "demo", "dashboard", "exam", "results", "remedial"].forEach(function(v) {
+      document.body.classList.remove("print-rescue-only");
+      ["landing", "demo", "dashboard", "exam", "results", "remedial", "vault", "tools"].forEach(function(v) {
         document.getElementById("view-" + v).classList.toggle("hidden", v !== name);
       });
       window.scrollTo({ top: 0, behavior: "smooth" });
@@ -881,24 +1146,36 @@
       else if (name === "exam") { renderExam(); startTimer(); }
       else if (name === "results") renderResults();
       else if (name === "remedial") renderRemedial();
+      else if (name === "vault") renderVault();
+      else if (name === "tools") { renderCalculator(); renderQuickKeys(); }
     }
 
     function callApi(payload) {
       if (CONFIG.API_URL) {
-        return fetch(CONFIG.API_URL, {
+        var controller = (typeof AbortController !== "undefined") ? new AbortController() : null;
+        var timerId = controller ? setTimeout(function() { controller.abort(); }, 22000) : null;
+        var opts = {
           method: "POST",
           headers: { "Content-Type": "text/plain;charset=utf-8" },
           body: JSON.stringify(payload),
           redirect: "follow"
-        }).then(function(r) { return r.json(); });
-      }
-      if (IS_LIVE_BUILD || !SANDBOX_BANK) {
-        return Promise.resolve({
-          ok: false,
-          error: "لم يتم ربط رابط خادم Google Apps Script (API_URL) في ملف الإنتاج بعد."
+        };
+        if (controller) opts.signal = controller.signal;
+        return fetch(CONFIG.API_URL, opts).then(function(r) {
+          if (timerId) clearTimeout(timerId);
+          if (!r.ok) throw new Error("HTTP_" + r.status);
+          return r.text().then(function(t) {
+            try { return JSON.parse(t); } catch (e) { throw new Error("BAD_JSON"); }
+          });
+        }).catch(function(err) {
+          if (timerId) clearTimeout(timerId);
+          var isAbort = err && err.name === "AbortError";
+          return { ok: false, error: isAbort ? "انتهت مهلة الاتصال بالخادم (22 ثانية). تأكد من الإنترنت وحاول مجدداً." : "تعذّر الاتصال بالخادم السحابي حالياً. تأكد من اتصالك بالإنترنت وحاول مرة أخرى." };
         });
       }
-      // Merchant Preview Sandbox Mode (PREVIEW build only)
+      if (IS_LIVE_BUILD || !SANDBOX_BANK) {
+        return Promise.resolve({ ok: false, error: "لم يتم ربط رابط الخادم السحابي بعد." });
+      }
       return new Promise(function(resolve) {
         setTimeout(function() {
           if (payload.action === "activate") {
@@ -912,24 +1189,16 @@
               "VIP-60D": { planName: "باقة الجاهزية الكاملة (60 يوماً)", daysLeft: 60, maxAttempts: 5 }
             };
             var p = plans[c];
-            if (!p) {
-              resolve({ ok: false, error: "كود غير صحيح. جرّب VIP-60D أو DEMO-30D في وضع المعاينة." });
-              return;
-            }
+            if (!p) { resolve({ ok: false, error: "كود غير صحيح. جرّب VIP-60D أو DEMO-30D في وضع المعاينة." }); return; }
             var exp = new Date(Date.now() + p.daysLeft * 86400000).toISOString().slice(0, 10);
             var prev = safeGet(STORAGE_SESSION);
             var used = (prev && prev.code === c) ? (prev.attemptsUsed || 0) : 0;
             resolve({
               ok: true,
               session: {
-                code: c,
-                customerName: payload.customerName || "مشترك تجريبي",
-                planName: p.planName,
-                daysLeft: p.daysLeft,
-                expiresAt: exp,
-                maxAttempts: p.maxAttempts,
-                attemptsUsed: used,
-                deviceToken: payload.deviceToken
+                code: c, customerName: payload.customerName || "مشترك تجريبي",
+                planName: p.planName, daysLeft: p.daysLeft, expiresAt: exp,
+                maxAttempts: p.maxAttempts, attemptsUsed: used, deviceToken: payload.deviceToken
               },
               bank: SANDBOX_BANK
             });
@@ -945,9 +1214,20 @@
             resolve({ ok: true, attemptsUsed: session.attemptsUsed, maxAttempts: session.maxAttempts, daysLeft: session.daysLeft });
             return;
           }
+          if (payload.action === "save_result") {
+            var rank = estimateLocalPeerPercentile(payload.scorePct || 0);
+            resolve({ ok: true, peerPercentile: rank, peerIsLive: false, peerSampleSize: 15 });
+            return;
+          }
           resolve({ ok: true });
         }, 220);
       });
+    }
+
+    function estimateLocalPeerPercentile(scorePct) {
+      var norm = [42, 47, 50, 53, 56, 58, 61, 64, 67, 69, 72, 75, 78, 83, 89];
+      var below = norm.filter(function(x) { return x < scorePct; }).length;
+      return Math.max(5, Math.min(99, Math.round((below / norm.length) * 100)));
     }
 
     function loadHistoryForCode(code) {
@@ -973,7 +1253,6 @@
       showView("dashboard");
     }
 
-    // Auto-restore & server re-validation on page refresh
     function bootRestoreSession() {
       var saved = safeGet(STORAGE_SESSION);
       if (!saved || !saved.code) return;
@@ -997,6 +1276,467 @@
       }).catch(function() {});
     }
 
+    // ========= CROSS-BROWSER CANVAS, PURE-JS PDF 1.4 & WHATSAPP ENGINE (v4.1) =========
+    function drawRoundRect(ctx, x, y, w, h, r) {
+      var rad = Math.min(r, w / 2, h / 2);
+      ctx.beginPath();
+      ctx.moveTo(x + rad, y);
+      ctx.lineTo(x + w - rad, y);
+      ctx.quadraticCurveTo(x + w, y, x + w, y + rad);
+      ctx.lineTo(x + w, y + h - rad);
+      ctx.quadraticCurveTo(x + w, y + h, x + w - rad, y + h);
+      ctx.lineTo(x + rad, y + h);
+      ctx.quadraticCurveTo(x, y + h, x, y + h - rad);
+      ctx.lineTo(x, y + rad);
+      ctx.quadraticCurveTo(x, y, x + rad, y);
+      ctx.closePath();
+    }
+
+    function base64ToUint8(b64) {
+      var bin = atob(b64);
+      var bytes = new Uint8Array(bin.length);
+      for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      return bytes;
+    }
+
+    function canvasPagesToPdfBlob(canvases, landscape) {
+      var pageW = landscape ? 842 : 595;
+      var pageH = landscape ? 595 : 842;
+      var chunks = [];
+      var offsets = [0];
+      var byteLen = 0;
+
+      function pushStr(str) {
+        var arr = new Uint8Array(str.length);
+        for (var i = 0; i < str.length; i++) arr[i] = str.charCodeAt(i) & 0xff;
+        chunks.push(arr);
+        byteLen += arr.length;
+      }
+      function pushBytes(u8) {
+        chunks.push(u8);
+        byteLen += u8.length;
+      }
+      function beginObj(num) {
+        offsets[num] = byteLen;
+        pushStr(num + " 0 obj\n");
+      }
+
+      pushStr("%PDF-1.4\n%\xE2\xE3\xCF\xD3\n");
+      var n = canvases.length;
+      beginObj(1);
+      pushStr("<< /Type /Catalog /Pages 2 0 R >>\nendobj\n");
+
+      var kids = [];
+      for (var k = 0; k < n; k++) kids.push((3 + k * 3) + " 0 R");
+      beginObj(2);
+      pushStr("<< /Type /Pages /Count " + n + " /Kids [ " + kids.join(" ") + " ] >>\nendobj\n");
+
+      for (var i = 0; i < n; i++) {
+        var c = canvases[i];
+        var dataUrl = c.toDataURL("image/jpeg", 0.92);
+        var jpegBytes = base64ToUint8(dataUrl.split(",")[1]);
+        var pageObj = 3 + i * 3;
+        var imgObj = 4 + i * 3;
+        var contObj = 5 + i * 3;
+
+        beginObj(pageObj);
+        pushStr(
+          "<< /Type /Page /Parent 2 0 R /MediaBox [0 0 " + pageW + " " + pageH + "]" +
+          " /Resources << /XObject << /Im0 " + imgObj + " 0 R >> >>" +
+          " /Contents " + contObj + " 0 R >>\nendobj\n"
+        );
+
+        beginObj(imgObj);
+        pushStr(
+          "<< /Type /XObject /Subtype /Image /Width " + c.width + " /Height " + c.height +
+          " /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length " + jpegBytes.length + " >>\nstream\n"
+        );
+        pushBytes(jpegBytes);
+        pushStr("\nendstream\nendobj\n");
+
+        var streamCmd = "q\n" + pageW + " 0 0 " + pageH + " 0 0 cm\n/Im0 Do\nQ\n";
+        beginObj(contObj);
+        pushStr("<< /Length " + streamCmd.length + " >>\nstream\n" + streamCmd + "endstream\nendobj\n");
+      }
+
+      var totalObjs = 2 + n * 3;
+      var xrefPos = byteLen;
+      pushStr("xref\n0 " + (totalObjs + 1) + "\n");
+      pushStr("0000000000 65535 f \n");
+      for (var o = 1; o <= totalObjs; o++) {
+        var off = String(offsets[o]).padStart(10, "0");
+        pushStr(off + " 00000 n \n");
+      }
+      pushStr(
+        "trailer\n<< /Size " + (totalObjs + 1) + " /Root 1 0 R >>\nstartxref\n" +
+        xrefPos + "\n%%EOF"
+      );
+
+      var merged = new Uint8Array(byteLen);
+      var pos = 0;
+      for (var m = 0; m < chunks.length; m++) {
+        merged.set(chunks[m], pos);
+        pos += chunks[m].length;
+      }
+      return new Blob([merged], { type: "application/pdf" });
+    }
+
+    function deliverFileBlob(blob, filename, shareTitle, shareText) {
+      var isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent || "");
+      if (isMobile && navigator.share && typeof File !== "undefined") {
+        try {
+          var fileObj = new File([blob], filename, { type: blob.type });
+          if (!navigator.canShare || navigator.canShare({ files: [fileObj] })) {
+            navigator.share({ files: [fileObj], title: shareTitle, text: shareText }).then(function() {
+              toast("تم تجهيز الملف بنجاح!");
+            }).catch(function(err) {
+              if (err && err.name !== "AbortError") triggerBlobDownload(blob, filename);
+            });
+            return;
+          }
+        } catch (e) {}
+      }
+      triggerBlobDownload(blob, filename);
+    }
+
+    function triggerBlobDownload(blob, filename) {
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      a.rel = "noopener";
+      a.style.display = "none";
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(function() {
+        if (a.parentNode) document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      }, 8000);
+      var inIframe = false;
+      try { inIframe = (window.self !== window.top); } catch (e) { inIframe = true; }
+      if (inIframe) {
+        toast("تم تجهيز " + filename + " (إذا حجبت نافذة المعاينة التحميل، افتح المنصة من المتصفح مباشرة).");
+      } else {
+        toast("تم تحميل الملف بنجاح: " + filename);
+      }
+    }
+
+    function downloadCertificatePdf() {
+      if (!session) { toast("يرجى تفعيل الاشتراك أولاً."); return; }
+      var canvas = document.createElement("canvas");
+      canvas.width = 1684; canvas.height = 1190;
+      var ctx = canvas.getContext("2d");
+      ctx.direction = "rtl";
+
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(0, 0, 1684, 1190);
+      ctx.strokeStyle = "#0f172a";
+      ctx.lineWidth = 14;
+      ctx.strokeRect(42, 42, 1600, 1106);
+      ctx.strokeStyle = "#0d9488";
+      ctx.lineWidth = 4;
+      ctx.strokeRect(64, 64, 1556, 1062);
+
+      var grad = ctx.createLinearGradient(64, 64, 1620, 230);
+      grad.addColorStop(0, "#0f172a");
+      grad.addColorStop(1, "#0f766e");
+      ctx.fillStyle = grad;
+      ctx.fillRect(64, 64, 1556, 175);
+
+      ctx.fillStyle = "#fde68a";
+      ctx.font = "bold 30px Tahoma, Arial, sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText("منصة أحيائي برو | Ahyai Pro — الرخصة المهنية لتخصص الأحياء", 842, 130);
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "bold 52px Tahoma, Arial, sans-serif";
+      ctx.fillText("شهادة جاهزية وإتقان معايير الأحياء", 842, 200);
+
+      var traineeName = (session && session.customerName) ? session.customerName : "متدرب أحيائي برو";
+      var latestPct = (progress && progress.results) ? progress.results.pct : (attemptHistory.length ? attemptHistory[attemptHistory.length - 1].pct : 85);
+      var tier = getTier(latestPct);
+      var todayStr = new Date().toLocaleDateString("ar-SA");
+
+      ctx.fillStyle = "#475569";
+      ctx.font = "34px Tahoma, Arial, sans-serif";
+      ctx.fillText("تشهد منصة أحيائي برو بأن المعلم / المتدرب:", 842, 340);
+
+      ctx.fillStyle = "#0f172a";
+      ctx.font = "bold 62px Tahoma, Arial, sans-serif";
+      ctx.fillText(traineeName, 842, 435);
+
+      ctx.strokeStyle = "#d97706";
+      ctx.lineWidth = 4;
+      ctx.beginPath(); ctx.moveTo(520, 465); ctx.lineTo(1164, 465); ctx.stroke();
+
+      ctx.fillStyle = "#334155";
+      ctx.font = "32px Tahoma, Arial, sans-serif";
+      ctx.fillText("قد أتمّ بنجاح اختبارات المحاكاة التشخيصية وبرامج سد الفجوات التدريبية وفق معايير", 842, 545);
+      ctx.fillText("هيئة تقويم التعليم والتدريب (ETEC 6.8.1 – 6.8.12) وحقق مستوى الجاهزية:", 842, 595);
+
+      drawRoundRect(ctx, 512, 650, 660, 145, 24);
+      ctx.fillStyle = "#f0fdfa"; ctx.fill();
+      ctx.strokeStyle = "#0d9488"; ctx.lineWidth = 4; ctx.stroke();
+
+      ctx.fillStyle = "#0f766e";
+      ctx.font = "bold 60px Tahoma, Arial, sans-serif";
+      ctx.fillText(latestPct + "%  —  " + tier.label, 842, 742);
+
+      ctx.fillStyle = "#64748b";
+      ctx.font = "26px Tahoma, Arial, sans-serif";
+      ctx.fillText("تاريخ الإصدار: " + todayStr + "   •   رمز التحقق: " + (session.code || "PRO"), 842, 920);
+      ctx.fillStyle = "#0f172a";
+      ctx.font = "bold 26px Tahoma, Arial, sans-serif";
+      ctx.fillText("abuazoooz2009-ai.github.io/ahyai-pro", 842, 980);
+
+      var pdfBlob = canvasPagesToPdfBlob([canvas], true);
+      deliverFileBlob(pdfBlob, "ahyai-pro-certificate.pdf", "شهادة جاهزية أحيائي برو", "شهادة الجاهزية للرخصة المهنية للأحياء");
+    }
+
+    function downloadRescuePlanPdf() {
+      try {
+        if (!progress || !progress.results || !bank || !bank.standards) {
+          toast("أكمل محاولة اختبارية أولاً لتوليد خطة الإنقاذ.");
+          return;
+        }
+        var r = progress.results;
+        var stdScores = r.stdScores || {};
+        var weakStds = bank.standards
+          .filter(function(s) { return stdScores[s.id] && stdScores[s.id].pct < 80; })
+          .sort(function(a, b) { return (stdScores[a.id].pct || 0) - (stdScores[b.id].pct || 0); });
+        if (!weakStds.length) weakStds = bank.standards.slice(0, 4);
+
+        var daysCount = rescueDays || 7;
+        var pages = [];
+        var rowsPerPage = 7;
+        var totalPages = Math.ceil(daysCount / rowsPerPage);
+
+        for (var p = 0; p < totalPages; p++) {
+          var canvas = document.createElement("canvas");
+          canvas.width = 1190; canvas.height = 1684;
+          var ctx = canvas.getContext("2d");
+          ctx.direction = "rtl";
+
+          ctx.fillStyle = "#ffffff";
+          ctx.fillRect(0, 0, 1190, 1684);
+
+          var grad = ctx.createLinearGradient(0, 0, 1190, 190);
+          grad.addColorStop(0, "#0f172a");
+          grad.addColorStop(1, "#0f766e");
+          ctx.fillStyle = grad;
+          ctx.fillRect(0, 0, 1190, 190);
+
+          ctx.fillStyle = "#fde68a";
+          ctx.font = "bold 26px Tahoma, Arial, sans-serif";
+          ctx.textAlign = "right";
+          ctx.fillText("منصة أحيائي برو | خطة الإنقاذ الفردية لإغلاق الفجوات", 1130, 68);
+
+          ctx.fillStyle = "#ffffff";
+          ctx.font = "bold 40px Tahoma, Arial, sans-serif";
+          ctx.fillText("خطة " + daysCount + " يوماً — " + ((session && session.customerName) || "المتدرب"), 1130, 128);
+
+          ctx.fillStyle = "#ccfbf1";
+          ctx.font = "24px Tahoma, Arial, sans-serif";
+          ctx.fillText("النتيجة الحالية: " + (r.pct || 0) + "%  •  المعايير المستهدفة: " + weakStds.length + " معايير  •  صفحة " + (p + 1) + " من " + totalPages, 1130, 170);
+
+          var y = 235;
+          var startDay = p * rowsPerPage;
+          var endDay = Math.min(daysCount, startDay + rowsPerPage);
+          for (var d = startDay; d < endDay; d++) {
+            var st = weakStds[d % weakStds.length];
+            var stPct = (stdScores[st.id] && typeof stdScores[st.id].pct === "number") ? stdScores[st.id].pct : 0;
+            var isFinalDay = (d >= daysCount - 2);
+            drawRoundRect(ctx, 55, y, 1080, 175, 16);
+            ctx.fillStyle = isFinalDay ? "#fffbeb" : "#f8fafc";
+            ctx.fill();
+            ctx.strokeStyle = isFinalDay ? "#f59e0b" : "#cbd5e1";
+            ctx.lineWidth = 2;
+            ctx.stroke();
+
+            drawRoundRect(ctx, 975, y + 22, 135, 50, 12);
+            ctx.fillStyle = isFinalDay ? "#d97706" : "#0f766e";
+            ctx.fill();
+            ctx.fillStyle = "#ffffff";
+            ctx.font = "bold 24px Tahoma, Arial, sans-serif";
+            ctx.textAlign = "center";
+            ctx.fillText("اليوم " + (d + 1), 1042, y + 56);
+
+            ctx.textAlign = "right";
+            ctx.fillStyle = "#0f172a";
+            ctx.font = "bold 28px Tahoma, Arial, sans-serif";
+            var titleTxt = (d === daysCount - 1)
+              ? "خوض النموذج التالي بوضع المحاكاة الصارم لقياس القفزة"
+              : (d === daysCount - 2)
+                ? "مراجعة «خزنة أخطائي» وبطاقات ليلة الاختبار"
+                : ("معيار " + st.code + ": " + st.name + " (الحالي: " + stPct + "%)");
+            ctx.fillText(titleTxt, 950, y + 56);
+
+            ctx.fillStyle = "#334155";
+            ctx.font = "23px Tahoma, Arial, sans-serif";
+            var task1 = isFinalDay
+              ? "• تصفير جميع الأسئلة المحفوظة في خزنة أخطائي ومراجعة مفاتيح الحل السريع."
+              : "• مشاهدة الشرح المرئي الموجه + قراءة بطاقة مفاتيح الحل السريع للمعيار.";
+            var task2 = isFinalDay
+              ? "• استهداف رفع الجاهزية فوق 70% (معلم متقدم) أو 80% (معلم خبير)."
+              : "• حل 5 أسئلة علاجية مكثفة في استوديو سد الفجوات حتى تحقيق 100%.";
+            ctx.fillText(task1, 1105, y + 108);
+            ctx.fillText(task2, 1105, y + 148);
+            y += 195;
+          }
+
+          ctx.fillStyle = "#64748b";
+          ctx.font = "22px Tahoma, Arial, sans-serif";
+          ctx.textAlign = "center";
+          ctx.fillText("أحيائي برو | Ahyai Pro — abuazoooz2009-ai.github.io/ahyai-pro", 595, 1640);
+          pages.push(canvas);
+        }
+
+        var pdfBlob = canvasPagesToPdfBlob(pages, false);
+        deliverFileBlob(pdfBlob, "ahyai-pro-rescue-" + daysCount + "d.pdf", "خطة الإنقاذ الفردية — أحيائي برو", "خطتي اليومية لإغلاق فجوات الرخصة المهنية للأحياء");
+      } catch (err) {
+        toast("تعذر توليد ملف PDF: " + (err && err.message ? err.message : "خطأ غير متوقع"));
+      }
+    }
+
+    // ========= VIRAL SCORECARD GENERATOR (HTML5 CANVAS 1080x1080 PNG) =========
+    function downloadViralScorecard() {
+      var canvas = document.createElement("canvas");
+      canvas.width = 1080; canvas.height = 1080;
+      var ctx = canvas.getContext("2d");
+      ctx.direction = "rtl";
+
+      var grad = ctx.createLinearGradient(0, 0, 1080, 1080);
+      grad.addColorStop(0, "#081024");
+      grad.addColorStop(0.55, "#152544");
+      grad.addColorStop(1, "#0f5954");
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, 1080, 1080);
+
+      ctx.strokeStyle = "rgba(45, 212, 191, 0.14)";
+      ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.arc(540, 500, 380, 0, Math.PI * 2); ctx.stroke();
+      ctx.beginPath(); ctx.arc(540, 500, 440, 0, Math.PI * 2); ctx.stroke();
+
+      ctx.fillStyle = "#d97706";
+      drawRoundRect(ctx, 310, 90, 460, 68, 34); ctx.fill();
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "bold 32px Tahoma, Arial, sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText("بصمة تقدّمي • أحيائي برو", 540, 136);
+
+      var latestPct = (progress && progress.results) ? progress.results.pct : (attemptHistory.length ? attemptHistory[attemptHistory.length - 1].pct : 0);
+      var firstPct = attemptHistory.length ? attemptHistory[0].pct : latestPct;
+      var headline = (attemptHistory.length >= 2 && latestPct > firstPct)
+        ? ("ارتفعت جاهزيتي من " + firstPct + "% إلى " + latestPct + "%")
+        : ("جاهزيتي للرخصة المهنية للأحياء");
+
+      ctx.fillStyle = "#99f6e4";
+      ctx.font = "bold 40px Tahoma, Arial, sans-serif";
+      ctx.fillText(headline, 540, 260);
+
+      ctx.fillStyle = "rgba(255,255,255,0.1)";
+      drawRoundRect(ctx, 320, 320, 440, 260, 36); ctx.fill();
+      ctx.strokeStyle = "#2dd4bf";
+      ctx.lineWidth = 4;
+      ctx.stroke();
+
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "900 148px Tahoma, Arial, sans-serif";
+      ctx.fillText(latestPct + "%", 540, 495);
+
+      var tierLabel = getTier(latestPct).label;
+      ctx.fillStyle = "#fde68a";
+      ctx.font = "bold 34px Tahoma, Arial, sans-serif";
+      ctx.fillText(tierLabel, 540, 555);
+
+      var peerP = (progress && progress.results && progress.results.peerPercentile) ? progress.results.peerPercentile : estimateLocalPeerPercentile(latestPct);
+      ctx.fillStyle = "#e2e8f0";
+      ctx.font = "bold 32px Tahoma, Arial, sans-serif";
+      ctx.fillText("🏆 تفوّق على " + peerP + "% من المتدربين في معايير الأحياء", 540, 680);
+
+      if (session && session.customerName) {
+        ctx.fillStyle = "#cbd5e1";
+        ctx.font = "bold 30px Tahoma, Arial, sans-serif";
+        ctx.fillText("المتدرب: " + session.customerName, 540, 755);
+      }
+
+      ctx.fillStyle = "rgba(0,0,0,0.32)";
+      drawRoundRect(ctx, 90, 860, 900, 130, 24); ctx.fill();
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "bold 32px Tahoma, Arial, sans-serif";
+      ctx.fillText("اختبر مستواك مجاناً في 10 أسئلة من معايير قياس:", 540, 915);
+      ctx.fillStyle = "#5eead4";
+      ctx.font = "bold 28px Tahoma, Arial, sans-serif";
+      ctx.fillText("abuazoooz2009-ai.github.io/ahyai-pro", 540, 962);
+
+      var fname = "ahyai-pro-progress-" + latestPct + ".png";
+      if (canvas.toBlob) {
+        canvas.toBlob(function(blob) {
+          if (!blob) return;
+          deliverFileBlob(blob, fname, "بطاقة بصمة تقدّمي — أحيائي برو", headline + " (" + latestPct + "%)");
+        }, "image/png");
+      } else {
+        var link = document.createElement("a");
+        link.download = fname;
+        link.href = canvas.toDataURL("image/png");
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        toast("تم تحميل بطاقة «بصمة تقدّمي»!");
+      }
+    }
+
+    var PLAYBOOK_STD_PAGES = {
+      s1: 3, s2: 5, s3: 7, s4: 9, s5: 11, s6: 13,
+      s7: 15, s8: 17, s9: 19, s10: 21, s11: 23, s12: 25
+    };
+
+    function hasCompletedFirstAttempt() {
+      if (!session) return false;
+      if (attemptHistory && attemptHistory.length > 0) return true;
+      if (progress && progress.results) return true;
+      if (session.attemptsUsed && session.attemptsUsed > 0 && progress && progress.submitted) return true;
+      return false;
+    }
+
+    function handlePlaybookDownloadClick() {
+      if (!session) {
+        toast("الدليل البصري والتكتيكي متاح حصرياً داخل المنطقة المفعّلة بكود الاشتراك.");
+        return;
+      }
+      if (!hasCompletedFirstAttempt()) {
+        toast("🔒 يُفتح الدليل بعد إتمام المحاولة الأولى.");
+        return;
+      }
+      var pdfUrl = CONFIG.PLAYBOOK_PDF_URL || "ahyai_pro_biology_tactical_playbook.pdf";
+      var a = document.createElement("a");
+      a.href = pdfUrl;
+      a.target = "_blank";
+      a.rel = "noopener";
+      a.download = "ahyai_pro_biology_tactical_playbook.pdf";
+      a.style.display = "none";
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(function() { if (a.parentNode) document.body.removeChild(a); }, 600);
+      toast("جاري فتح وتحميل الدليل البصري والتكتيكي (PDF)...");
+    }
+
+    function openWhatsAppChallenge(msgText) {
+      var url = "https://api.whatsapp.com/send?text=" + encodeURIComponent(msgText);
+      var a = document.createElement("a");
+      a.href = url;
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+      a.style.display = "none";
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(function() { document.body.removeChild(a); }, 300);
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(msgText).catch(function() {});
+      }
+      toast("تم فتح واتساب ونسخ رسالة التحدي للحافظة تلقائياً!");
+    }
+
+    // ========= ACTIVATION EVENTS =========
     document.querySelectorAll("[data-fill-code]").forEach(function(el) {
       el.addEventListener("click", function() {
         document.getElementById("gate-code").value = el.getAttribute("data-fill-code");
@@ -1029,7 +1769,7 @@
         btn.disabled = false;
         btn.textContent = "تفعيل الاشتراك والدخول للمنصة";
         if (!res || !res.ok || !res.bank || !res.bank.examForms) {
-          errBox.textContent = (res && res.error) ? res.error : "تعذر الاتصال بخادم التفعيل أو تحديث بنك الأسئلة.";
+          errBox.textContent = (res && res.error) ? res.error : "تعذر الاتصال بخادم التفعيل.";
           errBox.classList.remove("hidden");
           return;
         }
@@ -1037,35 +1777,56 @@
       }).catch(function() {
         btn.disabled = false;
         btn.textContent = "تفعيل الاشتراك والدخول للمنصة";
-        errBox.textContent = "تعذر الاتصال بالخادم — تحقق من اتصال الإنترنت أو رابط Web App.";
+        errBox.textContent = "تعذر الاتصال بالخادم — تحقق من اتصال الإنترنت.";
         errBox.classList.remove("hidden");
       });
     });
 
-    // ========= FREE 6-QUESTION DEMO =========
+    // ========= FREE 10-QUESTION MINI-DIAGNOSTIC FUNNEL =========
     document.getElementById("btn-start-free-demo").addEventListener("click", function() {
       demoState = { idx: 0, answers: {}, done: false };
       showView("demo");
     });
-    document.getElementById("btn-demo-back").addEventListener("click", function() { showView("landing"); });
+    document.getElementById("btn-demo-back").addEventListener("click", function() {
+      showView(session ? "dashboard" : "landing");
+    });
 
     function renderDemo() {
       var cont = document.getElementById("demo-container");
       if (demoState.done) {
         var score = 0;
-        PREVIEW_QUESTIONS.forEach(function(q) { if (demoState.answers[q.id] === q.correct) score++; });
+        var missedStds = [];
+        PREVIEW_QUESTIONS.forEach(function(q) {
+          if (demoState.answers[q.id] === q.correct) score++;
+          else missedStds.push(q.std);
+        });
         var pct = Math.round((score / PREVIEW_QUESTIONS.length) * 100);
+        var tier = getTier(pct);
+        var weakCards = missedStds.slice(0, 3).map(function(sid) {
+          var st = STD_NAMES.find(function(x) { return x.id === sid; });
+          return '<div class="card-soft" style="border-right:4px solid #dc2626; text-align:right; margin-bottom:8px;">' +
+            '<strong>⚠️ معيار ' + esc(st ? st.code : sid) + ': ' + esc(st ? st.name : '') + '</strong>' +
+            '<div style="font-size:0.8rem; color:var(--muted);">يحتاج 5 أسئلة علاجية تكيفية + شرح فيديو مخصص لإغلاق الفجوة</div>' +
+          '</div>';
+        }).join("");
+
         cont.innerHTML = '<div class="card" style="text-align:center;">' +
           '<div style="font-size:2.4rem;">🎯</div>' +
-          '<h2 style="margin:8px 0;">نتيجتك في التشخيص المصغّر: ' + pct + '% (' + score + ' من 6)</h2>' +
-          '<p style="color:var(--muted); max-width:620px; margin:0 auto 20px;">عند تفعيل اشتراكك ستفتح 3 نماذج اختبارية مستقلة بالكامل (108 أسئلة) + محاولات تكيفية ذكية تستهدف فجواتك + 60 سؤالاً علاجياً (5 لكل معيار) + شروحات يوتيوب موجهة للوصول لدرجة 70+ بثقة.</p>' +
+          '<h2 style="margin:8px 0 4px;">نتيجتك في التشخيص المجاني: ' + pct + '% (' + score + ' من 10)</h2>' +
+          '<div class="badge b-navy" style="margin-bottom:14px;">المستوى المتوقع: ' + esc(tier.label) + '</div>' +
+          (missedStds.length > 0
+            ? '<div style="max-width:620px; margin:0 auto 18px;"><div style="font-weight:800; margin-bottom:8px; color:#b91c1c;">أضعف ' + Math.min(3, missedStds.length) + ' معايير كشفها التشخيص السريع لديك:</div>' + weakCards + '</div>'
+            : '<p style="color:#059669; font-weight:800;">أداء رائع! اختبر نفسك الآن عبر الـ 3 نماذج الكاملة (108 أسئلة) لضمان 80+.</p>') +
+          '<p style="color:var(--muted); max-width:620px; margin:0 auto 18px; font-size:0.9rem;">افتح الآن خطة إغلاق الفجوات الكاملة: 3 نماذج مستقلة + مصفوفة فخاخ قياس + خطة إنقاذ يومية PDF + 60 سؤالاً علاجياً + شروحات يوتيوب موجهة.</p>' +
           '<div style="display:flex; justify-content:center; gap:10px; flex-wrap:wrap;">' +
-            '<button type="button" class="btn btn-teal" id="btn-demo-to-gate">🔐 لدي كود تفعيل — افتح المنصة الكاملة</button>' +
-            '<a href="' + esc(CONFIG.STORE_URL) + '" target="_blank" rel="noopener" class="btn btn-gold">🛒 شراء كود اشتراك الآن</a>' +
+            '<a href="' + esc(CONFIG.PLAN_60D_URL || CONFIG.STORE_URL) + '" target="_blank" rel="noopener" class="btn btn-teal">🚀 افتح خطة إغلاق الفجوة الآن عبر سلة</a>' +
+            '<button type="button" class="btn btn-whatsapp" id="btn-demo-challenge">⚔️ تحدَّ زميل تخصصك على واتساب</button>' +
+            '<button type="button" class="btn btn-outline" id="btn-demo-to-gate">🔐 لدي كود تفعيل</button>' +
           '</div>' +
         '</div>';
         return;
       }
+
       var q = PREVIEW_QUESTIONS[demoState.idx];
       document.getElementById("demo-progress-text").textContent = "سؤال " + (demoState.idx + 1) + " من " + PREVIEW_QUESTIONS.length;
       var chosen = demoState.answers[q.id];
@@ -1082,13 +1843,13 @@
       }).join("");
 
       cont.innerHTML = '<div class="card">' +
-        '<div class="q-meta"><span class="badge b-teal">معاينة مجانية • مؤشر ' + esc(q.indicator) + '</span><span class="badge b-navy">سؤال ' + (demoState.idx + 1) + ' / 6</span></div>' +
+        '<div class="q-meta"><span class="badge b-teal">تشخيص مجاني • مؤشر ' + esc(q.indicator) + '</span><span class="badge b-navy">سؤال ' + (demoState.idx + 1) + ' / 10</span></div>' +
         '<div class="q-stem">' + esc(q.text) + '</div>' +
-        renderDiagram(q.questionDiagram, PUBLIC_DIAGRAMS) +
+        renderDiagram(q.questionDiagram) +
         '<div class="options-list">' + opts + '</div>' +
         (answered ? '<div class="feedback-box ' + (chosen === q.correct ? 'ok' : 'bad') + '"><strong>التغذية الراجعة العلمية:</strong> ' + esc(q.feedback) + '</div>' +
           '<div style="margin-top:16px; text-align:left;"><button type="button" class="btn btn-teal" id="btn-demo-next">' +
-          (demoState.idx < PREVIEW_QUESTIONS.length - 1 ? 'السؤال التالي ←' : 'عرض النتيجة المبدئية ←') + '</button></div>' : '') +
+          (demoState.idx < PREVIEW_QUESTIONS.length - 1 ? 'السؤال التالي ←' : 'إصدار التقرير التشخيصي المجاني ←') + '</button></div>' : '') +
       '</div>';
     }
 
@@ -1104,6 +1865,12 @@
         if (demoState.idx < PREVIEW_QUESTIONS.length - 1) demoState.idx++;
         else demoState.done = true;
         renderDemo();
+        return;
+      }
+      if (e.target.closest("#btn-demo-challenge")) {
+        var sc = 0;
+        PREVIEW_QUESTIONS.forEach(function(q) { if (demoState.answers[q.id] === q.correct) sc++; });
+        openWhatsAppChallenge("اختبرت نفسي في 10 أسئلة من معايير قياس للرخصة المهنية للأحياء وجبت " + sc + "/10 💪\nتتحداني تجيب أعلى مني؟ جرّب التشخيص المجاني في منصة أحيائي برو:\n" + CONFIG.SITE_URL);
         return;
       }
       if (e.target.closest("#btn-demo-to-gate")) { showView("landing"); }
@@ -1125,6 +1892,24 @@
       document.getElementById("dash-quota-desc").textContent =
         "باقتك: " + session.planName + " • متبقي " + session.daysLeft + " يوماً • المحاولات المستخدمة: " + session.attemptsUsed + " من " + session.maxAttempts;
 
+      var pbCard = document.getElementById("btn-dash-playbook");
+      var pbTitle = document.getElementById("dash-playbook-title");
+      var pbSub = document.getElementById("dash-playbook-sub");
+      if (pbCard && pbTitle && pbSub) {
+        if (hasCompletedFirstAttempt()) {
+          pbCard.style.borderColor = "#0f766e";
+          pbCard.style.background = "#f0fdfa";
+          pbTitle.style.color = "#0f766e";
+          pbTitle.textContent = "📘 تحميل الدليل البصري والتكتيكي (PDF)";
+          pbSub.textContent = "مفعّل لك الآن • افتح صفحات معاييرك الضعيفة فقط (10 دقائق/معيار)";
+        } else {
+          pbCard.style.borderColor = "#cbd5e1";
+          pbCard.style.background = "#f8fafc";
+          pbTitle.style.color = "#475569";
+          pbTitle.textContent = "🔒 الدليل البصري والتكتيكي (PDF)";
+          pbSub.textContent = "يُفتح تلقائياً بعد إتمام المحاولة التشخيصية الأولى";
+        }
+      }
       var resumeBtn = document.getElementById("btn-dash-resume");
       var hasActive = progress && !progress.submitted && progress.examRun && progress.examRun.questions && progress.examRun.questions.length > 0;
       resumeBtn.classList.toggle("hidden", !hasActive);
@@ -1138,7 +1923,6 @@
         newBtn.textContent = "بدء: " + getNextAttemptPreviewLabel();
       }
 
-      // Render 4-Stage Roadmap
       var used = session.attemptsUsed;
       var steps = [
         { n: 1, title: "المحاولة 1: النموذج 1", desc: "التشخيص القبلي وكشف الفجوات (36 سؤالاً)" },
@@ -1158,7 +1942,6 @@
         '</div>';
       }).join("");
 
-      // Render Attempt History Progression
       var histBox = document.getElementById("dash-history-box");
       if (attemptHistory && attemptHistory.length > 0) {
         histBox.classList.remove("hidden");
@@ -1184,9 +1967,9 @@
         lastBox.classList.remove("hidden");
         lastBox.innerHTML = '<div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">' +
           '<div><strong>آخر تقرير محفوظ (' + esc(progress.examRun ? progress.examRun.formLabel : '') + '): ' + progress.results.pct + '% (' + progress.results.correctCount + '/36)</strong>' +
-          '<div style="font-size:0.82rem; color:var(--muted);">يمكنك مراجعة التقرير والإثراء المرئي أو إكمال استوديو سد الفجوات (5 أسئلة/معيار) دون استهلاك محاولة جديدة.</div></div>' +
+          '<div style="font-size:0.82rem; color:var(--muted);">راجع مصفوفة الفخاخ، خطة الإنقاذ PDF، الإثراء المرئي، أو أكمل سد الفجوات دون استهلاك محاولة.</div></div>' +
           '<div style="display:flex; gap:8px;">' +
-            '<button type="button" class="btn btn-outline btn-sm" id="btn-dash-view-res">التقرير والإثراء</button>' +
+            '<button type="button" class="btn btn-outline btn-sm" id="btn-dash-view-res">التقرير وخطة الإنقاذ</button>' +
             '<button type="button" class="btn btn-teal btn-sm" id="btn-dash-open-rem">استوديو سد الفجوات</button>' +
           '</div></div>';
       } else {
@@ -1195,6 +1978,15 @@
     }
 
     document.getElementById("btn-dash-resume").addEventListener("click", function() { showView("exam"); });
+    document.getElementById("btn-dash-open-vault").addEventListener("click", function() { showView("vault"); });
+    document.getElementById("btn-dash-open-tools").addEventListener("click", function() { showView("tools"); });
+    document.getElementById("btn-dash-share-card").addEventListener("click", function() {
+      if (!attemptHistory.length && !(progress && progress.results)) {
+        toast("أتمّ محاولة تشخيصية واحدة أولاً لتوليد بطاقة «بصمة تقدّمي»!");
+        return;
+      }
+      downloadViralScorecard();
+    });
     document.getElementById("dash-last-result-box").addEventListener("click", function(e) {
       if (e.target.closest("#btn-dash-view-res")) showView("results");
       if (e.target.closest("#btn-dash-open-rem")) showView("remedial");
@@ -1204,13 +1996,13 @@
       if (isStartingAttempt) return;
       var selectedMode = document.querySelector('input[name="pro-mode"]:checked').value;
       if (session.attemptsUsed >= session.maxAttempts) {
-        toast("استنفدت جميع المحاولات المتاحة في باقتك (" + session.maxAttempts + ").");
+        toast("استنفدت جميع المحاولات المتاحة في باقتك.");
         return;
       }
       var nextLabel = getNextAttemptPreviewLabel();
       openModal(
         "بدء " + nextLabel + "؟",
-        "سيتم احتساب محاولة واحدة من رصيدك (" + (session.attemptsUsed + 1) + " من " + session.maxAttempts + "). سيتم تبديل ترتيب الأسئلة والبدائل الأربعة تلقائياً، ويمكنك الحفظ والإكمال لاحقاً.",
+        "سيتم احتساب محاولة واحدة من رصيدك (" + (session.attemptsUsed + 1) + " من " + session.maxAttempts + "). سيتم تبديل ترتيب الأسئلة والبدائل تلقائياً ورصد زمن كل سؤال لمصفوفة فخاخ قياس.",
         "ابدأ المحاولة الآن",
         function() {
           if (isStartingAttempt) return;
@@ -1218,10 +2010,7 @@
           toast("جاري تجهيز النموذج والتحقق من الرصيد...");
           callApi({ action: "start_attempt", code: session.code, deviceToken: session.deviceToken }).then(function(res) {
             isStartingAttempt = false;
-            if (!res || !res.ok) {
-              toast((res && res.error) ? res.error : "تعذر بدء المحاولة.");
-              return;
-            }
+            if (!res || !res.ok) { toast((res && res.error) ? res.error : "تعذر بدء المحاولة."); return; }
             session.attemptsUsed = res.attemptsUsed;
             if (res.daysLeft !== undefined) session.daysLeft = res.daysLeft;
             safeSet(STORAGE_SESSION, session);
@@ -1239,6 +2028,8 @@
               currentIdx: 0,
               answers: {},
               flagged: {},
+              eliminated: {},
+              qTimings: {},
               secondsLeft: 50 * 60,
               elapsedSeconds: 0,
               submitted: false,
@@ -1255,7 +2046,7 @@
       );
     });
 
-    // ========= PROTECTED EXAM =========
+    // ========= PROTECTED EXAM + REAL ETEC TOOLS + PER-QUESTION TIMING =========
     function getActiveExamQuestions() {
       return (progress && progress.examRun && progress.examRun.questions) ? progress.examRun.questions : [];
     }
@@ -1266,6 +2057,12 @@
       timerId = setInterval(function() {
         if (!progress) return;
         progress.elapsedSeconds++;
+        var qs = getActiveExamQuestions();
+        var curQ = qs[progress.currentIdx];
+        if (curQ) {
+          if (!progress.qTimings) progress.qTimings = {};
+          progress.qTimings[curQ.id] = (progress.qTimings[curQ.id] || 0) + 1;
+        }
         if (progress.mode === "timed") {
           progress.secondsLeft = Math.max(0, progress.secondsLeft - 1);
           if (progress.secondsLeft === 0) {
@@ -1297,6 +2094,13 @@
       document.getElementById("exam-pace-text").textContent = "الإجابات: " + ansN + " / " + qs.length;
     }
 
+    document.getElementById("btn-exam-hl").addEventListener("click", function() {
+      highlightKeywords = !highlightKeywords;
+      this.classList.toggle("btn-gold", highlightKeywords);
+      this.classList.toggle("btn-outline", !highlightKeywords);
+      renderExam();
+    });
+
     function renderExam() {
       var qs = getActiveExamQuestions();
       if (!qs.length) { showView("dashboard"); return; }
@@ -1305,12 +2109,18 @@
       var std = bank.standards.find(function(s) { return s.id === q.std; });
       var chosen = progress.answers[q.id];
       var isFlg = !!progress.flagged[q.id];
+      var elimMap = (progress.eliminated && progress.eliminated[q.id]) ? progress.eliminated[q.id] : {};
 
       document.getElementById("exam-form-badge").textContent = progress.examRun.formLabel;
 
       var opts = q.options.map(function(o, i) {
-        return '<button type="button" class="opt-btn' + (chosen === i ? ' selected' : '') + '" data-pro-opt="' + i + '">' +
-          '<span class="opt-letter">' + LETTERS[i] + '</span><span>' + esc(o) + '</span></button>';
+        var isElim = !!elimMap[i];
+        return '<div class="opt-row">' +
+          '<button type="button" class="opt-btn' + (chosen === i ? ' selected' : '') + (isElim ? ' eliminated' : '') + '" data-pro-opt="' + i + '">' +
+            '<span class="opt-letter">' + LETTERS[i] + '</span><span>' + esc(o) + '</span>' +
+          '</button>' +
+          '<button type="button" class="elim-btn' + (isElim ? ' active' : '') + '" data-elim-opt="' + i + '" title="شطب المشتت المستبعد">✕</button>' +
+        '</div>';
       }).join("");
 
       document.getElementById("exam-q-area").innerHTML = '<div class="card">' +
@@ -1320,9 +2130,9 @@
             '<span class="badge b-teal">معيار ' + esc(std.code) + ' • ' + esc(std.name) + '</span>' +
             '<span class="badge b-gold">مؤشر ' + esc(q.indicator) + '</span>' +
           '</div>' +
-          '<button type="button" class="btn btn-outline btn-sm" id="btn-pro-flag">' + (isFlg ? '⚑ مميز' : '⚐ تمييز') + '</button>' +
+          '<button type="button" class="btn btn-outline btn-sm" id="btn-pro-flag">' + (isFlg ? '⚑ مميز للمراجعة' : '⚐ تمييز') + '</button>' +
         '</div>' +
-        '<div class="q-stem">' + esc(q.text) + '</div>' +
+        '<div class="q-stem">' + highlightStemHTML(q.text) + '</div>' +
         renderDiagram(q.questionDiagram) +
         '<div class="options-list">' + opts + '</div>' +
         '<div style="display:flex; justify-content:space-between; margin-top:18px; padding-top:14px; border-top:1px solid var(--border);">' +
@@ -1346,6 +2156,17 @@
     document.getElementById("exam-q-area").addEventListener("click", function(e) {
       var qs = getActiveExamQuestions();
       if (!qs.length) return;
+      var elim = e.target.closest("[data-elim-opt]");
+      if (elim) {
+        var qe = qs[progress.currentIdx];
+        var ei = Number(elim.getAttribute("data-elim-opt"));
+        if (!progress.eliminated) progress.eliminated = {};
+        if (!progress.eliminated[qe.id]) progress.eliminated[qe.id] = {};
+        progress.eliminated[qe.id][ei] = !progress.eliminated[qe.id][ei];
+        safeSet(STORAGE_PROGRESS, progress);
+        renderExam();
+        return;
+      }
       var opt = e.target.closest("[data-pro-opt]");
       if (opt) {
         var q = qs[progress.currentIdx];
@@ -1380,22 +2201,22 @@
 
     document.getElementById("btn-exam-save-exit").addEventListener("click", function() {
       safeSet(STORAGE_PROGRESS, progress);
-      toast("تم حفظ موضعك وترتيب أسئلتك والوقت المتبقي");
+      toast("تم حفظ موضعك والوقت المتبقي");
       showView("dashboard");
     });
 
     function promptSubmit() {
       var qs = getActiveExamQuestions();
       var ansN = Object.keys(progress.answers).length;
-      openModal("تسليم الاختبار التشخيصي", "أجبت عن " + ansN + " من " + qs.length + " سؤالاً. هل تريد التصحيح وإصدار التقرير وخطة الإثراء الآن؟", "تسليم وإصدار التقرير", submitProExam);
+      openModal("تسليم الاختبار التشخيصي", "أجبت عن " + ansN + " من " + qs.length + " سؤالاً. هل تريد التصحيح وإصدار مصفوفة الفخاخ وخطة الإنقاذ الآن؟", "تسليم وإصدار التقرير", submitProExam);
     }
     document.getElementById("btn-exam-submit").addEventListener("click", promptSubmit);
 
     function getTier(pct) {
       if (pct >= 80) return { label: "معلم خبير (≥ 80%)", desc: "أداء متميز يتجاوز هدف المنصة (70+) ويؤهلك لرتبة الخبير بثقة." };
       if (pct >= 70) return { label: "معلم متقدم (70% – 79%)", desc: "حققت الحد المستهدف للجاهزية (70+)! أغلق الفجوات المتبقية لتثبيت مستواك والارتقاء للخبير." };
-      if (pct >= 50) return { label: "معلم ممارس (50% – 69%)", desc: "لا تزال دون هدف المنصة (70+). شاهد الشروحات الإثرائية وأتمّ الـ 5 أسئلة المكثفة لكل فجوة ثم انتقل للنموذج التالي." };
-      return { label: "دون حد الاجتياز (< 50%)", desc: "تحتاج لتأسيس مكثف للوصول لهدف 70+. ابدأ فوراً بالقسم الإثرائي المرئي ثم التدريب التكيفي." };
+      if (pct >= 50) return { label: "معلم ممارس (50% – 69%)", desc: "لا تزال دون هدف المنصة (70+). نفّذ خطة الإنقاذ اليومية والتدريب التكيفي ثم انتقل للنموذج التالي." };
+      return { label: "دون حد الاجتياز (< 50%)", desc: "تحتاج لتأسيس مكثف للوصول لهدف 70+. ابدأ فوراً بخطة الإنقاذ وشروحات يوتيوب ثم التدريب التكيفي." };
     }
 
     function submitProExam() {
@@ -1404,13 +2225,40 @@
       var correctCount = 0;
       var stdScores = {};
       bank.standards.forEach(function(s) { stdScores[s.id] = { correct: 0, total: 0, pct: 0 }; });
+
+      // Time vs Accuracy Matrix (threshold = 75 seconds per ETEC pace)
+      var matrix = { fastCorrect: 0, slowCorrect: 0, fastWrong: 0, slowWrong: 0, totalSec: 0 };
+      var vaultAdditions = [];
+
       qs.forEach(function(q) {
         stdScores[q.std].total++;
-        if (progress.answers[q.id] === q.correct) {
+        var isRight = (progress.answers[q.id] === q.correct);
+        var sec = (progress.qTimings && progress.qTimings[q.id]) ? progress.qTimings[q.id] : 40;
+        matrix.totalSec += sec;
+        if (isRight) {
           correctCount++;
           stdScores[q.std].correct++;
+          if (sec <= 75) matrix.fastCorrect++; else matrix.slowCorrect++;
+        } else {
+          if (sec <= 75) matrix.fastWrong++; else matrix.slowWrong++;
+        }
+        if (!isRight || progress.flagged[q.id]) {
+          var stObj = bank.standards.find(function(s) { return s.id === q.std; });
+          vaultAdditions.push({
+            id: q.id,
+            stdCode: stObj ? stObj.code : q.std,
+            stdName: stObj ? stObj.name : "",
+            indicator: q.indicator,
+            text: q.text,
+            correctText: q.options[q.correct],
+            feedback: q.feedback,
+            reason: !isRight ? "خطأ في الاختبار" : "مميز للمراجعة"
+          });
         }
       });
+
+      addItemsToVault(vaultAdditions);
+
       Object.keys(stdScores).forEach(function(k) {
         stdScores[k].pct = stdScores[k].total > 0 ? Math.round((stdScores[k].correct / stdScores[k].total) * 100) : 100;
       });
@@ -1424,10 +2272,12 @@
         pct: pct,
         tier: tier.label,
         stdScores: stdScores,
+        matrix: matrix,
+        peerPercentile: estimateLocalPeerPercentile(pct),
+        peerIsLive: false,
         formLabel: progress.examRun.formLabel
       };
 
-      // Record in Attempt History
       attemptHistory.push({
         attemptNum: progress.examRun.attemptNum,
         formLabel: progress.examRun.formLabel,
@@ -1439,20 +2289,12 @@
       });
       saveHistoryForCode(session.code, attemptHistory);
 
-      // Build Adaptive Remedial Plan (5 Qs/std for every standard < 80%)
       var weak = bank.standards.map(function(s) { return s.id; }).filter(function(id) { return stdScores[id].pct < 80; });
       var targets = weak.length ? weak : bank.standards.map(function(s) { return s.id; });
       var remProg = {};
       targets.forEach(function(id) {
         var qList = bank.remedialBank[id].map(function(rq) { return shuffleQuestionOptions(rq, 0); });
-        remProg[id] = {
-          items: qList,
-          queue: [0, 1, 2, 3, 4],
-          mastered: [],
-          missed: [],
-          choice: null,
-          completed: false
-        };
+        remProg[id] = { items: qList, queue: [0, 1, 2, 3, 4], mastered: [], missed: [], choice: null, completed: false };
       });
       progress.remedial = { targets: targets, activeStd: targets[0], prog: remProg };
       safeSet(STORAGE_PROGRESS, progress);
@@ -1464,11 +2306,82 @@
         scorePct: pct,
         tier: tier.label,
         formLabel: progress.examRun.formLabel
-      });
+      }).then(function(res) {
+        if (res && res.peerPercentile !== undefined && progress && progress.results) {
+          progress.results.peerPercentile = res.peerPercentile;
+          progress.results.peerIsLive = !!res.peerIsLive;
+          safeSet(STORAGE_PROGRESS, progress);
+          var pb = document.getElementById("res-peer-badge");
+          if (pb) pb.textContent = "🏆 أداؤك يتفوق على " + res.peerPercentile + "% من المتدربين" + (res.peerIsLive ? " في المنصة" : " (معيار قياس)");
+        }
+      }).catch(function() {});
+
       showView("results");
     }
 
-    // ========= RESULTS + PERSONALIZED YOUTUBE ENRICHMENT =========
+    // ========= RESULTS + MATRIX + RESCUE ROADMAP + ENRICHMENT =========
+    function renderRescueRoadmap(daysCount) {
+      rescueDays = daysCount;
+      document.getElementById("btn-rescue-7").className = "btn btn-sm " + (daysCount === 7 ? "btn-teal" : "btn-outline");
+      document.getElementById("btn-rescue-14").className = "btn btn-sm " + (daysCount === 14 ? "btn-teal" : "btn-outline");
+
+      var r = progress.results;
+      var weakStds = bank.standards
+        .filter(function(s) { return r.stdScores[s.id].pct < 80; })
+        .sort(function(a, b) { return r.stdScores[a.id].pct - r.stdScores[b.id].pct; });
+      if (!weakStds.length) weakStds = bank.standards.slice(0, 4);
+
+      var studyDays = daysCount - 2; // Reserve last 2 days for Vault Flashcards + Next Form Simulation
+      var rows = [];
+      for (var d = 1; d <= studyDays; d++) {
+        var assigned = [];
+        weakStds.forEach(function(st, idx) {
+          if ((idx % studyDays) === (d - 1)) assigned.push(st);
+        });
+        if (!assigned.length) {
+          rows.push('<div class="rescue-day"><div class="badge b-teal">اليوم ' + d + '</div><div><strong>مراجعة خزنة أخطائي + ورقة مفاتيح الحل السريع</strong><div style="font-size:0.82rem; color:var(--muted);">ثبّت المفاهيم السابقة عبر بطاقات الاستذكار (20 دقيقة).</div></div></div>');
+        } else {
+          var detail = assigned.map(function(st) {
+            var vLink = (st.videos && st.videos[0]) ? ' • <a href="' + esc(st.videos[0].url) + '" target="_blank" rel="noopener" style="color:#b91c1c; font-weight:800;">▶ شرح يوتيوب</a>' : '';
+            return '<div style="margin-bottom:4px;"><strong>معيار ' + esc(st.code) + ' — ' + esc(st.name) + '</strong> (نتيجتك: ' + r.stdScores[st.id].pct + '%): أتمّ الـ 5 أسئلة العلاجية التكيفية' + vLink + '</div>';
+          }).join("");
+          rows.push('<div class="rescue-day"><div class="badge b-navy">اليوم ' + d + '</div><div style="font-size:0.86rem;">' + detail + '</div></div>');
+        }
+      }
+      rows.push('<div class="rescue-day" style="background:#fffbeb; border-color:#fcd34d;"><div class="badge b-gold">اليوم ' + (daysCount - 1) + '</div><div style="font-size:0.86rem;"><strong>🌙 مراجعة «خزنة أخطائي» بوضع بطاقات ليلة الاختبار</strong> — تصفية جميع الأخطاء السابقة وإتقانها 100%.</div></div>');
+      rows.push('<div class="rescue-day" style="background:#ecfdf5; border-color:#6ee7b7;"><div class="badge b-teal">اليوم ' + daysCount + '</div><div style="font-size:0.86rem;"><strong>🎯 خوض النموذج الاختباري التالي (محاكاة 50 دقيقة)</strong> — لقياس قفزتك الفعلية وتثبيت درجة 70+ فما فوق.</div></div>');
+
+      document.getElementById("res-rescue-body").innerHTML = rows.join("");
+    }
+
+    document.getElementById("btn-rescue-7").addEventListener("click", function() { renderRescueRoadmap(7); });
+    document.getElementById("btn-rescue-14").addEventListener("click", function() { renderRescueRoadmap(14); });
+    document.getElementById("btn-dash-playbook").addEventListener("click", function() {
+      handlePlaybookDownloadClick();
+    });
+    document.getElementById("btn-res-download-playbook").addEventListener("click", function() {
+      handlePlaybookDownloadClick();
+    });
+    document.getElementById("btn-download-rescue-pdf").addEventListener("click", function() {
+      downloadRescuePlanPdf();
+    });
+    document.getElementById("btn-download-cert-pdf").addEventListener("click", function() {
+      downloadCertificatePdf();
+    });
+    document.getElementById("btn-print-cert").addEventListener("click", function() {
+      document.body.classList.add("print-cert-only");
+      window.print();
+      setTimeout(function() { document.body.classList.remove("print-cert-only"); }, 800);
+    });
+    document.getElementById("btn-print-rescue").addEventListener("click", function() {
+      var inIframe = false;
+      try { inIframe = (window.self !== window.top); } catch (e) { inIframe = true; }
+      document.body.classList.add("print-rescue-only");
+      try { window.print(); } catch (e) {}
+      if (inIframe) toast("نافذة المعاينة قد تحجب الطباعة؛ افتح المنصة من المتصفح مباشرة أو استخدم «تحميل PDF مباشر».");
+      setTimeout(function() { document.body.classList.remove("print-rescue-only"); }, 800);
+    });
+
     function renderResults() {
       var r = progress.results;
       var qs = getActiveExamQuestions();
@@ -1478,16 +2391,45 @@
       document.getElementById("res-tier-heading").textContent = tier.label;
       document.getElementById("res-tier-sub").textContent = tier.desc;
       document.getElementById("res-pct-big").textContent = r.pct + "%";
+      var pbPagesEl = document.getElementById("res-playbook-pages");
+      if (pbPagesEl && bank && bank.standards) {
+        var weakForPdf = bank.standards.filter(function(s) { return r.stdScores && r.stdScores[s.id] && r.stdScores[s.id].pct < 80; });
+        if (weakForPdf.length) {
+          pbPagesEl.textContent = "🎯 صفحاتك المستهدفة الآن في الدليل: " + weakForPdf.map(function(s) {
+            return s.code + " (ص " + (PLAYBOOK_STD_PAGES[s.id] || 3) + ")";
+          }).join(" • ");
+        } else {
+          pbPagesEl.textContent = "🏆 جميع معاييرك فوق 80%! استخدم الدليل للمراجعة السريعة لليلة الاختبار.";
+        }
+      }
+
       document.getElementById("res-raw-small").textContent = r.correctCount + " / " + r.total;
 
       var goalBadge = document.getElementById("res-goal-70-badge");
-      if (r.pct >= 70) {
-        goalBadge.textContent = "✅ تم تحقيق هدف الجاهزية الأدنى (70%+) — ركّز على تثبيت الفجوات الجزئية";
-      } else {
-        var diff = 70 - r.pct;
-        goalBadge.textContent = "📈 يفصلك " + diff + "% عن هدف الجاهزية (70+) — خطتك الإثرائية والعلاجية جاهزة أدناه";
-      }
+      if (r.pct >= 70) goalBadge.textContent = "✅ تم تحقيق هدف الجاهزية الأدنى (70%+)";
+      else goalBadge.textContent = "📈 يفصلك " + (70 - r.pct) + "% عن هدف الجاهزية (70+)";
 
+      var peerP = r.peerPercentile !== undefined ? r.peerPercentile : estimateLocalPeerPercentile(r.pct);
+      document.getElementById("res-peer-badge").textContent = "🏆 أداؤك يتفوق على " + peerP + "% من المتدربين" + (r.peerIsLive ? " في المنصة" : " (معيار قياس)");
+
+      // Render Time vs Accuracy Matrix
+      var mx = r.matrix || { fastCorrect: r.correctCount, slowCorrect: 0, fastWrong: r.total - r.correctCount, slowWrong: 0, totalSec: 1800 };
+      var avgSec = Math.round(mx.totalSec / Math.max(1, r.total));
+      document.getElementById("res-avg-time-label").textContent = "متوسط زمن السؤال: " + avgSec + " ثانية";
+      document.getElementById("res-matrix-grid").innerHTML =
+        '<div class="matrix-cell m-fast-ok"><div class="matrix-num" style="color:#065f46;">⚡ ' + mx.fastCorrect + '</div><strong>سريع وصحيح (إتقان راسخ)</strong><div style="font-size:0.8rem; color:#047857;">أجبت بدقة ضمن وتيرة قياس (≤75ث).</div></div>' +
+        '<div class="matrix-cell m-slow-ok"><div class="matrix-num" style="color:#1e40af;">🐢 ' + mx.slowCorrect + '</div><strong>بطيء وصحيح (تحتاج تدريب سرعة)</strong><div style="font-size:0.8rem; color:#1d4ed8;">فهمك سليم لكن الزمن تجاوز 75ث؛ استخدم شطب المشتتات.</div></div>' +
+        '<div class="matrix-cell m-fast-bad"><div class="matrix-num" style="color:#92400e;">⚠️ ' + mx.fastWrong + '</div><strong>سريع وخطأ (تسرّع / فخ مشتت)</strong><div style="font-size:0.8rem; color:#b45309;">خسرت درجات بسبب التسرّع! فعّل «تمييز الكلمات المفتاحية» واقرأ الجذر كاملاً.</div></div>' +
+        '<div class="matrix-cell m-slow-bad"><div class="matrix-num" style="color:#991b1b;">🔴 ' + mx.slowWrong + '</div><strong>بطيء وخطأ (فجوة معرفية)</strong><div style="font-size:0.8rem; color:#b91c1c;">مفاهيم تحتاج مراجعة الشرح المرئي + الـ 5 أسئلة العلاجية.</div></div>';
+
+      var adviceTxt = mx.fastWrong >= mx.slowWrong && mx.fastWrong > 0
+        ? "💡 التشخيص التكتيكي: أغلب درجاتك المفقودة (" + mx.fastWrong + " سؤالاً) بسبب التسرّع والوقوع في مشتتات قياس وليس نقص المعرفة! استخدام أداة «شطب المشتتات» و«تمييز الكلمات المفتاحية» في المحاولة القادمة سيرفع درجتك فوراً 8–12%."
+        : (mx.slowWrong > 0
+          ? "💡 التشخيص التكتيكي: لديك (" + mx.slowWrong + " أسئلة) تمثل فجوات معرفية استغرقت وقتاً دون إصابة؛ التزم بخطة الإنقاذ أدناه وشاهد فيديوهات اليوتيوب المخصصة قبل الانتقال للنموذج التالي."
+          : "💡 التشخيص التكتيكي: انضباط رائع بين السرعة والدقة! حافظ على هذه الوتيرة في المحاكاة النهائية.");
+      document.getElementById("res-matrix-advice").textContent = adviceTxt;
+
+      // Render Standards Bars
       document.getElementById("res-bars-area").innerHTML = bank.standards.map(function(s) {
         var sc = r.stdScores[s.id];
         var col = sc.pct >= 80 ? "#059669" : (sc.pct >= 67 ? "#d97706" : "#dc2626");
@@ -1498,22 +2440,19 @@
         '</div>';
       }).join("");
 
+      renderRescueRoadmap(rescueDays);
+
+      // Personalized YouTube Enrichment
       var weakStds = bank.standards.filter(function(s) { return r.stdScores[s.id].pct < 80; });
       var enrGrid = document.getElementById("res-enrichment-grid");
       var enrSub = document.getElementById("res-enrichment-sub");
       if (weakStds.length === 0) {
         enrSub.textContent = "ممتاز! لم تُسجل فجوات دون 80% — إليك مختارات إثرائية سريعة لتثبيت التميز:";
-        enrGrid.innerHTML = bank.standards.slice(0, 4).map(function(s) {
-          return renderVideoCardHTML(s, s.videos[0], r.stdScores[s.id].pct);
-        }).join("");
+        enrGrid.innerHTML = bank.standards.slice(0, 4).map(function(s) { return renderVideoCardHTML(s, s.videos[0], r.stdScores[s.id].pct); }).join("");
       } else {
-        enrSub.textContent = "تم ترشيح هذه الشروحات المرئية المباشرة تلقائياً لمعالجة فجواتك في (" + weakStds.length + ") معايير قبل البدء بالتدريب التكيفي:";
+        enrSub.textContent = "تم ترشيح هذه الشروحات المرئية المباشرة تلقائياً لمعالجة فجواتك في (" + weakStds.length + ") معايير:";
         var cards = [];
-        weakStds.forEach(function(s) {
-          (s.videos || []).forEach(function(v) {
-            cards.push(renderVideoCardHTML(s, v, r.stdScores[s.id].pct));
-          });
-        });
+        weakStds.forEach(function(s) { (s.videos || []).forEach(function(v) { cards.push(renderVideoCardHTML(s, v, r.stdScores[s.id].pct)); }); });
         enrGrid.innerHTML = cards.join("");
       }
 
@@ -1522,8 +2461,12 @@
         ? '<div class="card-soft" style="text-align:center; color:#059669; font-weight:800;">لا توجد أي أخطاء في هذه المحاولة!</div>'
         : wrongQs.map(function(q) {
             var u = progress.answers[q.id];
+            var sec = (progress.qTimings && progress.qTimings[q.id]) ? progress.qTimings[q.id] : 0;
             return '<div class="card-soft" style="margin-bottom:12px; border-right:4px solid #dc2626;">' +
-              '<div style="font-weight:800; margin-bottom:6px;">س' + q.runNum + ': ' + esc(q.text) + '</div>' +
+              '<div style="display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap; margin-bottom:6px;">' +
+                '<div style="font-weight:800;">س' + q.runNum + ': ' + esc(q.text) + '</div>' +
+                '<span class="badge ' + (sec <= 75 ? 'b-gold' : 'b-yt') + '">⏱️ ' + sec + 'ث (' + (sec <= 75 ? 'تسرّع/فخ' : 'فجوة معرفية') + ')</span>' +
+              '</div>' +
               '<div style="font-size:0.86rem;"><strong>إجابتك:</strong> ' + (u !== undefined ? LETTERS[u] + ') ' + esc(q.options[u]) : 'لم تُجب') + '</div>' +
               '<div style="font-size:0.86rem; color:#059669;"><strong>الإجابة الصحيحة:</strong> ' + LETTERS[q.correct] + ') ' + esc(q.options[q.correct]) + '</div>' +
               '<div class="feedback-box ok" style="margin-top:8px;">' + esc(q.feedback) + '</div>' +
@@ -1533,9 +2476,15 @@
     }
 
     document.getElementById("btn-open-remedial").addEventListener("click", function() { showView("remedial"); });
+    document.getElementById("btn-res-open-vault").addEventListener("click", function() { showView("vault"); });
+    document.getElementById("btn-res-viral-card").addEventListener("click", downloadViralScorecard);
+    document.getElementById("btn-res-challenge").addEventListener("click", function() {
+      var pct = progress && progress.results ? progress.results.pct : 75;
+      openWhatsAppChallenge("أنهيت محاكاة الرخصة المهنية للأحياء في منصة «أحيائي برو» وحققت جاهزية " + pct + "% 🏆\nتقدر تختبر مستواك مجاناً في 10 أسئلة من معايير قياس من هنا:\n" + CONFIG.SITE_URL);
+    });
     document.getElementById("btn-res-dashboard").addEventListener("click", function() { showView("dashboard"); });
 
-    // ========= ADAPTIVE REMEDIAL STUDIO (5 Qs PER STANDARD + OPTION RESHUFFLE) =========
+    // ========= ADAPTIVE REMEDIAL STUDIO =========
     function renderRemedial() {
       var rem = progress.remedial;
       var done = rem.targets.filter(function(id) { return rem.prog[id].completed; }).length;
@@ -1547,9 +2496,7 @@
         document.getElementById("rem-cert-name").textContent = session.customerName;
         document.getElementById("rem-cert-desc").textContent =
           "أتمّ بنجاح " + (progress.results.formLabel || "الاختبار التشخيصي") + " بنسبة " + progress.results.pct + "% وأغلق جميع الفجوات المعيارية (" + rem.targets.length + " معايير × 5 أسئلة مكثفة) بإتقان 100% للوصول لمستوى الجاهزية (70+).";
-      } else {
-        cert.classList.add("hidden");
-      }
+      } else { cert.classList.add("hidden"); }
 
       document.getElementById("rem-std-nav").innerHTML = rem.targets.map(function(id) {
         var s = bank.standards.find(function(x) { return x.id === id; });
@@ -1569,16 +2516,14 @@
       var main = document.getElementById("rem-main-area");
 
       var bullets = sObj.bullets.map(function(b) { return '<li>' + esc(b) + '</li>'; }).join("");
-      var stdVideosHTML = (sObj.videos || []).map(function(v) {
-        return renderVideoCardHTML(sObj, v);
-      }).join("");
+      var stdVideosHTML = (sObj.videos || []).map(function(v) { return renderVideoCardHTML(sObj, v); }).join("");
 
       var briefCard = '<div class="card">' +
         '<span class="badge b-teal">ملخص التثبيت + إثراء مرئي للمعيار ' + esc(sObj.code) + '</span>' +
         '<h3 style="margin:8px 0;">' + esc(sObj.name) + '</h3>' +
         '<ul style="margin:0 0 14px; padding-right:20px; font-size:0.9rem; color:var(--muted);">' + bullets + '</ul>' +
         '<div style="border-top:1px solid var(--border); padding-top:12px;">' +
-          '<div style="font-size:0.82rem; font-weight:800; color:#b91c1c; margin-bottom:6px;">📺 شاهد الشرح المبسط على يوتيوب لتثبيت المفهوم قبل أو أثناء التدريب:</div>' +
+          '<div style="font-size:0.82rem; font-weight:800; color:#b91c1c; margin-bottom:6px;">📺 شاهد الشرح المبسط على يوتيوب لتثبيت المفهوم:</div>' +
           '<div class="yt-grid" style="margin-top:0;">' + stdVideosHTML + '</div>' +
         '</div>' +
       '</div>';
@@ -1587,7 +2532,7 @@
         var nextId = rem.targets.find(function(id) { return !rem.prog[id].completed; });
         main.innerHTML = briefCard + '<div class="card" style="text-align:center; background:#ecfdf5; border-color:#6ee7b7;">' +
           '<h3 style="margin:0 0 8px; color:#065f46;">✅ تم سد الفجوة وإتقان جميع الأسئلة الـ 5 للمعيار ' + esc(sObj.code) + ' بنسبة 100%</h3>' +
-          (nextId ? '<button type="button" class="btn btn-teal" data-rstd="' + nextId + '">الانتقال للمعيار التالي ←</button>' : '<strong>مبارك! أغلقت جميع الفجوات بنجاح — يمكنك الآن الانتقال للنموذج الاختباري التالي من لوحة المشترك لقياس تحسنك الحقيقي.</strong>') +
+          (nextId ? '<button type="button" class="btn btn-teal" data-rstd="' + nextId + '">الانتقال للمعيار التالي ←</button>' : '<strong>مبارك! أغلقت جميع الفجوات بنجاح — يمكنك الآن الانتقال للنموذج الاختباري التالي من لوحة المشترك.</strong>') +
         '</div>';
         return;
       }
@@ -1599,10 +2544,7 @@
 
       var opts = rq.options.map(function(o, i) {
         var cls = "opt-btn";
-        if (ans) {
-          if (i === rq.correct) cls += " correct";
-          else if (i === pObj.choice) cls += " wrong";
-        }
+        if (ans) { if (i === rq.correct) cls += " correct"; else if (i === pObj.choice) cls += " wrong"; }
         return '<button type="button" class="' + cls + '" data-ropt="' + i + '"' + (ans ? ' disabled' : '') + '>' +
           '<span class="opt-letter">' + LETTERS[i] + '</span><span>' + esc(o) + '</span></button>';
       }).join("");
@@ -1613,19 +2555,14 @@
         (pObj.missed.indexOf(qIdx) !== -1 ? '<span class="badge b-gold">🔁 إعادة تثبيت ببدائل معاد ترتيبها</span>' : '') + '</div>' +
         '<div class="q-stem">' + esc(rq.text) + '</div>' +
         '<div class="options-list">' + opts + '</div>' +
-        (ans ? '<div class="feedback-box ' + (ok ? 'ok' : 'bad') + '"><strong>' + (ok ? '✓ إتقان صحيح!' : '✕ إجابة غير دقيقة — سيُعاد هذا السؤال لاحقاً ببدائل معاد ترتيبها للتأكد من الفهم:') + '</strong> ' + esc(rq.feedback) + '</div>' +
+        (ans ? '<div class="feedback-box ' + (ok ? 'ok' : 'bad') + '"><strong>' + (ok ? '✓ إتقان صحيح!' : '✕ إجابة غير دقيقة — سيُعاد هذا السؤال لاحقاً ببدائل معاد ترتيبها:') + '</strong> ' + esc(rq.feedback) + '</div>' +
           '<div style="margin-top:14px; text-align:left;"><button type="button" class="btn btn-teal" id="btn-rem-next">المتابعة للسؤال التالي ←</button></div>' : '') +
       '</div>';
     }
 
     document.getElementById("view-remedial").addEventListener("click", function(e) {
       var sBtn = e.target.closest("[data-rstd]");
-      if (sBtn) {
-        progress.remedial.activeStd = sBtn.getAttribute("data-rstd");
-        safeSet(STORAGE_PROGRESS, progress);
-        renderRemedial();
-        return;
-      }
+      if (sBtn) { progress.remedial.activeStd = sBtn.getAttribute("data-rstd"); safeSet(STORAGE_PROGRESS, progress); renderRemedial(); return; }
       var oBtn = e.target.closest("[data-ropt]");
       if (oBtn) {
         var p = progress.remedial.prog[progress.remedial.activeStd];
@@ -1644,7 +2581,6 @@
           if (p2.mastered.indexOf(qi) === -1) p2.mastered.push(qi);
         } else {
           if (p2.missed.indexOf(qi) === -1) p2.missed.push(qi);
-          // Re-shuffle the 4 options before re-queueing so trainee cannot memorize letter position
           p2.items[qi] = shuffleQuestionOptions(rq, 0);
           p2.queue.push(qi);
         }
@@ -1655,11 +2591,143 @@
       }
     });
 
+    // ========= VIEW 7: MISTAKE VAULT + FLASHCARDS =========
+    function renderVault() {
+      var list = getVault();
+      var body = document.getElementById("vault-body");
+      document.getElementById("btn-vault-mode-cards").className = "btn btn-sm " + (vaultMode === "cards" ? "btn-teal" : "btn-outline");
+      document.getElementById("btn-vault-mode-list").className = "btn btn-sm " + (vaultMode === "list" ? "btn-teal" : "btn-outline");
+
+      if (!list.length) {
+        body.innerHTML = '<div class="card" style="text-align:center;"><div style="font-size:2.2rem;">✨</div><h3>خزنة أخطائك نظيفة تماماً!</h3><p style="color:var(--muted);">عند إنهاء أي محاولة اختبارية، ستُحفظ هنا تلقائياً جميع الأسئلة التي أخطأت فيها أو ميّزتها للمراجعة لتحويلها لبطاقات ليلة الاختبار.</p></div>';
+        return;
+      }
+
+      if (vaultMode === "cards") {
+        if (vaultIdx >= list.length) vaultIdx = 0;
+        var item = list[vaultIdx];
+        body.innerHTML = '<div style="max-width:720px; margin:0 auto;">' +
+          '<div style="display:flex; justify-content:space-between; margin-bottom:10px; font-size:0.86rem; font-weight:800; color:var(--muted);">' +
+            '<span>بطاقة ' + (vaultIdx + 1) + ' من ' + list.length + '</span>' +
+            '<span>اضغط على البطاقة لقلبها ورؤية القاعدة والمفتاح</span>' +
+          '</div>' +
+          '<div class="flashcard' + (vaultFlipped ? ' flipped' : '') + '" id="vault-flip-card">' +
+            '<div>' +
+              '<div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px;">' +
+                '<span class="badge b-navy">معيار ' + esc(item.stdCode) + '</span>' +
+                '<span class="badge b-gold">' + esc(item.reason) + '</span>' +
+              '</div>' +
+              (!vaultFlipped
+                ? '<div style="font-size:1.12rem; font-weight:900; line-height:1.7;">' + esc(item.text) + '</div>'
+                : '<div style="font-size:0.95rem; font-weight:800; color:#065f46; margin-bottom:10px;">✓ الإجابة الصحيحة: ' + esc(item.correctText) + '</div>' +
+                  '<div class="feedback-box ok" style="margin-top:0;"><strong>القاعدة ومفتاح الحل:</strong> ' + esc(item.feedback) + '</div>') +
+            '</div>' +
+            '<div style="margin-top:18px; text-align:center; font-size:0.82rem; font-weight:800; color:var(--teal-dark);">' +
+              (vaultFlipped ? '🔄 اضغط للعودة للسؤال' : '👆 اضغط لقلب البطاقة وإظهار المفتاح العلمي') +
+            '</div>' +
+          '</div>' +
+          '<div style="display:flex; justify-content:center; gap:10px; flex-wrap:wrap; margin-top:16px;">' +
+            '<button type="button" class="btn btn-teal btn-sm" id="btn-vault-master">✓ أتقنتها (أزل من الخزنة)</button>' +
+            '<button type="button" class="btn btn-outline btn-sm" id="btn-vault-next">🔁 التالية للمراجعة</button>' +
+          '</div>' +
+        '</div>';
+      } else {
+        body.innerHTML = list.map(function(item, i) {
+          return '<div class="card" style="padding:18px; margin-bottom:12px; border-right:4px solid #d97706;">' +
+            '<div style="display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap; margin-bottom:8px;">' +
+              '<div><span class="badge b-navy">معيار ' + esc(item.stdCode) + '</span> <span class="badge b-gold">' + esc(item.reason) + '</span></div>' +
+              '<button type="button" class="btn btn-outline btn-sm" data-vault-del="' + i + '">✓ تم إتقانه</button>' +
+            '</div>' +
+            '<div style="font-weight:800; margin-bottom:6px;">' + esc(item.text) + '</div>' +
+            '<div style="font-size:0.88rem; color:#059669; font-weight:800;">✓ ' + esc(item.correctText) + '</div>' +
+            '<div style="font-size:0.86rem; color:var(--muted); margin-top:4px;">' + esc(item.feedback) + '</div>' +
+          '</div>';
+        }).join("");
+      }
+    }
+
+    document.getElementById("btn-vault-mode-cards").addEventListener("click", function() { vaultMode = "cards"; vaultFlipped = false; renderVault(); });
+    document.getElementById("btn-vault-mode-list").addEventListener("click", function() { vaultMode = "list"; renderVault(); });
+    document.getElementById("btn-vault-back").addEventListener("click", function() { showView(session ? "dashboard" : "landing"); });
+    document.getElementById("vault-body").addEventListener("click", function(e) {
+      if (e.target.closest("#vault-flip-card")) { vaultFlipped = !vaultFlipped; renderVault(); return; }
+      if (e.target.closest("#btn-vault-next")) {
+        var list = getVault();
+        vaultIdx = (vaultIdx + 1) % Math.max(1, list.length);
+        vaultFlipped = false;
+        renderVault();
+        return;
+      }
+      if (e.target.closest("#btn-vault-master")) {
+        var list2 = getVault();
+        list2.splice(vaultIdx, 1);
+        saveVault(list2);
+        vaultFlipped = false;
+        if (vaultIdx >= list2.length) vaultIdx = 0;
+        toast("أحسنت! تم نقل البطاقة لقائمة المتقَن");
+        renderVault();
+        return;
+      }
+      var delBtn = e.target.closest("[data-vault-del]");
+      if (delBtn) {
+        var list3 = getVault();
+        list3.splice(Number(delBtn.getAttribute("data-vault-del")), 1);
+        saveVault(list3);
+        renderVault();
+      }
+    });
+
+    // ========= VIEW 8: MOE CALCULATOR + INTERACTIVE QUICK-KEYS =========
+    function renderCalculator() {
+      var spec = Math.max(0, Math.min(100, Number(document.getElementById("calc-spec").value) || 0));
+      var gen = Math.max(0, Math.min(100, Number(document.getElementById("calc-gen").value) || 0));
+      var gpa5 = Math.max(1, Math.min(5, Number(document.getElementById("calc-gpa").value) || 0));
+      var yrs = Math.max(0, Math.min(10, Number(document.getElementById("calc-yrs").value) || 0));
+
+      var total = (spec * 0.50) + (gen * 0.30) + ((gpa5 / 5) * 100 * 0.10) + ((yrs / 10) * 100 * 0.10);
+      var plus5 = Math.min(100, spec + 5) * 0.50 + (gen * 0.30) + ((gpa5 / 5) * 100 * 0.10) + ((yrs / 10) * 100 * 0.10);
+      var plus10 = Math.min(100, spec + 10) * 0.50 + (gen * 0.30) + ((gpa5 / 5) * 100 * 0.10) + ((yrs / 10) * 100 * 0.10);
+      var tier = getTier(spec);
+
+      document.getElementById("calc-output").innerHTML =
+        '<div><div style="font-size:0.78rem; color:#99f6e4;">نقاط مفاضلتك الحالية</div><div style="font-size:1.8rem; font-weight:900;">' + total.toFixed(2) + ' <span style="font-size:0.85rem;">/ 100</span></div><div style="font-size:0.78rem; color:#fde68a;">' + esc(tier.label) + '</div></div>' +
+        '<div><div style="font-size:0.78rem; color:#99f6e4;">أثر +5 درجات في الأحياء</div><div style="font-size:1.55rem; font-weight:900; color:#5eead4;">' + plus5.toFixed(2) + ' <span style="font-size:0.8rem;">(+' + (plus5 - total).toFixed(2) + ' نقطة)</span></div><div style="font-size:0.78rem; color:#cbd5e1;">التخصص يشكّل نصف الوزن الكلي (50%)!</div></div>' +
+        '<div><div style="font-size:0.78rem; color:#99f6e4;">أثر +10 درجات في الأحياء</div><div style="font-size:1.55rem; font-weight:900; color:#fde047;">' + plus10.toFixed(2) + ' <span style="font-size:0.8rem;">(+' + (plus10 - total).toFixed(2) + ' نقطة)</span></div><div style="font-size:0.78rem; color:#cbd5e1;">قفزة حاسمة في المفاضلة والترقية لمتقدم/خبير</div></div>';
+    }
+    ["calc-spec", "calc-gen", "calc-gpa", "calc-yrs"].forEach(function(id) {
+      document.getElementById(id).addEventListener("input", renderCalculator);
+    });
+
+    function renderQuickKeys() {
+      var q = (document.getElementById("qk-search").value || "").trim().toLowerCase();
+      var filtered = QUICK_KEYS.filter(function(item) {
+        if (!q) return true;
+        return (item.title + " " + item.key + " " + item.tip + " " + item.category + " " + item.code).toLowerCase().indexOf(q) !== -1;
+      });
+      document.getElementById("qk-grid").innerHTML = filtered.length
+        ? filtered.map(function(item) {
+            return '<div class="qk-card">' +
+              '<div style="display:flex; justify-content:space-between; gap:6px; margin-bottom:6px;"><span class="badge b-navy">معيار ' + esc(item.code) + '</span><span class="badge b-teal">' + esc(item.category) + '</span></div>' +
+              '<div style="font-weight:900; font-size:0.94rem; margin-bottom:6px;">' + esc(item.title) + '</div>' +
+              '<div style="font-size:0.84rem; color:var(--text); margin-bottom:8px;">' + esc(item.key) + '</div>' +
+              '<div style="font-size:0.79rem; background:#fffbeb; color:#92400e; padding:6px 10px; border-radius:8px; font-weight:700;">💡 ' + esc(item.tip) + '</div>' +
+            '</div>';
+          }).join("")
+        : '<div class="card-soft">لا توجد نتائج مطابقة للبحث.</div>';
+    }
+    document.getElementById("qk-search").addEventListener("input", renderQuickKeys);
+
+    // ========= GLOBAL NAVIGATION =========
+    document.getElementById("brand-home-btn").addEventListener("click", function() { showView(session ? "dashboard" : "landing"); });
+    document.getElementById("btn-nav-tools").addEventListener("click", function() { showView("tools"); });
+    document.getElementById("btn-hero-tools").addEventListener("click", function() { showView("tools"); });
+    document.getElementById("btn-tools-back").addEventListener("click", function() { showView(session ? "dashboard" : "landing"); });
     document.getElementById("btn-rem-back-res").addEventListener("click", function() { showView("results"); });
     document.getElementById("btn-rem-back-dash").addEventListener("click", function() { showView("dashboard"); });
     document.getElementById("btn-go-dashboard").addEventListener("click", function() { showView("dashboard"); });
+    document.getElementById("btn-go-vault").addEventListener("click", function() { showView("vault"); });
     document.getElementById("btn-logout").addEventListener("click", function() {
-      openModal("تسجيل الخروج", "هل تريد تسجيل الخروج من هذا الكود؟ سيبقى تقدمك وسجل محاولاتك محفوظين عند العودة بنفس الكود.", "خروج", function() {
+      openModal("تسجيل الخروج", "هل تريد تسجيل الخروج من هذا الكود؟ سيبقى تقدمك وسجل محاولاتك وخزنة أخطائك محفوظة عند العودة بنفس الكود.", "خروج", function() {
         session = null; bank = null;
         safeDel(STORAGE_SESSION);
         updateRibbon(); updateWatermark();
