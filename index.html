@@ -373,8 +373,8 @@
     .cd-phase-day { background: linear-gradient(135deg, #064e3b, #047857); }
     .cd-top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; }
     .cd-pill { display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px; border-radius: 999px; font-size: .78rem; font-weight: 800; background: rgba(255,255,255,.16); color: #fff; }
-    .cd-grid { display: grid; grid-template-columns: repeat(4, minmax(62px, 1fr)); gap: 8px; max-width: 420px; direction: ltr; margin: 10px 0 14px; }
-    .cd-box { background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.22); border-radius: 12px; padding: 10px 6px; text-align: center; backdrop-filter: blur(4px); }
+    .cd-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; max-width: 420px; direction: ltr; margin: 10px 0 14px; }
+    .cd-box { background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.22); border-radius: 12px; padding: 10px 6px; text-align: center; -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
     .cd-num { font-size: 1.55rem; font-weight: 900; line-height: 1.1; font-variant-numeric: tabular-nums; }
     .cd-lbl { font-size: .72rem; opacity: .9; margin-top: 3px; font-weight: 700; }
     .cd-quote { background: rgba(0,0,0,.22); border-right: 4px solid #fbbf24; border-radius: 10px; padding: 11px 14px; font-size: .92rem; font-weight: 700; line-height: 1.6; }
@@ -383,6 +383,22 @@
     .cd-btn { border: 1px solid rgba(255,255,255,.32); background: rgba(255,255,255,.14); color: #fff; border-radius: 9px; padding: 5px 11px; font-size: .78rem; font-weight: 700; cursor: pointer; font-family: inherit; }
     .cd-btn:hover { background: rgba(255,255,255,.24); }
     .cd-date-inp { padding: 8px 12px; border-radius: 10px; border: 1px solid rgba(255,255,255,.3); background: rgba(255,255,255,.95); color: #0f172a; font-family: inherit; font-weight: 700; font-size: .9rem; }
+    .arc-backdrop { position: fixed; inset: 0; background: rgba(15,23,42,.68); z-index: 980; display: flex; align-items: center; justify-content: center; padding: 14px; -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }
+    .arc-backdrop.hidden { display: none !important; }
+    .arc-modal { background: #fff; color: #0f172a; border-radius: 18px; width: 100%; max-width: 780px; max-height: 88vh; max-height: 88dvh; overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 20px; box-shadow: 0 24px 60px rgba(0,0,0,.35); }
+    .arc-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; border-bottom: 1px solid #e2e8f0; padding-bottom: 12px; margin-bottom: 14px; }
+    .arc-std-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 7px 10px; border-radius: 9px; background: #f8fafc; margin-bottom: 6px; font-size: .85rem; }
+    
+    .math-expr { max-width: 100%; overflow-wrap: anywhere; word-break: break-word; }
+    .sanad-fab { bottom: calc(18px + env(safe-area-inset-bottom, 0px)) !important; }
+    .sanad-drawer { bottom: calc(74px + env(safe-area-inset-bottom, 0px)) !important; max-height: min(74dvh, 540px) !important; }
+    @media (max-width: 768px) {
+      input, select, textarea { font-size: 16px !important; }
+      .cd-num { font-size: 1.3rem; }
+    }
+
+    .arc-miss { border: 1px solid #fecaca; border-right: 4px solid #dc2626; background: #fff; border-radius: 12px; padding: 12px; margin-bottom: 10px; }
+
 
 
     .modal-bg {
@@ -1988,7 +2004,7 @@
       if (nextNum === 1) return "النموذج 1 — التشخيص القبلي (36 سؤالاً)";
       if (nextNum === 2) return "النموذج 2 — قياس التحسن البعدي (36 سؤالاً جديداً)";
       if (nextNum === 3) return "النموذج 3 — المحاكاة النهائية (36 سؤالاً جديداً)";
-      return "نموذج تكيفي ذكي #" + nextNum + " (60% تركيز على فجواتك)";
+      return "النموذج التكيفي الذكي (المحاولة " + nextNum + " — 60% تركيز على فجواتك)";
     }
 
 
@@ -2072,7 +2088,7 @@
     if (bumpVisit || __cdSessionSeed === null) __cdSessionSeed = __cdNextVisitIdx();
     var saved = "";
     try { saved = localStorage.getItem(__cdKey()) || ""; } catch (e) {}
-    var todayIso = new Date().toISOString().slice(0, 10);
+    var __td = new Date(); var todayIso = __td.getFullYear() + "-" + String(__td.getMonth() + 1).padStart(2, "0") + "-" + String(__td.getDate()).padStart(2, "0");
     if (!saved || __cdEditing) {
       el.className = "cd-card cd-setup";
       el.innerHTML =
@@ -2137,6 +2153,54 @@
       if (v && !v.classList.contains("hidden")) paintTick();
     }, 1000);
   }
+
+
+    document.addEventListener("keydown", function(e) { if (e.key === "Escape" && window.closeAttemptArchive) window.closeAttemptArchive(); });
+  window.closeAttemptArchive = function() { var m = document.getElementById("attempt-archive-modal"); if (m) m.classList.add("hidden"); };
+  window.openBioAttemptArchive = function(idx) {
+      var h = (attemptHistory || [])[idx];
+      if (!h) return;
+      var prev = idx > 0 ? attemptHistory[idx - 1] : null;
+      var dTag = prev ? (' <span class="badge ' + (h.pct >= prev.pct ? 'b-teal' : 'b-gold') + '">' + (h.pct - prev.pct >= 0 ? '+' : '') + (h.pct - prev.pct) + '% عن السابقة</span>') : '';
+      var stdHtml = "";
+      if (h.stdScores && bank && bank.standards) {
+        stdHtml = '<h4 style="margin:12px 0 8px;">📊 تفصيل المعايير في هذه المحاولة</h4>' +
+          bank.standards.map(function(s) {
+            var sc = h.stdScores[s.id];
+            if (!sc) return "";
+            var bcls = sc.pct >= 70 ? 'b-teal' : sc.pct >= 50 ? 'b-gold' : 'b-yt';
+            return '<div class="arc-std-row"><span><strong>' + esc(s.code) + '</strong> — ' + esc(s.name) + '</span>' +
+              '<span class="badge ' + bcls + '">' + sc.pct + '% (' + sc.correct + '/' + sc.total + ')</span></div>';
+          }).join("");
+      }
+      var missHtml = "";
+      if (h.missedItems) {
+        missHtml = '<h4 style="margin:16px 0 8px;">🔍 مراجعة أخطاء هذه المحاولة (' + h.missedItems.length + ' سؤالاً — للقراءة فقط)</h4>' +
+          (h.missedItems.length
+            ? h.missedItems.map(function(m, mi) {
+                return '<div class="arc-miss">' +
+                  '<div style="font-size:.76rem;color:#64748b;margin-bottom:4px;">خطأ #' + (mi + 1) + (m.indicator ? ' • مؤشر ' + esc(m.indicator) : '') + '</div>' +
+                  '<div style="font-weight:700;margin-bottom:6px;">' + renderMathText(m.text) + '</div>' +
+                  '<div style="font-size:.84rem;color:#b91c1c;">✕ إجابتك: ' + renderMathText(m.userAns) + '</div>' +
+                  '<div style="font-size:.84rem;color:#059669;font-weight:700;">✓ الصحيحة: ' + renderMathText(m.correctAns) + '</div>' +
+                  '<div style="margin-top:6px;padding:8px 10px;border-radius:8px;background:#ecfdf5;font-size:.83rem;color:#064e3b;"><strong>التبرير العلمي:</strong> ' + renderMathText(m.feedback) + '</div>' +
+                '</div>';
+              }).join("")
+            : '<p style="color:#059669;font-weight:700;">🌟 لم تقع في أي خطأ في هذه المحاولة!</p>');
+      } else {
+        missHtml = '<p style="margin-top:14px;padding:10px;border-radius:10px;background:#f8fafc;color:#475569;font-size:.84rem;">ℹ️ أُنجزت هذه المحاولة قبل تفعيل أرشيف الأخطاء التفصيلي (تفصيل المعايير معروض أعلاه، وستُحفظ أخطاء كل محاولة جديدة تلقائياً).</p>';
+      }
+      document.getElementById("attempt-archive-body").innerHTML =
+        '<div class="arc-head">' +
+          '<div><span class="badge b-teal">أرشيف رحلة التعلم • للقراءة فقط</span>' +
+          '<h3 style="margin:6px 0 2px;">تقرير المحاولة ' + h.attemptNum + ' (' + esc(h.formLabel) + ') — ' + esc(h.date || "") + '</h3></div>' +
+          '<div style="display:flex;align-items:center;gap:8px;">' +
+            '<span class="badge ' + (h.pct >= 70 ? 'b-teal' : h.pct >= 50 ? 'b-gold' : 'b-yt') + '" style="font-size:.95rem;">' + h.pct + '%</span>' + dTag +
+            '<button type="button" class="btn btn-outline btn-sm" onclick="closeAttemptArchive()">✕ إغلاق</button>' +
+          '</div>' +
+        '</div>' + stdHtml + missHtml;
+      document.getElementById("attempt-archive-modal").classList.remove("hidden");
+    };
 
     function renderDashboard() {
       if (!session || !bank) { showView("landing"); return; }
@@ -2206,10 +2270,12 @@
           ? ' <span class="badge ' + (delta >= 0 ? 'b-teal' : 'b-gold') + '">' + (delta >= 0 ? '+' : '') + delta + '% تطور عن المحاولة الأولى</span>'
           : '';
         histBox.innerHTML = '<div><strong>📈 مسار تطور أدائك نحو هدف 70+:</strong>' + deltaTag + '</div>' +
-          '<div class="history-row">' + attemptHistory.map(function(h) {
-            return '<div class="hist-pill' + (h.pct >= 70 ? ' pass70' : '') + '">' +
+          '<div style="font-size:0.78rem; color:var(--muted); margin:4px 0 8px;">اضغط على أي محاولة سابقة للاطلاع على تقريرها وتفصيل معاييرها وأخطائها (للقراءة فقط):</div>' +
+          '<div class="history-row">' + attemptHistory.map(function(h, hi) {
+            return '<div class="hist-pill' + (h.pct >= 70 ? ' pass70' : '') + '" style="cursor:pointer;" onclick="openBioAttemptArchive(' + hi + ')">' +
               '<strong>المحاولة ' + h.attemptNum + ': ' + h.pct + '%</strong> (' + h.correctCount + '/' + h.total + ')' +
               '<div style="font-size:0.74rem; color:var(--muted);">' + esc(h.formLabel) + '</div>' +
+              '<div style="font-size:0.72rem; color:#0f766e; font-weight:800; margin-top:3px;">📋 عرض التقرير</div>' +
             '</div>';
           }).join('<span style="font-weight:900; color:var(--muted);">←</span>') + '</div>';
       } else {
@@ -2561,6 +2627,19 @@
         confUsed: confUsed
       };
 
+      var arcMissed = [];
+      qs.forEach(function(q) {
+        var u = progress.answers[q.id];
+        if (u !== q.correct) {
+          arcMissed.push({
+            indicator: q.indicator || "",
+            text: q.text || "",
+            userAns: (u !== undefined && q.options[u] !== undefined) ? q.options[u] : "لم تُجب",
+            correctAns: q.options[q.correct] || "",
+            feedback: q.feedback || ""
+          });
+        }
+      });
       attemptHistory.push({
         attemptNum: progress.examRun.attemptNum,
         formLabel: progress.examRun.formLabel,
@@ -2568,6 +2647,7 @@
         correctCount: correctCount,
         total: qs.length,
         stdScores: stdScores,
+        missedItems: arcMissed,
         date: new Date().toISOString().slice(0, 10)
       });
       saveHistoryForCode(session.code, attemptHistory);
@@ -3515,5 +3595,8 @@
 })();
 </script>
 
+  <div id="attempt-archive-modal" class="arc-backdrop hidden" onclick="if(event.target===this)this.classList.add('hidden')">
+    <div class="arc-modal" id="attempt-archive-body"></div>
+  </div>
 </body>
 </html>
